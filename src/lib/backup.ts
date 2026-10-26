@@ -1,0 +1,59 @@
+import { db, getSetting, putSetting } from '../db';
+import type { DoctorProfile, Medicine, SavedPrescription } from '../types';
+
+/**
+ * Everything the doctor would lose with the computer: saved prescriptions, custom medicines and the pad settings.
+ * The medicine and disease databases are not included — they ship with the app.
+ */
+export interface BackupFile {
+  app: 'smart-rx-bd';
+  format: 1;
+  createdAt: string;
+  doctor?: DoctorProfile;
+  prescriptions: SavedPrescription[];
+  customMedicines: Medicine[];
+}
+
+export const BACKUP_DUE_DAYS = 7;
+
+export async function downloadBackup() {
+  const [prescriptions, customMedicines, doctor] = await Promise.all([
+    db.prescriptions.orderBy('createdAt').toArray(),
+    db.medicines.where('source').equals('custom').toArray(),
+    getSetting<DoctorProfile>('doctor'),
+  ]);
+  const file: BackupFile = { app: 'smart-rx-bd', format: 1, createdAt: new Date().toISOString(), doctor, prescriptions, customMedicines };
+  const url = URL.createObjectURL(new Blob([JSON.stringify(file)], { type: 'application/json' }));
+  const a = Object.assign(document.createElement('a'), { href: url, download: `smart-rx-backup-${file.createdAt.slice(0, 10)}.json` });
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  await putSetting('lastBackupAt', Date.now());
+  return { prescriptions: prescriptions.length, customMedicines: customMedicines.length };
+}
+
+/**
+ * Merges a backup into this computer: prescriptions already present (same time + patient) are skipped, so
+ * restoring the same file twice changes nothing. Custom medicines and the pad settings are taken from the file.
+ */
+export async function restoreBackup(file: File) {
+  let data: BackupFile;
+  try {
+    data = JSON.parse(await file.text());
+  } catch {
+    throw new Error('This is not a Smart Rx backup file.');
+  }
+  if (data?.app !== 'smart-rx-bd' || data.format !== 1 || !Array.isArray(data.prescriptions)) {
+    throw new Error('This is not a Smart Rx backup file (or it was made by a newer version).');
+  }
+  const existing = new Set((await db.prescriptions.toArray()).map((p) => `${p.createdAt}|${p.patientName}`));
+  const fresh = data.prescriptions
+    .filter((p) => p && typeof p.createdAt === 'number' && Array.isArray(p.items) && !existing.has(`${p.createdAt}|${p.patientName}`))
+    .map(({ id: _id, ...p }) => p);
+  const custom = (data.customMedicines ?? []).filter((m) => m?.source === 'custom' && typeof m.id === 'string');
+  await db.transaction('rw', [db.prescriptions, db.medicines, db.settings], async () => {
+    await db.prescriptions.bulkAdd(fresh as SavedPrescription[]);
+    await db.medicines.bulkPut(custom);
+    if (data.doctor) await db.settings.put({ key: 'doctor', value: data.doctor });
+  });
+  return { added: fresh.length, skipped: data.prescriptions.length - fresh.length, customMedicines: custom.length, from: data.createdAt };
+}

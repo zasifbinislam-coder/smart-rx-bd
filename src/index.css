@@ -1,0 +1,49 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Inter Variable', 'Hind Siliguri', ui-sans-serif, system-ui, sans-serif;
+  --font-bn: 'Hind Siliguri', 'Inter Variable', sans-serif;
+  --font-serif: Georgia, 'Times New Roman', serif;
+}
+
+html, body, #root { height: 100%; }
+body { @apply bg-slate-100 text-slate-800 antialiased; }
+
+/* Visible keyboard focus everywhere — the app is meant to be driven from the keyboard */
+:focus-visible { outline: 2px solid var(--color-teal-600); outline-offset: 2px; }
+
+@utility field {
+  @apply w-full rounded-md border border-slate-300 bg-white px-2 py-1.5 text-sm placeholder:text-slate-400
+    focus:border-teal-600 focus:ring-2 focus:ring-teal-600/20 focus:outline-none;
+}
+@utility label { @apply mb-0.5 block text-[11px] font-semibold tracking-wide text-slate-500 uppercase; }
+@utility btn {
+  @apply inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-medium transition
+    disabled:cursor-not-allowed disabled:opacity-50;
+}
+@utility btn-primary { @apply btn bg-teal-700 text-white hover:bg-teal-800; }
+@utility btn-ghost { @apply btn text-slate-600 hover:bg-slate-200/70; }
+@utility btn-outline { @apply btn border border-slate-300 bg-white text-slate-700 hover:bg-slate-50; }
+@utility card { @apply rounded-lg border border-slate-200 bg-white shadow-sm; }
+@utility kbd { @apply rounded border border-slate-300 bg-slate-50 px-1 font-mono text-[10px] text-slate-500; }
+
+/* ---------- A4 prescription pad ---------- */
+.rx-page {
+  width: 210mm;
+  min-height: 297mm;
+  background: white;
+  color: #0f172a;
+  font-family: var(--font-bn);
+}
+
+@page { size: A4; margin: 0; }
+
+@media print {
+  html, body, #root { height: auto; background: white; }
+  body * { visibility: hidden; }
+  #print-root, #print-root * { visibility: visible; }
+  #print-root { position: absolute; inset: 0 auto auto 0; }
+  .rx-scale { transform: none !important; height: auto !important; }
+  .rx-page { box-shadow: none !important; min-height: 297mm; }
+  .no-print { display: none !important; }
+}

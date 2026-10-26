@@ -1,0 +1,2485 @@
+{
+ "version": 2,
+ "note": "Vocabulary used to extract indications from Medex free text. '*' at the end of a synonym = stem match. condition_id links the term to a curated condition card.",
+ "terms": [
+  {
+   "id": "fever",
+   "term": "Fever",
+   "synonyms": [
+    "fever",
+    "pyrexia",
+    "febrile"
+   ],
+   "bangla": [
+    "জ্বর"
+   ],
+   "condition_id": "fever-viral"
+  },
+  {
+   "id": "pain",
+   "term": "Pain (mild to moderate)",
+   "synonyms": [
+    "pain",
+    "analgesi*",
+    "aches"
+   ],
+   "bangla": [
+    "ব্যথা"
+   ]
+  },
+  {
+   "id": "headache",
+   "term": "Headache",
+   "synonyms": [
+    "headache",
+    "cephalalgia"
+   ],
+   "bangla": [
+    "মাথা ব্যথা",
+    "মাথা ধরা"
+   ],
+   "condition_id": "tension-headache"
+  },
+  {
+   "id": "migraine",
+   "term": "Migraine",
+   "synonyms": [
+    "migraine"
+   ],
+   "bangla": [
+    "মাইগ্রেন",
+    "আধকপালি"
+   ],
+   "condition_id": "migraine"
+  },
+  {
+   "id": "toothache",
+   "term": "Toothache / Dental pain",
+   "synonyms": [
+    "toothache",
+    "dental pain",
+    "post-extraction pain"
+   ],
+   "bangla": [
+    "দাঁত ব্যথা"
+   ]
+  },
+  {
+   "id": "dysmenorrhoea",
+   "term": "Dysmenorrhoea",
+   "synonyms": [
+    "dysmenorrhoea",
+    "dysmenorrhea",
+    "menstrual pain",
+    "period pain"
+   ],
+   "bangla": [
+    "মাসিকের ব্যথা"
+   ]
+  },
+  {
+   "id": "osteoarthritis",
+   "term": "Osteoarthritis",
+   "synonyms": [
+    "osteoarthritis",
+    "osteo-arthritis",
+    "degenerative joint disease"
+   ],
+   "bangla": [
+    "বাত",
+    "হাঁটু ব্যথা"
+   ],
+   "condition_id": "oa-knee"
+  },
+  {
+   "id": "rheumatoid",
+   "term": "Rheumatoid arthritis",
+   "synonyms": [
+    "rheumatoid arthritis"
+   ],
+   "bangla": [
+    "রিউমাটয়েড আর্থ্রাইটিস"
+   ]
+  },
+  {
+   "id": "gout",
+   "term": "Gout",
+   "synonyms": [
+    "gout",
+    "hyperuricaemia",
+    "hyperuricemia"
+   ],
+   "bangla": [
+    "গেঁটে বাত"
+   ]
+  },
+  {
+   "id": "ankylosing",
+   "term": "Ankylosing spondylitis",
+   "synonyms": [
+    "ankylosing spondylitis"
+   ],
+   "bangla": []
+  },
+  {
+   "id": "back-pain",
+   "term": "Low back pain",
+   "synonyms": [
+    "low back pain",
+    "backache",
+    "back pain",
+    "lumbago",
+    "sciatica"
+   ],
+   "bangla": [
+    "কোমর ব্যথা",
+    "মাজা ব্যথা"
+   ],
+   "condition_id": "low-back-pain"
+  },
+  {
+   "id": "musculoskeletal",
+   "term": "Musculoskeletal pain / sprain",
+   "synonyms": [
+    "musculoskeletal",
+    "sprain*",
+    "strains",
+    "soft tissue injur*",
+    "muscle spasm",
+    "myalgia"
+   ],
+   "bangla": [
+    "মচকানো",
+    "মাংসপেশিতে ব্যথা"
+   ],
+   "forms": [
+    "oral",
+    "topical"
+   ]
+  },
+  {
+   "id": "gerd",
+   "term": "GERD / Reflux oesophagitis",
+   "synonyms": [
+    "gastro-oesophageal reflux",
+    "gastroesophageal reflux",
+    "gastro-esophageal reflux",
+    "reflux oesophagitis",
+    "reflux esophagitis",
+    "erosive esophagitis",
+    "gerd",
+    "heartburn"
+   ],
+   "bangla": [
+    "বুক জ্বালা",
+    "অম্বল"
+   ],
+   "condition_id": "gerd"
+  },
+  {
+   "id": "dyspepsia",
+   "term": "Dyspepsia / Gastritis",
+   "synonyms": [
+    "dyspepsia",
+    "indigestion",
+    "hyperacidity",
+    "acidity",
+    "gastritis"
+   ],
+   "bangla": [
+    "গ্যাস্ট্রিক",
+    "গ্যাস",
+    "এসিডিটি"
+   ],
+   "condition_id": "gerd"
+  },
+  {
+   "id": "peptic-ulcer",
+   "term": "Peptic ulcer",
+   "synonyms": [
+    "peptic ulcer",
+    "duodenal ulcer",
+    "gastric ulcer",
+    "benign gastric ulcer"
+   ],
+   "bangla": [
+    "আলসার",
+    "পেপটিক আলসার"
+   ],
+   "condition_id": "pud"
+  },
+  {
+   "id": "h-pylori",
+   "term": "H. pylori eradication",
+   "synonyms": [
+    "helicobacter pylori",
+    "h. pylori",
+    "h pylori"
+   ],
+   "bangla": [
+    "এইচ পাইলোরি"
+   ],
+   "condition_id": "pud"
+  },
+  {
+   "id": "zollinger",
+   "term": "Zollinger-Ellison syndrome",
+   "synonyms": [
+    "zollinger"
+   ],
+   "bangla": []
+  },
+  {
+   "id": "nausea",
+   "term": "Nausea & vomiting",
+   "synonyms": [
+    "nausea",
+    "vomiting",
+    "emesis"
+   ],
+   "bangla": [
+    "বমি",
+    "বমি বমি ভাব"
+   ]
+  },
+  {
+   "id": "motion-sickness",
+   "term": "Motion sickness",
+   "synonyms": [
+    "motion sickness",
+    "travel sickness"
+   ],
+   "bangla": [
+    "গাড়িতে বমি"
+   ]
+  },
+  {
+   "id": "vertigo",
+   "term": "Vertigo",
+   "synonyms": [
+    "vertigo",
+    "meniere*",
+    "labyrinth*",
+    "vestibular"
+   ],
+   "bangla": [
+    "মাথা ঘোরা"
+   ],
+   "condition_id": "vertigo"
+  },
+  {
+   "id": "flatulence",
+   "term": "Flatulence / Bloating",
+   "synonyms": [
+    "flatulence",
+    "bloating",
+    "abdominal distension",
+    "wind"
+   ],
+   "bangla": [
+    "পেট ফাঁপা"
+   ],
+   "condition_id": "gerd"
+  },
+  {
+   "id": "diarrhoea",
+   "term": "Diarrhoea",
+   "synonyms": [
+    "diarrhoea",
+    "diarrhea",
+    "gastroenteritis",
+    "loose motion"
+   ],
+   "bangla": [
+    "ডায়রিয়া",
+    "পাতলা পায়খানা"
+   ],
+   "condition_id": "gastroenteritis"
+  },
+  {
+   "id": "dehydration",
+   "term": "Dehydration",
+   "synonyms": [
+    "dehydration",
+    "oral rehydration",
+    "fluid and electrolyte"
+   ],
+   "bangla": [
+    "পানিশূন্যতা"
+   ],
+   "condition_id": "gastroenteritis"
+  },
+  {
+   "id": "dysentery",
+   "term": "Dysentery",
+   "synonyms": [
+    "dysentery",
+    "shigell*"
+   ],
+   "bangla": [
+    "আমাশয়"
+   ],
+   "condition_id": "gastroenteritis"
+  },
+  {
+   "id": "cholera",
+   "term": "Cholera",
+   "synonyms": [
+    "cholera"
+   ],
+   "bangla": [
+    "কলেরা"
+   ],
+   "condition_id": "gastroenteritis"
+  },
+  {
+   "id": "amoebiasis",
+   "term": "Amoebiasis / Giardiasis",
+   "synonyms": [
+    "amoebiasis",
+    "amebiasis",
+    "amoebic",
+    "amebic",
+    "giardiasis",
+    "giardia"
+   ],
+   "bangla": [
+    "আমাশয়",
+    "আম পড়া"
+   ],
+   "condition_id": "amoebiasis"
+  },
+  {
+   "id": "constipation",
+   "term": "Constipation",
+   "synonyms": [
+    "constipation"
+   ],
+   "bangla": [
+    "কোষ্ঠকাঠিন্য"
+   ],
+   "condition_id": "constipation"
+  },
+  {
+   "id": "ibs",
+   "term": "Irritable bowel syndrome",
+   "synonyms": [
+    "irritable bowel"
+   ],
+   "bangla": [
+    "আইবিএস"
+   ],
+   "condition_id": "ibs"
+  },
+  {
+   "id": "spasm",
+   "term": "Abdominal colic / spasm",
+   "synonyms": [
+    "colic",
+    "spasmodic",
+    "smooth muscle spasm",
+    "abdominal spasm",
+    "biliary spasm",
+    "renal colic"
+   ],
+   "bangla": [
+    "পেট কামড়ানো",
+    "পেটে মোচড়"
+   ],
+   "condition_id": "ibs"
+  },
+  {
+   "id": "haemorrhoids",
+   "term": "Haemorrhoids",
+   "synonyms": [
+    "haemorrhoid*",
+    "hemorrhoid*",
+    "piles",
+    "anal fissure"
+   ],
+   "bangla": [
+    "পাইলস",
+    "অর্শ"
+   ],
+   "condition_id": "haemorrhoids",
+   "forms": [
+    "oral",
+    "pv-pr",
+    "topical"
+   ]
+  },
+  {
+   "id": "worms",
+   "term": "Worm infestation",
+   "synonyms": [
+    "helminth*",
+    "ascaria*",
+    "roundworm",
+    "hookworm",
+    "threadworm",
+    "pinworm",
+    "enterobiasis",
+    "taeniasis",
+    "tapeworm",
+    "worm infestation"
+   ],
+   "bangla": [
+    "কৃমি"
+   ],
+   "condition_id": "helminthiasis"
+  },
+  {
+   "id": "typhoid",
+   "term": "Typhoid / Enteric fever",
+   "synonyms": [
+    "typhoid",
+    "enteric fever",
+    "salmonella typhi"
+   ],
+   "bangla": [
+    "টাইফয়েড"
+   ],
+   "condition_id": "typhoid"
+  },
+  {
+   "id": "uti",
+   "term": "Urinary tract infection",
+   "synonyms": [
+    "urinary tract infection",
+    "cystitis",
+    "pyelonephritis",
+    "urethritis"
+   ],
+   "bangla": [
+    "প্রস্রাবে ইনফেকশন",
+    "প্রস্রাবে জ্বালাপোড়া"
+   ],
+   "condition_id": "uti"
+  },
+  {
+   "id": "gonorrhoea",
+   "term": "Gonorrhoea / STI",
+   "synonyms": [
+    "gonorrhoea",
+    "gonorrhea",
+    "sexually transmitted"
+   ],
+   "bangla": [
+    "গনোরিয়া"
+   ]
+  },
+  {
+   "id": "rti",
+   "term": "Respiratory tract infection",
+   "synonyms": [
+    "respiratory tract infection",
+    "lower respiratory",
+    "upper respiratory",
+    "lrti",
+    "urti"
+   ],
+   "bangla": [
+    "শ্বাসনালীর সংক্রমণ"
+   ]
+  },
+  {
+   "id": "pneumonia",
+   "term": "Pneumonia",
+   "synonyms": [
+    "pneumonia"
+   ],
+   "bangla": [
+    "নিউমোনিয়া"
+   ],
+   "condition_id": "cap"
+  },
+  {
+   "id": "bronchitis",
+   "term": "Bronchitis",
+   "synonyms": [
+    "bronchitis"
+   ],
+   "bangla": [
+    "ব্রঙ্কাইটিস"
+   ],
+   "condition_id": "bronchitis"
+  },
+  {
+   "id": "pharyngitis",
+   "term": "Pharyngitis / Tonsillitis",
+   "synonyms": [
+    "pharyngitis",
+    "tonsillitis",
+    "sore throat",
+    "streptococcal pharyngitis"
+   ],
+   "bangla": [
+    "গলা ব্যথা",
+    "টনসিল"
+   ],
+   "condition_id": "pharyngitis"
+  },
+  {
+   "id": "sinusitis",
+   "term": "Sinusitis",
+   "synonyms": [
+    "sinusitis"
+   ],
+   "bangla": [
+    "সাইনোসাইটিস"
+   ]
+  },
+  {
+   "id": "otitis",
+   "term": "Otitis media / Ear infection",
+   "synonyms": [
+    "otitis",
+    "ear infection"
+   ],
+   "bangla": [
+    "কানে ইনফেকশন",
+    "কান পাকা"
+   ],
+   "forms": [
+    "oral",
+    "ear"
+   ]
+  },
+  {
+   "id": "skin-infection",
+   "term": "Skin & soft tissue infection",
+   "synonyms": [
+    "skin and soft tissue",
+    "skin and skin structure",
+    "skin infection",
+    "cellulitis",
+    "impetigo",
+    "furunculosis",
+    "abscess",
+    "wound infection"
+   ],
+   "bangla": [
+    "চামড়ার ইনফেকশন",
+    "ফোঁড়া"
+   ],
+   "forms": [
+    "oral",
+    "topical"
+   ]
+  },
+  {
+   "id": "bone-joint-infection",
+   "term": "Bone & joint infection",
+   "synonyms": [
+    "bone and joint",
+    "osteomyelitis",
+    "septic arthritis"
+   ],
+   "bangla": []
+  },
+  {
+   "id": "septicaemia",
+   "term": "Septicaemia",
+   "synonyms": [
+    "septicaemia",
+    "septicemia",
+    "sepsis",
+    "bacteraemia",
+    "bacteremia"
+   ],
+   "bangla": [],
+   "forms": [
+    "inj"
+   ]
+  },
+  {
+   "id": "meningitis",
+   "term": "Meningitis",
+   "synonyms": [
+    "meningitis"
+   ],
+   "bangla": [
+    "মেনিনজাইটিস"
+   ],
+   "forms": [
+    "inj"
+   ]
+  },
+  {
+   "id": "cough",
+   "term": "Cough",
+   "synonyms": [
+    "cough",
+    "productive cough",
+    "dry cough",
+    "expectora*",
+    "mucolytic",
+    "viscid sputum"
+   ],
+   "bangla": [
+    "কাশি",
+    "কফ"
+   ],
+   "condition_id": "bronchitis",
+   "forms": [
+    "liquid",
+    "oral"
+   ]
+  },
+  {
+   "id": "asthma",
+   "term": "Asthma / Bronchospasm",
+   "synonyms": [
+    "asthma",
+    "bronchospasm",
+    "wheez*",
+    "reversible airway"
+   ],
+   "bangla": [
+    "হাঁপানি",
+    "শ্বাসকষ্ট"
+   ],
+   "condition_id": "asthma",
+   "forms": [
+    "inhal",
+    "oral"
+   ]
+  },
+  {
+   "id": "copd",
+   "term": "COPD",
+   "synonyms": [
+    "chronic obstructive",
+    "copd",
+    "emphysema",
+    "chronic bronchitis"
+   ],
+   "bangla": [
+    "সিওপিডি"
+   ],
+   "forms": [
+    "inhal",
+    "oral"
+   ]
+  },
+  {
+   "id": "allergic-rhinitis",
+   "term": "Allergic rhinitis",
+   "synonyms": [
+    "allergic rhinitis",
+    "seasonal rhinitis",
+    "perennial rhinitis",
+    "hay fever",
+    "rhinitis",
+    "sneezing",
+    "rhinorrh*"
+   ],
+   "bangla": [
+    "এলার্জি",
+    "হাঁচি",
+    "নাক দিয়ে পানি"
+   ],
+   "condition_id": "allergic-rhinitis",
+   "forms": [
+    "oral",
+    "nasal"
+   ]
+  },
+  {
+   "id": "urticaria",
+   "term": "Urticaria / Pruritus",
+   "synonyms": [
+    "urticaria",
+    "hives",
+    "pruritus",
+    "itching"
+   ],
+   "bangla": [
+    "চুলকানি",
+    "আমবাত"
+   ],
+   "condition_id": "urticaria"
+  },
+  {
+   "id": "allergy",
+   "term": "Allergic conditions",
+   "synonyms": [
+    "allergic condition*",
+    "allergic reaction*",
+    "allergic disorder*",
+    "allergic dermatos*",
+    "hypersensitivity reaction*"
+   ],
+   "bangla": [
+    "এলার্জি"
+   ]
+  },
+  {
+   "id": "common-cold",
+   "term": "Common cold / Nasal congestion",
+   "synonyms": [
+    "common cold",
+    "nasal congestion",
+    "nasal decongest*",
+    "coryza",
+    "stuffy nose"
+   ],
+   "bangla": [
+    "সর্দি",
+    "ঠান্ডা",
+    "নাক বন্ধ"
+   ],
+   "condition_id": "common-cold",
+   "forms": [
+    "oral",
+    "nasal",
+    "liquid"
+   ]
+  },
+  {
+   "id": "influenza",
+   "term": "Influenza",
+   "synonyms": [
+    "influenza",
+    "flu-like"
+   ],
+   "bangla": [
+    "ফ্লু"
+   ],
+   "condition_id": "fever-viral"
+  },
+  {
+   "id": "hypertension",
+   "term": "Hypertension",
+   "synonyms": [
+    "hypertension",
+    "high blood pressure",
+    "pressure",
+    "high pressure",
+    "blood pressure"
+   ],
+   "bangla": [
+    "উচ্চ রক্তচাপ",
+    "প্রেসার"
+   ],
+   "condition_id": "htn"
+  },
+  {
+   "id": "angina",
+   "term": "Angina pectoris",
+   "synonyms": [
+    "angina"
+   ],
+   "bangla": [
+    "এনজাইনা",
+    "বুকে চাপ"
+   ],
+   "condition_id": "ihd"
+  },
+  {
+   "id": "mi",
+   "term": "Myocardial infarction / ACS",
+   "synonyms": [
+    "myocardial infarction",
+    "acute coronary syndrome",
+    "coronary artery disease",
+    "ischaemic heart",
+    "ischemic heart"
+   ],
+   "bangla": [
+    "হার্ট অ্যাটাক",
+    "হৃদরোগ"
+   ],
+   "condition_id": "ihd"
+  },
+  {
+   "id": "heart-failure",
+   "term": "Heart failure",
+   "synonyms": [
+    "heart failure",
+    "cardiac failure",
+    "congestive"
+   ],
+   "bangla": [
+    "হার্ট ফেইলিউর"
+   ]
+  },
+  {
+   "id": "arrhythmia",
+   "term": "Arrhythmia / AF",
+   "synonyms": [
+    "arrhythmia*",
+    "atrial fibrillation",
+    "tachycardia",
+    "palpitation*"
+   ],
+   "bangla": [
+    "বুক ধড়ফড়"
+   ]
+  },
+  {
+   "id": "thrombosis",
+   "term": "Stroke / thrombo-embolism prevention",
+   "synonyms": [
+    "stroke",
+    "thrombo*",
+    "embolism",
+    "transient ischaemic",
+    "transient ischemic"
+   ],
+   "bangla": [
+    "স্ট্রোক"
+   ]
+  },
+  {
+   "id": "oedema",
+   "term": "Oedema",
+   "synonyms": [
+    "oedema",
+    "edema",
+    "fluid retention"
+   ],
+   "bangla": [
+    "পানি জমা",
+    "শরীর ফোলা"
+   ]
+  },
+  {
+   "id": "dyslipidaemia",
+   "term": "Dyslipidaemia",
+   "synonyms": [
+    "hypercholesterolaemia",
+    "hypercholesterolemia",
+    "hyperlipidaemia",
+    "hyperlipidemia",
+    "dyslipidaemia",
+    "dyslipidemia",
+    "hypertriglyceridaemia",
+    "hypertriglyceridemia"
+   ],
+   "bangla": [
+    "কোলেস্টেরল",
+    "চর্বি"
+   ],
+   "condition_id": "dyslipidemia"
+  },
+  {
+   "id": "diabetes",
+   "term": "Type 2 diabetes mellitus",
+   "synonyms": [
+    "diabetes mellitus",
+    "type 2 diabetes",
+    "type ii diabetes",
+    "non-insulin dependent",
+    "glycaemic control",
+    "glycemic control"
+   ],
+   "bangla": [
+    "ডায়াবেটিস",
+    "সুগার"
+   ],
+   "condition_id": "dm2"
+  },
+  {
+   "id": "hypothyroidism",
+   "term": "Hypothyroidism",
+   "synonyms": [
+    "hypothyroidism",
+    "thyroid hormone replacement",
+    "myxoedema"
+   ],
+   "bangla": [
+    "থাইরয়েড"
+   ],
+   "condition_id": "hypothyroid"
+  },
+  {
+   "id": "hyperthyroidism",
+   "term": "Hyperthyroidism",
+   "synonyms": [
+    "hyperthyroidism",
+    "thyrotoxicosis",
+    "graves"
+   ],
+   "bangla": [
+    "থাইরয়েড বেশি"
+   ]
+  },
+  {
+   "id": "osteoporosis",
+   "term": "Osteoporosis",
+   "synonyms": [
+    "osteoporosis",
+    "osteopenia"
+   ],
+   "bangla": [
+    "হাড় ক্ষয়"
+   ]
+  },
+  {
+   "id": "calcium-vitd",
+   "term": "Calcium / Vitamin D deficiency",
+   "synonyms": [
+    "calcium deficiency",
+    "hypocalcaemia",
+    "hypocalcemia",
+    "vitamin d deficiency",
+    "rickets",
+    "osteomalacia"
+   ],
+   "bangla": [
+    "ক্যালসিয়ামের অভাব"
+   ]
+  },
+  {
+   "id": "anaemia",
+   "term": "Iron deficiency anaemia",
+   "synonyms": [
+    "iron deficiency",
+    "anaemia",
+    "anemia"
+   ],
+   "bangla": [
+    "রক্তস্বল্পতা"
+   ]
+  },
+  {
+   "id": "vit-b",
+   "term": "Vitamin B deficiency / Neuritis",
+   "synonyms": [
+    "vitamin b deficiency",
+    "vitamin b1",
+    "vitamin b12 deficiency",
+    "beriberi",
+    "neuritis",
+    "pernicious"
+   ],
+   "bangla": [
+    "ভিটামিন বি এর অভাব"
+   ]
+  },
+  {
+   "id": "neuropathy",
+   "term": "Neuropathic pain",
+   "synonyms": [
+    "neuropathic pain",
+    "peripheral neuropathy",
+    "diabetic neuropathy",
+    "neuralgia",
+    "post-herpetic",
+    "fibromyalgia"
+   ],
+   "bangla": [
+    "হাত পা জ্বালা",
+    "ঝিঁঝি"
+   ],
+   "condition_id": "neuropathy"
+  },
+  {
+   "id": "epilepsy",
+   "term": "Epilepsy / Seizures",
+   "synonyms": [
+    "epilep*",
+    "seizure*",
+    "convulsion*"
+   ],
+   "bangla": [
+    "মৃগী",
+    "খিঁচুনি"
+   ]
+  },
+  {
+   "id": "anxiety",
+   "term": "Anxiety",
+   "synonyms": [
+    "anxiety",
+    "panic disorder",
+    "nervous tension"
+   ],
+   "bangla": [
+    "দুশ্চিন্তা",
+    "টেনশন"
+   ],
+   "condition_id": "anxiety-insomnia"
+  },
+  {
+   "id": "insomnia",
+   "term": "Insomnia",
+   "synonyms": [
+    "insomnia",
+    "sleep disturbance",
+    "sleeplessness"
+   ],
+   "bangla": [
+    "ঘুম না হওয়া",
+    "অনিদ্রা"
+   ],
+   "condition_id": "anxiety-insomnia"
+  },
+  {
+   "id": "depression",
+   "term": "Depression",
+   "synonyms": [
+    "depression",
+    "depressive"
+   ],
+   "bangla": [
+    "বিষণ্ণতা"
+   ]
+  },
+  {
+   "id": "psychosis",
+   "term": "Schizophrenia / Psychosis",
+   "synonyms": [
+    "schizophreni*",
+    "psychos*",
+    "bipolar",
+    "mania"
+   ],
+   "bangla": []
+  },
+  {
+   "id": "parkinson",
+   "term": "Parkinson's disease",
+   "synonyms": [
+    "parkinson*"
+   ],
+   "bangla": []
+  },
+  {
+   "id": "tinea",
+   "term": "Tinea / Dermatophytosis",
+   "synonyms": [
+    "tinea",
+    "ringworm",
+    "dermatophyt*",
+    "athlete's foot",
+    "jock itch",
+    "fungal infections of the skin",
+    "fungal skin"
+   ],
+   "bangla": [
+    "দাদ",
+    "ছত্রাক"
+   ],
+   "condition_id": "tinea",
+   "forms": [
+    "oral",
+    "topical"
+   ]
+  },
+  {
+   "id": "candidiasis",
+   "term": "Candidiasis",
+   "synonyms": [
+    "candidiasis",
+    "candida",
+    "thrush",
+    "vaginal candid*",
+    "vulvovaginal"
+   ],
+   "bangla": [
+    "ছত্রাক সংক্রমণ"
+   ],
+   "forms": [
+    "oral",
+    "topical",
+    "pv-pr"
+   ]
+  },
+  {
+   "id": "scabies",
+   "term": "Scabies / Lice",
+   "synonyms": [
+    "scabies",
+    "pediculosis",
+    "head lice"
+   ],
+   "bangla": [
+    "খোস পাঁচড়া",
+    "উকুন"
+   ],
+   "forms": [
+    "topical",
+    "oral"
+   ]
+  },
+  {
+   "id": "acne",
+   "term": "Acne",
+   "synonyms": [
+    "acne"
+   ],
+   "bangla": [
+    "ব্রণ"
+   ],
+   "forms": [
+    "topical",
+    "oral"
+   ]
+  },
+  {
+   "id": "dermatitis",
+   "term": "Eczema / Dermatitis",
+   "synonyms": [
+    "eczema",
+    "dermatitis",
+    "dermatoses"
+   ],
+   "bangla": [
+    "একজিমা"
+   ],
+   "forms": [
+    "topical",
+    "oral"
+   ]
+  },
+  {
+   "id": "psoriasis",
+   "term": "Psoriasis",
+   "synonyms": [
+    "psoriasis"
+   ],
+   "bangla": [
+    "সোরিয়াসিস"
+   ],
+   "forms": [
+    "topical",
+    "oral"
+   ]
+  },
+  {
+   "id": "conjunctivitis",
+   "term": "Conjunctivitis / Eye infection",
+   "synonyms": [
+    "conjunctivitis",
+    "blepharitis",
+    "keratitis",
+    "corneal ulcer",
+    "eye infection",
+    "ocular infection",
+    "external ocular"
+   ],
+   "bangla": [
+    "চোখ উঠা",
+    "চোখ লাল"
+   ],
+   "condition_id": "conjunctivitis",
+   "forms": [
+    "eye"
+   ]
+  },
+  {
+   "id": "glaucoma",
+   "term": "Glaucoma",
+   "synonyms": [
+    "glaucoma",
+    "ocular hypertension",
+    "intraocular pressure"
+   ],
+   "bangla": [
+    "গ্লুকোমা"
+   ],
+   "forms": [
+    "eye"
+   ]
+  },
+  {
+   "id": "malaria",
+   "term": "Malaria",
+   "synonyms": [
+    "malaria"
+   ],
+   "bangla": [
+    "ম্যালেরিয়া"
+   ]
+  },
+  {
+   "id": "tuberculosis",
+   "term": "Tuberculosis",
+   "synonyms": [
+    "tuberculosis"
+   ],
+   "bangla": [
+    "যক্ষ্মা"
+   ]
+  },
+  {
+   "id": "herpes",
+   "term": "Herpes / Chickenpox / Shingles",
+   "synonyms": [
+    "herpes",
+    "shingles",
+    "zoster",
+    "varicella",
+    "chickenpox",
+    "chicken pox"
+   ],
+   "bangla": [
+    "জলবসন্ত",
+    "হারপিস"
+   ]
+  },
+  {
+   "id": "bph",
+   "term": "Benign prostatic hyperplasia",
+   "synonyms": [
+    "benign prostatic",
+    "prostatic hyperplasia",
+    "lower urinary tract symptoms"
+   ],
+   "bangla": [
+    "প্রোস্টেট বড়"
+   ]
+  },
+  {
+   "id": "nsaid-ulcer",
+   "term": "NSAID-associated ulcer prophylaxis",
+   "synonyms": [
+    "nsaid-associated",
+    "nsaid associated",
+    "nsaid-induced",
+    "nsaid induced"
+   ],
+   "bangla": [],
+   "condition_id": "gerd"
+  },
+  {
+   "id": "mouth-ulcer",
+   "term": "Mouth ulcer / Gingivitis",
+   "synonyms": [
+    "aphthous",
+    "mouth ulcer",
+    "gingivitis",
+    "stomatitis",
+    "oral hygiene"
+   ],
+   "bangla": [
+    "মুখে ঘা",
+    "মাড়ি ফোলা"
+   ],
+   "forms": [
+    "topical",
+    "oral"
+   ]
+  },
+  {
+   "id": "postop-pain",
+   "term": "Post-operative / Severe pain",
+   "synonyms": [
+    "post-operative pain",
+    "postoperative pain",
+    "moderate to severe pain",
+    "severe pain",
+    "acute pain"
+   ],
+   "bangla": [
+    "অপারেশনের পরের ব্যথা",
+    "তীব্র ব্যথা"
+   ]
+  },
+  {
+   "id": "renal-colic",
+   "term": "Kidney stone / Renal colic",
+   "synonyms": [
+    "renal colic",
+    "kidney stone*",
+    "urolithiasis",
+    "nephrolithiasis",
+    "ureteric colic",
+    "renal calculi"
+   ],
+   "bangla": [
+    "কিডনিতে পাথর",
+    "কিডনির ব্যথা"
+   ]
+  },
+  {
+   "id": "spasticity",
+   "term": "Muscle spasm / Spasticity",
+   "synonyms": [
+    "spasticity",
+    "muscle relaxa*",
+    "muscle stiffness",
+    "stiff neck",
+    "myospasm"
+   ],
+   "bangla": [
+    "মাংসপেশি শক্ত হওয়া",
+    "মাসল স্প্যাজম"
+   ]
+  },
+  {
+   "id": "cervical-spondylosis",
+   "term": "Neck & shoulder pain",
+   "synonyms": [
+    "cervical spondylosis",
+    "neck pain",
+    "frozen shoulder",
+    "periarthritis",
+    "shoulder pain"
+   ],
+   "bangla": [
+    "ঘাড় ব্যথা",
+    "কাঁধে ব্যথা"
+   ]
+  },
+  {
+   "id": "fatty-liver",
+   "term": "Fatty liver / Chronic liver disease",
+   "synonyms": [
+    "fatty liver",
+    "nafld",
+    "nash",
+    "chronic liver disease",
+    "cirrhosis",
+    "hepatoprotect*"
+   ],
+   "bangla": [
+    "লিভারে চর্বি",
+    "ফ্যাটি লিভার",
+    "লিভার সিরোসিস"
+   ]
+  },
+  {
+   "id": "hepatitis-b",
+   "term": "Hepatitis B",
+   "synonyms": [
+    "hepatitis b",
+    "hbv",
+    "chronic hepatitis b"
+   ],
+   "bangla": [
+    "হেপাটাইটিস বি",
+    "জন্ডিস বি"
+   ]
+  },
+  {
+   "id": "hepatitis-c",
+   "term": "Hepatitis C",
+   "synonyms": [
+    "hepatitis c",
+    "hcv"
+   ],
+   "bangla": [
+    "হেপাটাইটিস সি"
+   ]
+  },
+  {
+   "id": "hepatic-encephalopathy",
+   "term": "Hepatic encephalopathy",
+   "synonyms": [
+    "hepatic encephalopathy",
+    "hyperammonaemia",
+    "hyperammonemia",
+    "portosystemic"
+   ],
+   "bangla": [
+    "লিভার কোমা"
+   ]
+  },
+  {
+   "id": "gallstone",
+   "term": "Gallstone / Cholestasis",
+   "synonyms": [
+    "gallstone*",
+    "cholelithiasis",
+    "cholestasis",
+    "primary biliary",
+    "biliary sludge"
+   ],
+   "bangla": [
+    "পিত্তথলিতে পাথর"
+   ]
+  },
+  {
+   "id": "ibd",
+   "term": "Ulcerative colitis / Crohn's",
+   "synonyms": [
+    "ulcerative colitis",
+    "crohn*",
+    "inflammatory bowel"
+   ],
+   "bangla": [
+    "আলসারেটিভ কোলাইটিস"
+   ]
+  },
+  {
+   "id": "pancreatic-insufficiency",
+   "term": "Pancreatic insufficiency / Maldigestion",
+   "synonyms": [
+    "pancreatic insufficiency",
+    "maldigestion",
+    "exocrine pancrea*",
+    "pancreatitis"
+   ],
+   "bangla": [
+    "হজমের সমস্যা (প্যানক্রিয়াস)"
+   ]
+  },
+  {
+   "id": "dvt",
+   "term": "DVT / Anticoagulation",
+   "synonyms": [
+    "deep vein thrombosis",
+    "deep venous thrombosis",
+    "dvt",
+    "pulmonary embolism",
+    "venous thromboembolism",
+    "anticoagula*"
+   ],
+   "bangla": [
+    "রক্ত জমাট বাঁধা",
+    "ডিভিটি"
+   ]
+  },
+  {
+   "id": "peripheral-vascular",
+   "term": "Peripheral vascular / Venous insufficiency",
+   "synonyms": [
+    "peripheral vascular",
+    "peripheral arterial",
+    "intermittent claudication",
+    "chronic venous insufficiency",
+    "varicose",
+    "diabetic retinopathy"
+   ],
+   "bangla": [
+    "পায়ের রক্তনালীর সমস্যা",
+    "ভেরিকোজ ভেইন"
+   ]
+  },
+  {
+   "id": "obesity",
+   "term": "Obesity",
+   "synonyms": [
+    "obesity",
+    "weight reduction",
+    "weight loss",
+    "overweight",
+    "weight management"
+   ],
+   "bangla": [
+    "স্থূলতা",
+    "মোটা হওয়া"
+   ]
+  },
+  {
+   "id": "ckd",
+   "term": "Chronic kidney disease / Renal anaemia",
+   "synonyms": [
+    "chronic kidney disease",
+    "chronic renal failure",
+    "renal anaemia",
+    "renal anemia",
+    "hyperphosphataemia",
+    "hyperphosphatemia",
+    "dialysis",
+    "ckd"
+   ],
+   "bangla": [
+    "কিডনি রোগ",
+    "কিডনি ফেইলিউর"
+   ]
+  },
+  {
+   "id": "overactive-bladder",
+   "term": "Overactive bladder / Incontinence",
+   "synonyms": [
+    "overactive bladder",
+    "urinary incontinence",
+    "urge incontinence",
+    "urinary urgency",
+    "nocturia",
+    "enuresis",
+    "frequency of micturition"
+   ],
+   "bangla": [
+    "ঘন ঘন প্রস্রাব",
+    "প্রস্রাব ধরে রাখতে না পারা"
+   ]
+  },
+  {
+   "id": "erectile",
+   "term": "Erectile dysfunction",
+   "synonyms": [
+    "erectile dysfunction",
+    "impotence"
+   ],
+   "bangla": [
+    "যৌন দুর্বলতা",
+    "ইরেকটাইল ডিসফাংশন"
+   ]
+  },
+  {
+   "id": "premature-ejaculation",
+   "term": "Premature ejaculation",
+   "synonyms": [
+    "premature ejaculation"
+   ],
+   "bangla": [
+    "দ্রুত বীর্যপাত"
+   ]
+  },
+  {
+   "id": "pcos",
+   "term": "Polycystic ovary syndrome",
+   "synonyms": [
+    "polycystic ovar*",
+    "pcos"
+   ],
+   "bangla": [
+    "পিসিওএস",
+    "ডিম্বাশয়ে সিস্ট"
+   ]
+  },
+  {
+   "id": "infertility",
+   "term": "Infertility / Ovulation induction",
+   "synonyms": [
+    "infertility",
+    "ovulation induction",
+    "anovulat*",
+    "subfertility"
+   ],
+   "bangla": [
+    "বন্ধ্যাত্ব",
+    "সন্তান না হওয়া"
+   ]
+  },
+  {
+   "id": "menstrual-disorders",
+   "term": "Menorrhagia / Irregular periods",
+   "synonyms": [
+    "menorrhagia",
+    "heavy menstrual bleeding",
+    "irregular menstruation",
+    "dysfunctional uterine bleeding",
+    "abnormal uterine bleeding",
+    "amenorrhoea",
+    "amenorrhea",
+    "oligomenorrhoea",
+    "menstrual disorder*",
+    "premenstrual"
+   ],
+   "bangla": [
+    "অনিয়মিত মাসিক",
+    "অতিরিক্ত রক্তস্রাব",
+    "মাসিক বন্ধ"
+   ]
+  },
+  {
+   "id": "endometriosis",
+   "term": "Endometriosis / Uterine fibroids",
+   "synonyms": [
+    "endometriosis",
+    "uterine fibroid*",
+    "fibroids",
+    "adenomyosis",
+    "leiomyoma"
+   ],
+   "bangla": [
+    "জরায়ুর টিউমার",
+    "এন্ডোমেট্রিওসিস"
+   ]
+  },
+  {
+   "id": "contraception",
+   "term": "Contraception",
+   "synonyms": [
+    "contracepti*",
+    "birth control",
+    "emergency contraception",
+    "family planning"
+   ],
+   "bangla": [
+    "জন্মনিয়ন্ত্রণ",
+    "জন্মবিরতিকরণ পিল"
+   ]
+  },
+  {
+   "id": "menopause",
+   "term": "Menopause / HRT",
+   "synonyms": [
+    "menopaus*",
+    "hormone replacement",
+    "hot flush*",
+    "postmenopausal",
+    "atrophic vaginitis"
+   ],
+   "bangla": [
+    "মেনোপজ",
+    "মাসিক বন্ধ হওয়ার সমস্যা"
+   ]
+  },
+  {
+   "id": "pregnancy-support",
+   "term": "Pregnancy & lactation supplements",
+   "synonyms": [
+    "pregnancy",
+    "lactation",
+    "prenatal",
+    "antenatal",
+    "nursing mother*",
+    "pregnant women"
+   ],
+   "bangla": [
+    "গর্ভাবস্থা",
+    "গর্ভবতী",
+    "বুকের দুধ"
+   ]
+  },
+  {
+   "id": "morning-sickness",
+   "term": "Nausea & vomiting of pregnancy",
+   "synonyms": [
+    "nausea and vomiting of pregnancy",
+    "morning sickness",
+    "hyperemesis"
+   ],
+   "bangla": [
+    "গর্ভাবস্থায় বমি"
+   ]
+  },
+  {
+   "id": "threatened-abortion",
+   "term": "Threatened / Recurrent miscarriage",
+   "synonyms": [
+    "threatened abortion",
+    "threatened miscarriage",
+    "recurrent miscarriage",
+    "habitual abortion",
+    "luteal phase support",
+    "preterm labour",
+    "preterm birth"
+   ],
+   "bangla": [
+    "গর্ভপাতের ঝুঁকি",
+    "বাচ্চা নষ্ট হওয়া"
+   ]
+  },
+  {
+   "id": "labour",
+   "term": "Labour induction / PPH",
+   "synonyms": [
+    "induction of labour",
+    "induction of labor",
+    "postpartum haemorrhage",
+    "postpartum hemorrhage",
+    "pph",
+    "uterine atony"
+   ],
+   "bangla": [
+    "প্রসব",
+    "প্রসব পরবর্তী রক্তক্ষরণ"
+   ],
+   "forms": [
+    "inj",
+    "oral"
+   ]
+  },
+  {
+   "id": "abortion",
+   "term": "Medical termination / MR",
+   "synonyms": [
+    "termination of pregnancy",
+    "medical abortion",
+    "menstrual regulation",
+    "incomplete abortion"
+   ],
+   "bangla": [
+    "এমআর",
+    "গর্ভপাত"
+   ]
+  },
+  {
+   "id": "leucorrhoea",
+   "term": "Vaginal discharge / Bacterial vaginosis",
+   "synonyms": [
+    "bacterial vaginosis",
+    "vaginal discharge",
+    "leucorrhoea",
+    "leukorrhea",
+    "trichomon*",
+    "vaginitis"
+   ],
+   "bangla": [
+    "সাদা স্রাব",
+    "যোনিপথে সংক্রমণ"
+   ],
+   "forms": [
+    "oral",
+    "pv-pr"
+   ]
+  },
+  {
+   "id": "melasma",
+   "term": "Melasma / Hyperpigmentation",
+   "synonyms": [
+    "melasma",
+    "hyperpigmentation",
+    "chloasma",
+    "freckles"
+   ],
+   "bangla": [
+    "মেছতা",
+    "মুখে কালো দাগ"
+   ],
+   "forms": [
+    "topical"
+   ]
+  },
+  {
+   "id": "alopecia",
+   "term": "Hair loss / Alopecia",
+   "synonyms": [
+    "alopecia",
+    "hair loss",
+    "hair fall",
+    "androgenetic"
+   ],
+   "bangla": [
+    "চুল পড়া",
+    "টাক"
+   ],
+   "forms": [
+    "topical",
+    "oral"
+   ]
+  },
+  {
+   "id": "burns-wounds",
+   "term": "Burns / Wounds / Antisepsis",
+   "synonyms": [
+    "burns",
+    "burn wound*",
+    "scald*",
+    "wound*",
+    "antisep*",
+    "cuts and abrasions",
+    "skin disinfection",
+    "pre-operative skin"
+   ],
+   "bangla": [
+    "পোড়া",
+    "কাটা ঘা",
+    "ক্ষত"
+   ],
+   "forms": [
+    "topical"
+   ]
+  },
+  {
+   "id": "dry-skin",
+   "term": "Dry skin / Keratosis / Warts",
+   "synonyms": [
+    "dry skin",
+    "xerosis",
+    "ichthyosis",
+    "hyperkeratosis",
+    "callus*",
+    "corns",
+    "warts",
+    "keratolytic"
+   ],
+   "bangla": [
+    "ত্বক শুষ্ক",
+    "আঁচিল",
+    "কড়া"
+   ],
+   "forms": [
+    "topical"
+   ]
+  },
+  {
+   "id": "dandruff",
+   "term": "Dandruff / Seborrhoeic dermatitis",
+   "synonyms": [
+    "dandruff",
+    "seborrh*",
+    "pityriasis"
+   ],
+   "bangla": [
+    "খুশকি"
+   ],
+   "forms": [
+    "topical"
+   ]
+  },
+  {
+   "id": "dry-eye",
+   "term": "Dry eye",
+   "synonyms": [
+    "dry eye*",
+    "ocular lubricant",
+    "eye irritation",
+    "keratoconjunctivitis sicca",
+    "tear substitute",
+    "artificial tear*"
+   ],
+   "bangla": [
+    "চোখ শুকিয়ে যাওয়া",
+    "চোখ জ্বালা"
+   ],
+   "forms": [
+    "eye"
+   ]
+  },
+  {
+   "id": "allergic-conjunctivitis",
+   "term": "Allergic conjunctivitis",
+   "synonyms": [
+    "allergic conjunctivitis",
+    "vernal conjunctivitis",
+    "vernal keratoconjunctivitis",
+    "itchy eye*",
+    "ocular allergy"
+   ],
+   "bangla": [
+    "চোখ চুলকানো",
+    "চোখের এলার্জি"
+   ],
+   "forms": [
+    "eye"
+   ]
+  },
+  {
+   "id": "eye-inflammation",
+   "term": "Eye inflammation (post-op / uveitis)",
+   "synonyms": [
+    "ocular inflammation",
+    "post-operative inflammation",
+    "cataract surgery",
+    "uveitis",
+    "iritis",
+    "ocular pain"
+   ],
+   "bangla": [
+    "চোখের প্রদাহ",
+    "ছানি অপারেশনের পর"
+   ],
+   "forms": [
+    "eye"
+   ]
+  },
+  {
+   "id": "mydriasis",
+   "term": "Pupil dilation (eye exam)",
+   "synonyms": [
+    "mydriasis",
+    "cycloplegi*",
+    "pupil dilation",
+    "refraction"
+   ],
+   "bangla": [
+    "চোখের মণি বড় করা"
+   ],
+   "forms": [
+    "eye"
+   ]
+  },
+  {
+   "id": "ear-wax",
+   "term": "Ear wax",
+   "synonyms": [
+    "ear wax",
+    "cerumen",
+    "wax removal"
+   ],
+   "bangla": [
+    "কানে খোল",
+    "কানের ময়লা"
+   ],
+   "forms": [
+    "ear"
+   ]
+  },
+  {
+   "id": "leprosy",
+   "term": "Leprosy",
+   "synonyms": [
+    "leprosy",
+    "hansen*"
+   ],
+   "bangla": [
+    "কুষ্ঠ"
+   ]
+  },
+  {
+   "id": "covid",
+   "term": "COVID-19",
+   "synonyms": [
+    "covid*",
+    "sars-cov-2",
+    "coronavirus"
+   ],
+   "bangla": [
+    "করোনা",
+    "কোভিড"
+   ]
+  },
+  {
+   "id": "hiv",
+   "term": "HIV infection",
+   "synonyms": [
+    "hiv",
+    "antiretroviral",
+    "human immunodeficiency virus"
+   ],
+   "bangla": [
+    "এইচআইভি",
+    "এইডস"
+   ]
+  },
+  {
+   "id": "chemo-nausea",
+   "term": "Chemotherapy / post-op nausea",
+   "synonyms": [
+    "chemotherapy-induced nausea",
+    "chemotherapy induced nausea",
+    "cinv",
+    "postoperative nausea",
+    "post-operative nausea",
+    "ponv",
+    "radiotherapy-induced"
+   ],
+   "bangla": [
+    "কেমোথেরাপির বমি"
+   ]
+  },
+  {
+   "id": "neutropenia",
+   "term": "Neutropenia",
+   "synonyms": [
+    "neutropenia",
+    "febrile neutropenia"
+   ],
+   "bangla": [
+    "শ্বেত রক্তকণিকা কমে যাওয়া"
+   ],
+   "forms": [
+    "inj"
+   ]
+  },
+  {
+   "id": "thrombocytopenia",
+   "term": "Thrombocytopenia",
+   "synonyms": [
+    "thrombocytopenia",
+    "itp",
+    "low platelet*"
+   ],
+   "bangla": [
+    "প্লাটিলেট কম"
+   ]
+  },
+  {
+   "id": "thalassaemia",
+   "term": "Thalassaemia / Iron overload",
+   "synonyms": [
+    "thalassaemia",
+    "thalassemia",
+    "iron overload",
+    "transfusional"
+   ],
+   "bangla": [
+    "থ্যালাসেমিয়া"
+   ]
+  },
+  {
+   "id": "bleeding",
+   "term": "Bleeding / Haemostasis",
+   "synonyms": [
+    "haemorrhage",
+    "hemorrhage",
+    "bleeding",
+    "epistaxis",
+    "haemostasis",
+    "hemostasis",
+    "fibrinolysis"
+   ],
+   "bangla": [
+    "রক্তক্ষরণ",
+    "রক্তপাত"
+   ]
+  },
+  {
+   "id": "cancer",
+   "term": "Cancer (chemotherapy)",
+   "synonyms": [
+    "cancer*",
+    "carcinoma*",
+    "malignan*",
+    "tumour*",
+    "tumor*",
+    "neoplas*",
+    "metasta*",
+    "sarcoma"
+   ],
+   "bangla": [
+    "ক্যান্সার"
+   ]
+  },
+  {
+   "id": "breast-cancer",
+   "term": "Breast cancer",
+   "synonyms": [
+    "breast cancer",
+    "breast carcinoma"
+   ],
+   "bangla": [
+    "স্তন ক্যান্সার"
+   ]
+  },
+  {
+   "id": "lung-cancer",
+   "term": "Lung cancer",
+   "synonyms": [
+    "lung cancer",
+    "non-small cell",
+    "nsclc",
+    "small cell lung"
+   ],
+   "bangla": [
+    "ফুসফুস ক্যান্সার"
+   ]
+  },
+  {
+   "id": "colorectal-cancer",
+   "term": "Colorectal / GI cancer",
+   "synonyms": [
+    "colorectal",
+    "colon cancer",
+    "rectal cancer",
+    "gastric cancer",
+    "pancreatic cancer"
+   ],
+   "bangla": [
+    "কোলন ক্যান্সার",
+    "পাকস্থলীর ক্যান্সার"
+   ]
+  },
+  {
+   "id": "prostate-cancer",
+   "term": "Prostate cancer",
+   "synonyms": [
+    "prostate cancer",
+    "prostatic carcinoma"
+   ],
+   "bangla": [
+    "প্রোস্টেট ক্যান্সার"
+   ]
+  },
+  {
+   "id": "leukaemia",
+   "term": "Leukaemia",
+   "synonyms": [
+    "leukaemia",
+    "leukemia",
+    "chronic myeloid",
+    "acute lymphoblastic",
+    "acute myeloid",
+    "chronic lymphocytic"
+   ],
+   "bangla": [
+    "ব্লাড ক্যান্সার",
+    "লিউকেমিয়া"
+   ]
+  },
+  {
+   "id": "lymphoma",
+   "term": "Lymphoma / Myeloma",
+   "synonyms": [
+    "lymphoma*",
+    "myeloma",
+    "hodgkin*"
+   ],
+   "bangla": [
+    "লিম্ফোমা"
+   ]
+  },
+  {
+   "id": "transplant",
+   "term": "Transplant / Immunosuppression",
+   "synonyms": [
+    "transplant*",
+    "graft rejection",
+    "immunosuppress*"
+   ],
+   "bangla": [
+    "অঙ্গ প্রতিস্থাপন"
+   ]
+  },
+  {
+   "id": "autoimmune",
+   "term": "Lupus / Autoimmune disease",
+   "synonyms": [
+    "lupus",
+    "sle",
+    "autoimmune",
+    "vasculitis",
+    "nephrotic syndrome",
+    "myasthenia"
+   ],
+   "bangla": [
+    "লুপাস",
+    "অটোইমিউন রোগ"
+   ]
+  },
+  {
+   "id": "ild",
+   "term": "Pulmonary fibrosis (ILD)",
+   "synonyms": [
+    "pulmonary fibrosis",
+    "interstitial lung",
+    "ild",
+    "ipf"
+   ],
+   "bangla": [
+    "ফুসফুসে ফাইব্রোসিস"
+   ]
+  },
+  {
+   "id": "malnutrition",
+   "term": "General weakness / Nutritional supplement",
+   "synonyms": [
+    "malnutrition",
+    "nutritional supplement*",
+    "multivitamin*",
+    "convalescence",
+    "general weakness",
+    "debility",
+    "nutritional deficienc*",
+    "poor appetite",
+    "appetite"
+   ],
+   "bangla": [
+    "দুর্বলতা",
+    "পুষ্টিহীনতা",
+    "রুচি নেই",
+    "খাওয়ায় অরুচি"
+   ]
+  },
+  {
+   "id": "zinc-def",
+   "term": "Zinc deficiency",
+   "synonyms": [
+    "zinc deficiency",
+    "zinc supplement*"
+   ],
+   "bangla": [
+    "জিংকের অভাব"
+   ]
+  },
+  {
+   "id": "vit-c",
+   "term": "Vitamin C deficiency / Antioxidant",
+   "synonyms": [
+    "scurvy",
+    "vitamin c deficiency",
+    "antioxidant*",
+    "immunity"
+   ],
+   "bangla": [
+    "ভিটামিন সি এর অভাব",
+    "রোগ প্রতিরোধ"
+   ]
+  },
+  {
+   "id": "eye-health",
+   "term": "Macular degeneration / Eye health",
+   "synonyms": [
+    "macular degeneration",
+    "amd",
+    "eye health",
+    "cataract prevention"
+   ],
+   "bangla": [
+    "চোখের স্বাস্থ্য"
+   ]
+  },
+  {
+   "id": "electrolyte",
+   "term": "Fluid & electrolyte / IV nutrition",
+   "synonyms": [
+    "hypokalaemia",
+    "hypokalemia",
+    "hyponatraemia",
+    "hyponatremia",
+    "electrolyte imbalance",
+    "metabolic acidosis",
+    "fluid replacement",
+    "parenteral nutrition",
+    "hypovolaemia",
+    "hypovolemia",
+    "cerebral oedema"
+   ],
+   "bangla": [
+    "স্যালাইন",
+    "লবণের ঘাটতি",
+    "শিরায় স্যালাইন"
+   ],
+   "forms": [
+    "inj",
+    "oral"
+   ]
+  },
+  {
+   "id": "anaesthesia",
+   "term": "Anaesthesia / Procedural sedation",
+   "synonyms": [
+    "anaesthesia",
+    "anesthesia",
+    "anaesthetic",
+    "anesthetic",
+    "procedural sedation",
+    "premedication",
+    "nerve block",
+    "reversal of neuromuscular"
+   ],
+   "bangla": [
+    "অবশ করা",
+    "অ্যানেস্থেসিয়া"
+   ],
+   "forms": [
+    "inj",
+    "topical"
+   ]
+  },
+  {
+   "id": "dementia",
+   "term": "Dementia / Memory problems",
+   "synonyms": [
+    "dementia",
+    "alzheimer*",
+    "cognitive impairment",
+    "memory impairment",
+    "cerebrovascular insufficiency",
+    "post-stroke"
+   ],
+   "bangla": [
+    "স্মৃতিভ্রংশ",
+    "ভুলে যাওয়া"
+   ]
+  },
+  {
+   "id": "hyperprolactinaemia",
+   "term": "Hyperprolactinaemia / Lactation suppression",
+   "synonyms": [
+    "hyperprolactinaemia",
+    "hyperprolactinemia",
+    "galactorrhoea",
+    "lactation suppression",
+    "suppression of lactation"
+   ],
+   "bangla": [
+    "প্রোল্যাক্টিন বেশি",
+    "দুধ বন্ধ করা"
+   ]
+  },
+  {
+   "id": "type1-diabetes",
+   "term": "Insulin-requiring diabetes",
+   "synonyms": [
+    "type 1 diabetes",
+    "insulin-dependent",
+    "insulin requiring",
+    "diabetic ketoacidosis",
+    "gestational diabetes"
+   ],
+   "bangla": [
+    "ইনসুলিন",
+    "টাইপ ১ ডায়াবেটিস",
+    "গর্ভকালীন ডায়াবেটিস"
+   ]
+  },
+  {
+   "id": "smoking-alcohol",
+   "term": "Alcohol / Nicotine dependence",
+   "synonyms": [
+    "alcohol dependence",
+    "alcohol withdrawal",
+    "smoking cessation",
+    "nicotine"
+   ],
+   "bangla": [
+    "মদ্যপান ছাড়া",
+    "ধূমপান ছাড়া"
+   ]
+  },
+  {
+   "id": "vaccine",
+   "term": "Vaccination / Immunisation",
+   "synonyms": [
+    "vaccin*",
+    "immunisation",
+    "immunization",
+    "booster"
+   ],
+   "bangla": [
+    "টিকা",
+    "ভ্যাকসিন"
+   ],
+   "forms": [
+    "inj",
+    "oral"
+   ]
+  },
+  {
+   "id": "animal-bite",
+   "term": "Snake bite / Rabies / Tetanus prophylaxis",
+   "synonyms": [
+    "rabies",
+    "dog bite",
+    "animal bite",
+    "snake bite",
+    "snakebite",
+    "envenomation",
+    "tetanus"
+   ],
+   "bangla": [
+    "সাপে কাটা",
+    "কুকুরে কামড়",
+    "জলাতঙ্ক",
+    "ধনুষ্টংকার"
+   ],
+   "forms": [
+    "inj"
+   ]
+  },
+  {
+   "id": "poisoning",
+   "term": "Poisoning / Overdose",
+   "synonyms": [
+    "poisoning",
+    "overdose",
+    "organophosphate",
+    "antidote",
+    "toxic ingestion"
+   ],
+   "bangla": [
+    "বিষক্রিয়া",
+    "বিষ খাওয়া",
+    "কীটনাশক বিষ"
+   ]
+  },
+  {
+   "id": "kala-azar",
+   "term": "Kala-azar (Leishmaniasis)",
+   "synonyms": [
+    "kala-azar",
+    "kala azar",
+    "leishmaniasis",
+    "visceral leishmaniasis"
+   ],
+   "bangla": [
+    "কালাজ্বর"
+   ]
+  },
+  {
+   "id": "filariasis",
+   "term": "Filariasis",
+   "synonyms": [
+    "filariasis",
+    "elephantiasis",
+    "lymphatic filariasis"
+   ],
+   "bangla": [
+    "গোদ রোগ",
+    "ফাইলেরিয়া"
+   ]
+  },
+  {
+   "id": "eclampsia",
+   "term": "Eclampsia / Pre-eclampsia",
+   "synonyms": [
+    "eclampsia",
+    "pre-eclampsia",
+    "preeclampsia",
+    "hypomagnesaemia",
+    "hypomagnesemia"
+   ],
+   "bangla": [
+    "গর্ভাবস্থায় খিঁচুনি",
+    "একলাম্পসিয়া"
+   ],
+   "forms": [
+    "inj"
+   ]
+  },
+  {
+   "id": "adhd",
+   "term": "ADHD",
+   "synonyms": [
+    "attention deficit",
+    "adhd",
+    "hyperactivity disorder",
+    "narcolepsy"
+   ],
+   "bangla": [
+    "অমনোযোগিতা ও অতিচঞ্চলতা",
+    "এডিএইচডি"
+   ]
+  },
+  {
+   "id": "pah",
+   "term": "Pulmonary arterial hypertension",
+   "synonyms": [
+    "pulmonary arterial hypertension",
+    "pulmonary hypertension",
+    "pah"
+   ],
+   "bangla": [
+    "ফুসফুসের উচ্চ রক্তচাপ"
+   ]
+  },
+  {
+   "id": "hypogonadism",
+   "term": "Hypogonadism / Low testosterone",
+   "synonyms": [
+    "hypogonadism",
+    "testosterone deficiency",
+    "androgen deficiency",
+    "delayed puberty"
+   ],
+   "bangla": [
+    "টেস্টোস্টেরন কম",
+    "পুরুষ হরমোনের অভাব"
+   ]
+  },
+  {
+   "id": "sun-protection",
+   "term": "Sun protection / Sunburn",
+   "synonyms": [
+    "sunscreen",
+    "sunburn",
+    "sun protection",
+    "photoprotection",
+    "uv protection",
+    "photosensitivity"
+   ],
+   "bangla": [
+    "রোদে পোড়া",
+    "সানস্ক্রিন"
+   ],
+   "forms": [
+    "topical"
+   ]
+  },
+  {
+   "id": "rickettsia",
+   "term": "Typhus / Scrub typhus (Rickettsial)",
+   "synonyms": [
+    "typhus",
+    "scrub typhus",
+    "rickettsi*",
+    "spotted fever",
+    "tsutsugamushi"
+   ],
+   "bangla": [
+    "টাইফাস",
+    "স্ক্রাব টাইফাস"
+   ]
+  }
+ ]
+}

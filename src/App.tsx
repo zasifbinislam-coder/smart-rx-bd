@@ -1,0 +1,152 @@
+import { useCallback, useEffect, useState } from 'react';
+import { FilePlus2, History, Printer, Save, Settings, Wifi, WifiOff } from 'lucide-react';
+import { useRx } from './store/useRx';
+import { useLiveQuery } from 'dexie-react-hooks';
+import { db, getSetting, seedMeta } from './db';
+import { BACKUP_DUE_DAYS } from './lib/backup';
+import { DURATION_PRESETS, FREQUENCY_PRESETS, INSTRUCTION_PRESETS } from './lib/format';
+import PatientPanel from './components/PatientPanel';
+import DiagnosisSearch from './components/DiagnosisSearch';
+import CdsAlerts from './components/CdsAlerts';
+import MedicineChecklist from './components/MedicineChecklist';
+import RxList from './components/RxList';
+import InvestigationsAdvice from './components/InvestigationsAdvice';
+import PrescriptionPad from './components/PrescriptionPad';
+import AddMedicineModal from './components/AddMedicineModal';
+import DoctorSettingsModal from './components/DoctorSettingsModal';
+import HistoryModal from './components/HistoryModal';
+
+type ModalName = 'add' | 'settings' | 'history' | null;
+
+const focus = (id: string) => document.getElementById(id)?.focus();
+const isTyping = (t: EventTarget | null) => t instanceof HTMLElement && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));
+
+export default function App() {
+  const { ready, init, items, patient, newPatient, savePrescription } = useRx();
+  const [modal, setModal] = useState<ModalName>(null);
+  const [toast, setToast] = useState('');
+  const [online, setOnline] = useState(navigator.onLine);
+  // amber dot on History when there are saved prescriptions and no backup in the last week
+  const backupDue = useLiveQuery(async () => {
+    const [count, last] = await Promise.all([db.prescriptions.count(), getSetting<number>('lastBackupAt')]);
+    return count > 0 && (!last || Date.now() - last > BACKUP_DUE_DAYS * 864e5);
+  }, []);
+
+  useEffect(() => { void init(); }, [init]);
+  useEffect(() => {
+    const on = () => setOnline(true), off = () => setOnline(false);
+    addEventListener('online', on); addEventListener('offline', off);
+    return () => { removeEventListener('online', on); removeEventListener('offline', off); };
+  }, []);
+
+  const flash = (msg: string) => { setToast(msg); setTimeout(() => setToast(''), 1800); };
+  const save = useCallback(async () => { await savePrescription(); flash('Prescription saved'); }, [savePrescription]);
+  const print = useCallback(() => {
+    document.title = `Rx_${(patient.name || 'patient').replace(/\s+/g, '_')}_${patient.date}`; // becomes the PDF file name
+    window.print();
+    document.title = 'Smart Rx BD';
+  }, [patient.name, patient.date]);
+  const reset = useCallback(() => {
+    if (!items.length || confirm('Start a new prescription? Unsaved changes will be lost.')) { newPatient(); setTimeout(() => focus('p-name')); }
+  }, [items.length, newPatient]);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const mod = e.ctrlKey || e.metaKey;
+      if (mod && e.key.toLowerCase() === 'k') { e.preventDefault(); focus('dx-search'); }
+      else if (mod && e.key.toLowerCase() === 'p') { e.preventDefault(); print(); }
+      else if (mod && e.key.toLowerCase() === 's') { e.preventDefault(); void save(); }
+      else if (mod && e.key === 'Enter') { e.preventDefault(); print(); }
+      else if (e.key === '/' && !isTyping(e.target) && !modal) { e.preventDefault(); focus('dx-search'); }
+      else if (e.altKey && !mod) {
+        // e.code, because Option+letter on macOS produces a different e.key
+        const map: Record<string, () => void> = {
+          KeyM: () => setModal('add'), KeyN: reset, KeyP: () => focus('p-name'), KeyH: () => setModal('history'),
+          KeyI: () => focus('ix-add'), KeyA: () => focus('advice-add'), KeyF: () => focus('followup'), KeyD: () => focus('dx-search'),
+        };
+        const fn = map[e.code];
+        if (fn) { e.preventDefault(); fn(); }
+      }
+    };
+    addEventListener('keydown', onKey);
+    return () => removeEventListener('keydown', onKey);
+  }, [modal, print, save, reset]);
+
+  if (!ready) {
+    return <div className="grid h-full place-items-center text-sm text-slate-500">Loading medicine database…</div>;
+  }
+
+  return (
+    <div className="flex h-full flex-col overflow-y-auto lg:overflow-hidden">
+      <header className="no-print sticky top-0 z-10 flex items-center gap-2 border-b border-slate-200 bg-white px-4 py-2">
+        <div className="grid size-8 place-items-center rounded-lg bg-teal-700 font-serif text-lg font-bold text-white">℞</div>
+        <div className="leading-tight">
+          <h1 className="text-sm font-bold whitespace-nowrap text-slate-800">Smart Rx BD</h1>
+          <p className="hidden text-[11px] text-slate-500 sm:block">Prescription maker &amp; clinical decision support</p>
+        </div>
+        <span className={`ml-2 hidden items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium sm:inline-flex ${online ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700'}`}>
+          {online ? <Wifi size={12} /> : <WifiOff size={12} />} {online ? 'Online' : 'Offline — all features work'}
+        </span>
+        <nav className="ml-auto flex items-center gap-1">
+          <button className="btn-ghost" onClick={reset} title="New patient (Alt+N)"><FilePlus2 size={16} /><span className="hidden md:inline">New</span></button>
+          <button className="btn-ghost relative" onClick={() => setModal('history')} title={backupDue ? 'History (Alt+H) — backup due' : 'History (Alt+H)'}>
+            <History size={16} /><span className="hidden md:inline">History</span>
+            {backupDue && <span className="absolute top-1 right-1 size-2 rounded-full bg-amber-500" aria-label="Backup due" />}
+          </button>
+          <button className="btn-ghost" onClick={() => setModal('settings')} title="Pad settings"><Settings size={16} /><span className="hidden md:inline">Pad</span></button>
+          <button className="btn-outline" onClick={() => void save()} title="Save (Ctrl+S)"><Save size={16} /><span className="hidden sm:inline">Save</span></button>
+          <button className="btn-primary" onClick={print} title="Print / Save PDF (Ctrl+P)"><Printer size={16} /> Print<span className="hidden sm:inline"> / PDF</span></button>
+        </nav>
+      </header>
+
+      <div className="flex flex-1 flex-col lg:min-h-0 lg:flex-row">
+        <main className="no-print space-y-3 p-3 lg:min-h-0 lg:overflow-y-auto lg:w-[48%] lg:p-4 xl:w-[46%]">
+          <PatientPanel />
+          <DiagnosisSearch />
+          <CdsAlerts />
+          <MedicineChecklist />
+          <RxList onAdd={() => setModal('add')} />
+          <InvestigationsAdvice />
+          <footer className="space-y-1 px-1 pb-2 text-[11px] text-slate-400">
+            <p>
+              <span className="kbd">Ctrl K</span> search · <span className="kbd">Enter</span> pick / tick · <span className="kbd">Tab</span> next field ·{' '}
+              <span className="kbd">Alt M</span> add medicine · <span className="kbd">Alt I</span>/<span className="kbd">Alt A</span>/<span className="kbd">Alt F</span> tests / advice / follow-up ·{' '}
+              <span className="kbd">Ctrl S</span> save · <span className="kbd">Ctrl P</span> print · <span className="kbd">Alt N</span> new
+            </p>
+            <p>{seedMeta.disclaimer}</p>
+            <p>
+              Brand database: Md Mahmudur Rahman &amp; Md M Khan,{' '}
+              <a className="underline hover:text-slate-600" href="https://doi.org/10.17632/zhtvkny53n.1" target="_blank" rel="noreferrer">
+                Medicinal Products in Bangladesh
+              </a>{' '}
+              (Mendeley Data, 2024), CC BY 4.0. Registered products: Directorate General of Drug Administration (DGDA), via the DGHS
+              national terminology server — brands marked <span className="rounded bg-amber-50 px-1 text-amber-700">registered</span> are not
+              on the 2024 market list. Diagnoses: ICD-11 © World Health Organization (CC BY-ND 3.0 IGO), used unmodified. Indications
+              and tiers: curated generic map — review before relying on them.{' '}
+              <a className="underline hover:text-slate-600" href={`${import.meta.env.BASE_URL}THIRD_PARTY_NOTICES.txt`} target="_blank" rel="noreferrer">
+                Licences
+              </a>
+            </p>
+          </footer>
+        </main>
+        <aside className="flex-1 border-l lg:min-h-0 lg:overflow-y-auto border-slate-200 bg-slate-200/60 p-3 lg:p-5" aria-label="Prescription preview">
+          <div className="mx-auto max-w-[210mm]">
+            <PrescriptionPad onEditPad={() => setModal('settings')} />
+          </div>
+        </aside>
+      </div>
+
+      <datalist id="freq-presets">{FREQUENCY_PRESETS.map((v) => <option key={v} value={v} />)}</datalist>
+      <datalist id="duration-presets">{DURATION_PRESETS.map((v) => <option key={v} value={v} />)}</datalist>
+      <datalist id="instruction-presets">{INSTRUCTION_PRESETS.map((v) => <option key={v} value={v} />)}</datalist>
+
+      <AddMedicineModal open={modal === 'add'} onClose={() => setModal(null)} />
+      <DoctorSettingsModal open={modal === 'settings'} onClose={() => setModal(null)} />
+      <HistoryModal open={modal === 'history'} onClose={() => setModal(null)} />
+
+      {toast && (
+        <div role="status" className="no-print fixed bottom-4 left-1/2 -translate-x-1/2 rounded-full bg-slate-900 px-4 py-2 text-sm text-white shadow-lg">{toast}</div>
+      )}
+    </div>
+  );
+}

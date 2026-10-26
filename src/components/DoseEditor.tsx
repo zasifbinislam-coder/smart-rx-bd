@@ -1,0 +1,53 @@
+import type { RxItem } from '../types';
+import { useRx } from '../store/useRx';
+import { AFTER_MEAL, BEFORE_MEAL } from '../lib/format';
+
+/** Inline dose / duration / timing modifier bound to a prescription item. */
+export default function DoseEditor({ item }: { item: RxItem }) {
+  const updateItem = useRx((s) => s.updateItem);
+  const set = (patch: Partial<RxItem>) => updateItem(item.uid, patch);
+  const chip = (label: string, value: string) => (
+    <button
+      type="button"
+      onClick={() => set({ instruction: value })}
+      className={`rounded px-1.5 py-0.5 font-bn text-[11px] font-medium ring-1 transition ${
+        item.instruction === value ? 'bg-teal-700 text-white ring-teal-700' : 'bg-white text-slate-600 ring-slate-300 hover:bg-teal-50'
+      }`}
+    >
+      {label}
+    </button>
+  );
+
+  return (
+    <div className="grid grid-cols-[5.5rem_6rem_1fr] items-center gap-1.5">
+      <input
+        className="field py-1 font-mono text-xs"
+        list="freq-presets"
+        value={item.frequency}
+        onChange={(e) => set({ frequency: e.target.value })}
+        onFocus={(e) => e.target.select()}
+        aria-label={`Dose for ${item.brand}`}
+        title="Dose pattern (morning+noon+night)"
+      />
+      <input
+        className="field py-1 text-xs"
+        list="duration-presets"
+        value={item.duration}
+        onChange={(e) => set({ duration: e.target.value })}
+        onFocus={(e) => e.target.select()}
+        aria-label={`Duration for ${item.brand}`}
+      />
+      <div className="flex min-w-0 items-center gap-1">
+        <input
+          className="field min-w-0 py-1 font-bn text-xs"
+          list="instruction-presets"
+          value={item.instruction}
+          onChange={(e) => set({ instruction: e.target.value })}
+          aria-label={`Instruction for ${item.brand}`}
+        />
+        {chip('আগে', BEFORE_MEAL)}
+        {chip('পরে', AFTER_MEAL)}
+      </div>
+    </div>
+  );
+}

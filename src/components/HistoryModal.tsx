@@ -1,0 +1,76 @@
+import { useRef, useState } from 'react';
+import { useLiveQuery } from 'dexie-react-hooks';
+import { Download, Trash2, Upload } from 'lucide-react';
+import Modal from './Modal';
+import { db, getSetting } from '../db';
+import { useRx } from '../store/useRx';
+import { BACKUP_DUE_DAYS, downloadBackup, restoreBackup } from '../lib/backup';
+
+export default function HistoryModal({ open, onClose }: { open: boolean; onClose: () => void }) {
+  const [q, setQ] = useState('');
+  const load = useRx((s) => s.loadPrescription);
+  const rows = useLiveQuery(() => db.prescriptions.orderBy('createdAt').reverse().limit(200).toArray(), []);
+  const filtered = (rows ?? []).filter((r) =>
+    !q || r.patientName.toLowerCase().includes(q.toLowerCase()) || r.patient.phone.includes(q),
+  );
+  const lastBackup = useLiveQuery(() => getSetting<number>('lastBackupAt'), []);
+  const [status, setStatus] = useState<{ tone: 'ok' | 'error'; text: string } | null>(null);
+  const fileRef = useRef<HTMLInputElement>(null);
+  const overdue = (rows?.length ?? 0) > 0 && (!lastBackup || Date.now() - lastBackup > BACKUP_DUE_DAYS * 864e5);
+
+  const backup = async () => {
+    const n = await downloadBackup();
+    setStatus({ tone: 'ok', text: `Backup saved: ${n.prescriptions} prescriptions, ${n.customMedicines} custom medicines. Keep the file safe (USB / Google Drive) — it contains patient data.` });
+  };
+  const restore = async (file?: File) => {
+    if (!file) return;
+    try {
+      const r = await restoreBackup(file);
+      setStatus({ tone: 'ok', text: `Restored ${r.added} prescriptions (${r.skipped} already here), ${r.customMedicines} custom medicines. Reloading…` });
+      setTimeout(() => location.reload(), 1500); // custom medicines and pad settings are read at start-up
+    } catch (e) {
+      setStatus({ tone: 'error', text: (e as Error).message });
+    }
+    if (fileRef.current) fileRef.current.value = '';
+  };
+
+  return (
+    <Modal open={open} onClose={onClose} title="Saved prescriptions" width="max-w-3xl">
+      <div className={`mb-3 flex flex-wrap items-center gap-2 rounded-lg border px-3 py-2 text-xs ${overdue ? 'border-amber-300 bg-amber-50 text-amber-900' : 'border-slate-200 bg-slate-50 text-slate-600'}`}>
+        <span className="min-w-0 flex-1">
+          {lastBackup ? `Last backup: ${new Date(lastBackup).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' })}` : 'No backup yet'}
+          {overdue && ' — records live only on this computer; save a backup now. (ব্যাকআপ নিন)'}
+        </span>
+        <button className="btn-outline py-1 text-xs" onClick={() => void backup()}><Download size={14} /> Backup to file</button>
+        <button className="btn-outline py-1 text-xs" onClick={() => fileRef.current?.click()}><Upload size={14} /> Restore from file</button>
+        <input ref={fileRef} type="file" accept="application/json,.json" className="hidden" onChange={(e) => void restore(e.target.files?.[0])} />
+      </div>
+      {status && (
+        <p role="status" className={`mb-3 rounded-md px-3 py-2 text-xs ${status.tone === 'ok' ? 'bg-emerald-50 text-emerald-800' : 'bg-rose-50 text-rose-800'}`}>{status.text}</p>
+      )}
+      <input data-autofocus className="field mb-3" placeholder="Search by patient name or phone…" value={q} onChange={(e) => setQ(e.target.value)} />
+      {filtered.length === 0 ? (
+        <p className="py-6 text-center text-sm text-slate-400">No saved prescriptions yet. Press Ctrl+S to save the current one.</p>
+      ) : (
+        <ul className="divide-y divide-slate-100 rounded-md border border-slate-200">
+          {filtered.map((r) => (
+            <li key={r.id} className="flex items-center gap-3 px-3 py-2 text-sm">
+              <button className="min-w-0 flex-1 text-left" onClick={() => { load(r); onClose(); }}>
+                <span className="font-semibold">{r.patientName}</span>
+                <span className="ml-2 text-xs text-slate-500">{r.patient.age && `${r.patient.age}y`} {r.patient.gender}</span>
+                <span className="block truncate text-xs text-slate-500">
+                  {r.diagnoses.map((d) => d.name).join(', ') || 'No diagnosis'} · {r.items.length} medicines
+                </span>
+              </button>
+              <span className="shrink-0 text-xs text-slate-400">{new Date(r.createdAt).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' })}</span>
+              <button className="rounded p-1 text-slate-400 hover:bg-rose-50 hover:text-rose-600" aria-label={`Delete ${r.patientName}`}
+                onClick={() => confirm(`Delete prescription for ${r.patientName}?`) && db.prescriptions.delete(r.id!)}>
+                <Trash2 size={14} />
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+    </Modal>
+  );
+}

@@ -1,0 +1,2787 @@
+{
+  "meta": {
+    "version": 2,
+    "generated": "2026-10-26",
+    "standard": "Medex/Arogga-style brand records",
+    "disclaimer": "Curated brands are audited against the 2024 Bangladesh market list (npm run audit:seed). Default doses are typical adult regimens and must be individualised by the prescribing physician; decision-support alerts are an aid, not a substitute for clinical judgement."
+  },
+  "conditions": [
+    {
+      "id": "gerd",
+      "name": "GERD / Gastritis / Dyspepsia",
+      "category": "Gastroenterology",
+      "bangla_aliases": [
+        "গ্যাস্ট্রিক",
+        "গ্যাস",
+        "অম্বল",
+        "বুক জ্বালা",
+        "এসিডিটি",
+        "বুকের ব্যথা",
+        "পেট ফাঁপা"
+      ],
+      "keywords": [
+        "acidity",
+        "heartburn",
+        "reflux",
+        "epigastric pain",
+        "gastric",
+        "flatulence",
+        "bloating",
+        "chest burning"
+      ],
+      "investigations": [
+        "Endoscopy of upper GIT",
+        "H. pylori stool antigen"
+      ],
+      "advice": [
+        "তেল-মশলাযুক্ত ও ভাজাপোড়া খাবার পরিহার করবেন",
+        "খাওয়ার পর ২ ঘণ্টা শোবেন না",
+        "সময়মতো অল্প অল্প করে খাবেন",
+        "ধূমপান, চা-কফি কমাবেন"
+      ],
+      "red_flags": [
+        "Weight loss, dysphagia, haematemesis/melaena or age >45 with new symptoms → endoscopy"
+      ]
+    },
+    {
+      "id": "pud",
+      "name": "Peptic Ulcer Disease / H. pylori",
+      "category": "Gastroenterology",
+      "bangla_aliases": [
+        "আলসার",
+        "পেপটিক আলসার",
+        "পেটে ঘা",
+        "এইচ পাইলোরি"
+      ],
+      "keywords": [
+        "ulcer",
+        "h pylori",
+        "helicobacter",
+        "duodenal ulcer",
+        "gastric ulcer",
+        "triple therapy"
+      ],
+      "investigations": [
+        "Endoscopy of upper GIT",
+        "H. pylori stool antigen",
+        "CBC"
+      ],
+      "advice": [
+        "ওষুধের কোর্স পুরোপুরি শেষ করবেন",
+        "ব্যথানাশক (NSAID) ওষুধ নিজে থেকে খাবেন না",
+        "ধূমপান বর্জন করবেন"
+      ],
+      "red_flags": [
+        "Black stool / vomiting blood → urgent referral"
+      ]
+    },
+    {
+      "id": "chest-pain-mskl",
+      "name": "Chest Pain (non-cardiac / musculoskeletal)",
+      "category": "General Medicine",
+      "bangla_aliases": [
+        "বুকে ব্যথা",
+        "বুকের ব্যথা",
+        "পাঁজরে ব্যথা"
+      ],
+      "keywords": [
+        "chest pain",
+        "costochondritis",
+        "atypical chest pain",
+        "chest wall pain"
+      ],
+      "investigations": [
+        "ECG",
+        "Troponin I",
+        "Chest X-ray P/A view"
+      ],
+      "advice": [
+        "ভারী কাজ কয়েকদিন এড়িয়ে চলবেন",
+        "বুকে ব্যথা বাড়লে, ঘাম হলে বা শ্বাসকষ্ট হলে দ্রুত হাসপাতালে যাবেন"
+      ],
+      "red_flags": [
+        "Rule out ACS first: exertional / radiating pain, sweating, dyspnoea → ECG within 10 min, Troponin"
+      ]
+    },
+    {
+      "id": "ihd",
+      "name": "Ischaemic Heart Disease / Stable Angina",
+      "category": "Cardiology",
+      "bangla_aliases": [
+        "হার্টের সমস্যা",
+        "এনজাইনা",
+        "হৃদরোগ",
+        "বুকে চাপ"
+      ],
+      "keywords": [
+        "angina",
+        "ihd",
+        "cad",
+        "coronary",
+        "heart disease",
+        "chest tightness"
+      ],
+      "investigations": [
+        "ECG",
+        "Lipid profile",
+        "Troponin I",
+        "Echocardiogram",
+        "ETT",
+        "FBS",
+        "S. Creatinine"
+      ],
+      "advice": [
+        "লবণ ও চর্বিযুক্ত খাবার কম খাবেন",
+        "ধূমপান সম্পূর্ণ বর্জন",
+        "প্রতিদিন ৩০ মিনিট হাঁটবেন (ডাক্তারের পরামর্শমতো)"
+      ],
+      "red_flags": [
+        "Rest pain >20 min / new or worsening pain → treat as ACS, refer to CCU"
+      ]
+    },
+    {
+      "id": "htn",
+      "name": "Hypertension",
+      "category": "Cardiology",
+      "bangla_aliases": [
+        "উচ্চ রক্তচাপ",
+        "হাই প্রেসার",
+        "প্রেসার",
+        "রক্তচাপ"
+      ],
+      "keywords": [
+        "high blood pressure",
+        "htn",
+        "bp high",
+        "essential hypertension",
+        "pressure",
+        "high pressure"
+      ],
+      "investigations": [
+        "S. Creatinine",
+        "S. Electrolytes",
+        "Lipid profile",
+        "FBS",
+        "Urine R/M/E",
+        "ECG"
+      ],
+      "advice": [
+        "লবণ কম খাবেন (পাতে আলাদা লবণ নয়)",
+        "নিয়মিত হাঁটবেন",
+        "ওজন নিয়ন্ত্রণে রাখবেন",
+        "নিয়মিত প্রেসার মাপবেন",
+        "ওষুধ নিজে থেকে বন্ধ করবেন না"
+      ],
+      "red_flags": [
+        "BP ≥180/120 with headache, chest pain, visual change or weakness → hypertensive emergency"
+      ]
+    },
+    {
+      "id": "dm2",
+      "name": "Type 2 Diabetes Mellitus",
+      "category": "Endocrinology",
+      "bangla_aliases": [
+        "ডায়াবেটিস",
+        "সুগার",
+        "বহুমূত্র"
+      ],
+      "keywords": [
+        "diabetes",
+        "dm",
+        "sugar high",
+        "hyperglycemia",
+        "t2dm"
+      ],
+      "investigations": [
+        "HbA1c",
+        "FBS",
+        "2HABF",
+        "Lipid profile",
+        "S. Creatinine",
+        "Urine for microalbumin",
+        "SGPT"
+      ],
+      "advice": [
+        "চিনি ও মিষ্টি জাতীয় খাবার বর্জন",
+        "ভাত কম, শাকসবজি বেশি খাবেন",
+        "প্রতিদিন ৩০-৪৫ মিনিট হাঁটবেন",
+        "নিয়মিত সুগার মাপবেন",
+        "পায়ের যত্ন নেবেন"
+      ],
+      "red_flags": [
+        "Sweating, tremor, confusion on sulfonylurea → hypoglycaemia"
+      ]
+    },
+    {
+      "id": "dyslipidemia",
+      "name": "Dyslipidaemia",
+      "category": "Endocrinology",
+      "bangla_aliases": [
+        "কোলেস্টেরল",
+        "চর্বি বেশি",
+        "লিপিড"
+      ],
+      "keywords": [
+        "cholesterol",
+        "lipid",
+        "triglyceride",
+        "hyperlipidemia"
+      ],
+      "investigations": [
+        "Lipid profile",
+        "SGPT",
+        "FBS"
+      ],
+      "advice": [
+        "চর্বিযুক্ত খাবার, গরু/খাসির মাংস, ডিমের কুসুম কম খাবেন",
+        "নিয়মিত ব্যায়াম করবেন"
+      ],
+      "red_flags": []
+    },
+    {
+      "id": "hypothyroid",
+      "name": "Hypothyroidism",
+      "category": "Endocrinology",
+      "bangla_aliases": [
+        "থাইরয়েড",
+        "হাইপোথাইরয়েড"
+      ],
+      "keywords": [
+        "thyroid",
+        "low thyroid",
+        "tsh high",
+        "weight gain",
+        "lethargy"
+      ],
+      "investigations": [
+        "TSH",
+        "FT4"
+      ],
+      "advice": [
+        "ওষুধ প্রতিদিন একই সময়ে খালি পেটে খাবেন",
+        "৬-৮ সপ্তাহ পর TSH পরীক্ষা করবেন"
+      ],
+      "red_flags": []
+    },
+    {
+      "id": "fever-viral",
+      "name": "Acute Febrile Illness (Viral Fever)",
+      "category": "General Medicine",
+      "bangla_aliases": [
+        "জ্বর",
+        "ভাইরাস জ্বর",
+        "গা ব্যথা"
+      ],
+      "keywords": [
+        "fever",
+        "pyrexia",
+        "viral fever",
+        "body ache",
+        "temperature"
+      ],
+      "investigations": [
+        "CBC",
+        "NS1 Ag",
+        "Urine R/M/E"
+      ],
+      "advice": [
+        "প্রচুর পানি ও তরল খাবার খাবেন",
+        "মাথায় পানি দেবেন ও শরীর ভেজা কাপড় দিয়ে মুছে দেবেন",
+        "পূর্ণ বিশ্রাম নেবেন",
+        "৩ দিনের বেশি জ্বর থাকলে আবার দেখাবেন"
+      ],
+      "red_flags": [
+        "Fever >3 days in season → test for dengue (NS1 / CBC); avoid NSAIDs until excluded"
+      ]
+    },
+    {
+      "id": "fever-child",
+      "name": "Fever in Children",
+      "category": "Paediatrics",
+      "bangla_aliases": [
+        "বাচ্চার জ্বর",
+        "শিশুর জ্বর"
+      ],
+      "keywords": [
+        "paediatric fever",
+        "pediatric fever",
+        "child fever",
+        "kid fever"
+      ],
+      "investigations": [
+        "CBC",
+        "Urine R/M/E"
+      ],
+      "advice": [
+        "শরীর ভেজা কাপড় দিয়ে মুছে দেবেন",
+        "বুকের দুধ/তরল খাবার চালিয়ে যাবেন",
+        "খিঁচুনি, অতিরিক্ত ঘুম ঘুম ভাব বা খেতে না পারলে দ্রুত হাসপাতালে আনবেন"
+      ],
+      "red_flags": [
+        "Dose paracetamol by weight (10–15 mg/kg/dose, max 4 doses/day)",
+        "Infant <3 months with fever → refer"
+      ]
+    },
+    {
+      "id": "dengue",
+      "name": "Dengue Fever",
+      "category": "Infectious Disease",
+      "bangla_aliases": [
+        "ডেঙ্গু",
+        "ডেঙ্গি"
+      ],
+      "keywords": [
+        "dengue",
+        "ns1",
+        "platelet low",
+        "breakbone fever"
+      ],
+      "investigations": [
+        "NS1 Ag",
+        "CBC",
+        "Dengue IgM/IgG",
+        "SGPT"
+      ],
+      "advice": [
+        "প্রচুর পানি, ডাবের পানি, স্যালাইন, ফলের রস খাবেন",
+        "ব্যথানাশক (Aspirin/Diclofenac/Ibuprofen) একেবারেই খাবেন না",
+        "পেট ব্যথা, বমি, রক্তপাত বা অতিরিক্ত দুর্বলতা হলে দ্রুত হাসপাতালে যাবেন",
+        "প্রতিদিন CBC (প্লাটিলেট) পরীক্ষা করবেন"
+      ],
+      "red_flags": [
+        "NSAIDs & antiplatelets CONTRAINDICATED",
+        "Warning signs: abdominal pain, persistent vomiting, bleeding, lethargy, rising HCT with falling platelets → admit"
+      ]
+    },
+    {
+      "id": "typhoid",
+      "name": "Enteric Fever (Typhoid)",
+      "category": "Infectious Disease",
+      "bangla_aliases": [
+        "টাইফয়েড"
+      ],
+      "keywords": [
+        "typhoid",
+        "enteric fever",
+        "salmonella",
+        "widal"
+      ],
+      "investigations": [
+        "Blood C/S",
+        "CBC",
+        "Widal test"
+      ],
+      "advice": [
+        "ফুটানো পানি পান করবেন",
+        "সহজপাচ্য খাবার খাবেন",
+        "ওষুধের কোর্স পূর্ণ করবেন"
+      ],
+      "red_flags": [
+        "Abdominal pain / GI bleed in week 2–3 → perforation risk"
+      ]
+    },
+    {
+      "id": "common-cold",
+      "name": "Common Cold / URTI",
+      "category": "Respiratory",
+      "bangla_aliases": [
+        "সর্দি",
+        "ঠান্ডা",
+        "সর্দি কাশি",
+        "নাক দিয়ে পানি"
+      ],
+      "keywords": [
+        "cold",
+        "urti",
+        "runny nose",
+        "sneezing",
+        "coryza",
+        "flu"
+      ],
+      "investigations": [],
+      "advice": [
+        "কুসুম গরম পানি পান করবেন",
+        "গরম পানির ভাপ নেবেন",
+        "ঠান্ডা পানীয় পরিহার করবেন"
+      ],
+      "red_flags": []
+    },
+    {
+      "id": "pharyngitis",
+      "name": "Acute Pharyngitis / Tonsillitis",
+      "category": "ENT",
+      "bangla_aliases": [
+        "গলা ব্যথা",
+        "টনসিল",
+        "গলায় ঘা"
+      ],
+      "keywords": [
+        "sore throat",
+        "tonsillitis",
+        "pharyngitis",
+        "throat pain"
+      ],
+      "investigations": [
+        "CBC",
+        "Throat swab C/S"
+      ],
+      "advice": [
+        "কুসুম গরম লবণ পানি দিয়ে দিনে ৩-৪ বার গার্গল করবেন",
+        "ঠান্ডা খাবার পরিহার করবেন"
+      ],
+      "red_flags": [
+        "Drooling, trismus, unilateral swelling → peritonsillar abscess"
+      ]
+    },
+    {
+      "id": "bronchitis",
+      "name": "Acute Bronchitis",
+      "category": "Respiratory",
+      "bangla_aliases": [
+        "কাশি",
+        "বুকে কফ",
+        "শুকনো কাশি",
+        "ব্রঙ্কাইটিস"
+      ],
+      "keywords": [
+        "cough",
+        "bronchitis",
+        "productive cough",
+        "chest congestion",
+        "sputum"
+      ],
+      "investigations": [
+        "Chest X-ray P/A view",
+        "CBC"
+      ],
+      "advice": [
+        "কুসুম গরম পানি ও গরম পানির ভাপ নেবেন",
+        "ধূমপান বর্জন",
+        "ধুলাবালি এড়িয়ে চলবেন"
+      ],
+      "red_flags": [
+        "Most cases viral — antibiotics only if bacterial features",
+        "Cough >3 weeks → Sputum for AFB / CXR (TB)"
+      ]
+    },
+    {
+      "id": "cap",
+      "name": "Community-Acquired Pneumonia",
+      "category": "Respiratory",
+      "bangla_aliases": [
+        "নিউমোনিয়া",
+        "ফুসফুসে সংক্রমণ"
+      ],
+      "keywords": [
+        "pneumonia",
+        "lung infection",
+        "cap",
+        "lrti"
+      ],
+      "investigations": [
+        "Chest X-ray P/A view",
+        "CBC",
+        "CRP",
+        "Sputum for Gram stain & C/S",
+        "SpO2"
+      ],
+      "advice": [
+        "পর্যাপ্ত বিশ্রাম ও তরল খাবার",
+        "শ্বাসকষ্ট বাড়লে দ্রুত হাসপাতালে যাবেন"
+      ],
+      "red_flags": [
+        "CURB-65 ≥2, SpO2 <92% → admit"
+      ]
+    },
+    {
+      "id": "asthma",
+      "name": "Bronchial Asthma",
+      "category": "Respiratory",
+      "bangla_aliases": [
+        "হাঁপানি",
+        "শ্বাসকষ্ট",
+        "অ্যাজমা",
+        "বুকে সাঁই সাঁই শব্দ"
+      ],
+      "keywords": [
+        "asthma",
+        "wheeze",
+        "shortness of breath",
+        "breathlessness",
+        "sob"
+      ],
+      "investigations": [
+        "Spirometry",
+        "PEFR",
+        "Chest X-ray P/A view",
+        "CBC (Eosinophil count)"
+      ],
+      "advice": [
+        "ইনহেলার সঠিক নিয়মে ব্যবহার করবেন",
+        "ধুলাবালি, ধোঁয়া ও ঠান্ডা এড়িয়ে চলবেন",
+        "সাথে সবসময় রিলিভার ইনহেলার রাখবেন"
+      ],
+      "red_flags": [
+        "Avoid beta blockers & NSAIDs in asthma",
+        "Unable to speak in sentences / SpO2 <92% → acute severe asthma"
+      ]
+    },
+    {
+      "id": "allergic-rhinitis",
+      "name": "Allergic Rhinitis",
+      "category": "ENT",
+      "bangla_aliases": [
+        "এলার্জি",
+        "হাঁচি",
+        "নাক বন্ধ",
+        "নাকের এলার্জি"
+      ],
+      "keywords": [
+        "allergy",
+        "sneezing",
+        "nasal blockage",
+        "rhinitis",
+        "hay fever",
+        "itchy nose"
+      ],
+      "investigations": [
+        "CBC (Eosinophil count)",
+        "S. IgE"
+      ],
+      "advice": [
+        "ধুলাবালি ও ঠান্ডা এড়িয়ে চলবেন",
+        "বাইরে মাস্ক ব্যবহার করবেন"
+      ],
+      "red_flags": [
+        "Topical decongestant ≤5 days (rebound congestion)"
+      ]
+    },
+    {
+      "id": "urticaria",
+      "name": "Urticaria / Allergic Skin Rash",
+      "category": "Dermatology",
+      "bangla_aliases": [
+        "চুলকানি",
+        "আমবাত",
+        "চাকা চাকা দাগ",
+        "এলার্জি র‍্যাশ"
+      ],
+      "keywords": [
+        "urticaria",
+        "hives",
+        "itching",
+        "pruritus",
+        "rash",
+        "skin allergy"
+      ],
+      "investigations": [
+        "CBC (Eosinophil count)",
+        "Stool R/M/E"
+      ],
+      "advice": [
+        "যে খাবারে এলার্জি হয় (চিংড়ি, বেগুন, গরুর মাংস ইত্যাদি) এড়িয়ে চলবেন",
+        "সুতির ঢিলেঢালা কাপড় পরবেন"
+      ],
+      "red_flags": [
+        "Lip/tongue swelling or breathlessness → anaphylaxis, give adrenaline"
+      ]
+    },
+    {
+      "id": "uti",
+      "name": "Urinary Tract Infection",
+      "category": "Urology",
+      "bangla_aliases": [
+        "প্রস্রাবে জ্বালাপোড়া",
+        "প্রস্রাবে ইনফেকশন",
+        "ঘন ঘন প্রস্রাব"
+      ],
+      "keywords": [
+        "uti",
+        "dysuria",
+        "burning micturition",
+        "cystitis",
+        "frequency of urine"
+      ],
+      "investigations": [
+        "Urine R/M/E",
+        "Urine C/S",
+        "USG of KUB"
+      ],
+      "advice": [
+        "প্রতিদিন ৩ লিটার পানি পান করবেন",
+        "প্রস্রাব আটকে রাখবেন না",
+        "পরিষ্কার-পরিচ্ছন্ন থাকবেন"
+      ],
+      "red_flags": [
+        "Fever with loin pain → pyelonephritis",
+        "Pregnancy: avoid fluoroquinolones"
+      ]
+    },
+    {
+      "id": "gastroenteritis",
+      "name": "Acute Gastroenteritis / Diarrhoea",
+      "category": "Gastroenterology",
+      "bangla_aliases": [
+        "ডায়রিয়া",
+        "পাতলা পায়খানা",
+        "পেট খারাপ",
+        "বমি",
+        "আমাশয়"
+      ],
+      "keywords": [
+        "diarrhea",
+        "diarrhoea",
+        "loose motion",
+        "gastroenteritis",
+        "vomiting",
+        "dysentery"
+      ],
+      "investigations": [
+        "Stool R/M/E",
+        "S. Electrolytes",
+        "CBC"
+      ],
+      "advice": [
+        "প্রতিবার পাতলা পায়খানার পর খাবার স্যালাইন খাবেন",
+        "স্বাভাবিক খাবার চালিয়ে যাবেন",
+        "হাত সাবান দিয়ে ধোবেন",
+        "প্রস্রাব কমে গেলে বা খুব দুর্বল হলে হাসপাতালে যাবেন"
+      ],
+      "red_flags": [
+        "Signs of dehydration (sunken eyes, low urine) → IV fluids",
+        "Children: zinc 10–14 days"
+      ]
+    },
+    {
+      "id": "amoebiasis",
+      "name": "Amoebiasis / Giardiasis",
+      "category": "Gastroenterology",
+      "bangla_aliases": [
+        "আমাশয়",
+        "আম পড়া",
+        "পেট কামড়ানো"
+      ],
+      "keywords": [
+        "amoebic dysentery",
+        "giardia",
+        "mucus stool",
+        "amoebiasis"
+      ],
+      "investigations": [
+        "Stool R/M/E"
+      ],
+      "advice": [
+        "ওষুধ চলাকালীন ও শেষ হওয়ার ৪৮ ঘণ্টা পর পর্যন্ত অ্যালকোহল নিষেধ",
+        "ফুটানো পানি পান করবেন"
+      ],
+      "red_flags": []
+    },
+    {
+      "id": "helminthiasis",
+      "name": "Worm Infestation (Helminthiasis)",
+      "category": "Gastroenterology",
+      "bangla_aliases": [
+        "কৃমি",
+        "পেটে কৃমি"
+      ],
+      "keywords": [
+        "worm",
+        "helminth",
+        "deworming",
+        "roundworm",
+        "threadworm"
+      ],
+      "investigations": [
+        "Stool R/M/E"
+      ],
+      "advice": [
+        "পরিবারের সবাই একসাথে কৃমির ওষুধ খাবেন",
+        "নখ ছোট রাখবেন, খাওয়ার আগে হাত ধোবেন",
+        "৩ মাস পর আবার খাবেন"
+      ],
+      "red_flags": [
+        "Avoid albendazole in pregnancy (1st trimester)"
+      ]
+    },
+    {
+      "id": "ibs",
+      "name": "Irritable Bowel Syndrome",
+      "category": "Gastroenterology",
+      "bangla_aliases": [
+        "আইবিএস",
+        "পেটের পীড়া",
+        "বারবার পায়খানা"
+      ],
+      "keywords": [
+        "ibs",
+        "irritable bowel",
+        "abdominal cramps",
+        "altered bowel habit"
+      ],
+      "investigations": [
+        "Stool R/M/E",
+        "CBC",
+        "USG of whole abdomen"
+      ],
+      "advice": [
+        "দুধ ও দুগ্ধজাত খাবার কম খাবেন",
+        "দুশ্চিন্তা কমাবেন",
+        "আঁশযুক্ত খাবার খাবেন"
+      ],
+      "red_flags": [
+        "Age >50, weight loss, rectal bleeding → colonoscopy"
+      ]
+    },
+    {
+      "id": "constipation",
+      "name": "Constipation",
+      "category": "Gastroenterology",
+      "bangla_aliases": [
+        "কোষ্ঠকাঠিন্য",
+        "পায়খানা কষা"
+      ],
+      "keywords": [
+        "constipation",
+        "hard stool",
+        "no bowel movement"
+      ],
+      "investigations": [],
+      "advice": [
+        "প্রতিদিন ২-৩ লিটার পানি পান করবেন",
+        "শাকসবজি, ফলমূল ও আঁশযুক্ত খাবার বেশি খাবেন",
+        "নিয়মিত হাঁটবেন"
+      ],
+      "red_flags": []
+    },
+    {
+      "id": "haemorrhoids",
+      "name": "Haemorrhoids (Piles)",
+      "category": "Surgery",
+      "bangla_aliases": [
+        "পাইলস",
+        "অর্শ",
+        "পায়খানার সাথে রক্ত"
+      ],
+      "keywords": [
+        "piles",
+        "hemorrhoids",
+        "haemorrhoids",
+        "bleeding per rectum",
+        "anal pain"
+      ],
+      "investigations": [
+        "Proctoscopy",
+        "CBC"
+      ],
+      "advice": [
+        "কুসুম গরম পানিতে দিনে ২ বার ১৫ মিনিট বসবেন (Sitz bath)",
+        "কোষ্ঠকাঠিন্য এড়াতে আঁশযুক্ত খাবার ও পানি বেশি খাবেন",
+        "দীর্ঘক্ষণ টয়লেটে বসবেন না"
+      ],
+      "red_flags": [
+        "Rectal bleeding >40 yrs → exclude colorectal cancer"
+      ]
+    },
+    {
+      "id": "tension-headache",
+      "name": "Tension-type Headache",
+      "category": "Neurology",
+      "bangla_aliases": [
+        "মাথা ব্যথা",
+        "মাথা ধরা",
+        "টেনশন মাথা ব্যথা"
+      ],
+      "keywords": [
+        "headache",
+        "head pain",
+        "tension headache",
+        "stress headache"
+      ],
+      "investigations": [],
+      "advice": [
+        "পর্যাপ্ত ঘুমাবেন",
+        "দীর্ঘক্ষণ মোবাইল/কম্পিউটার স্ক্রিন এড়িয়ে চলবেন",
+        "দুশ্চিন্তা কমাবেন"
+      ],
+      "red_flags": [
+        "Thunderclap / worst-ever headache, neuro deficit, fever with neck stiffness → urgent"
+      ]
+    },
+    {
+      "id": "migraine",
+      "name": "Migraine",
+      "category": "Neurology",
+      "bangla_aliases": [
+        "মাইগ্রেন",
+        "আধকপালি"
+      ],
+      "keywords": [
+        "migraine",
+        "one sided headache",
+        "hemicrania",
+        "photophobia"
+      ],
+      "investigations": [],
+      "advice": [
+        "অন্ধকার, শান্ত ঘরে বিশ্রাম নেবেন",
+        "না খেয়ে থাকবেন না",
+        "পর্যাপ্ত ঘুমাবেন",
+        "চকলেট, পনির, কফি কমাবেন"
+      ],
+      "red_flags": [
+        "Propranolol prophylaxis: avoid in asthma"
+      ]
+    },
+    {
+      "id": "vertigo",
+      "name": "Vertigo (BPPV / Vestibular)",
+      "category": "Neurology",
+      "bangla_aliases": [
+        "মাথা ঘোরা",
+        "চক্কর"
+      ],
+      "keywords": [
+        "vertigo",
+        "dizziness",
+        "giddiness",
+        "bppv",
+        "spinning"
+      ],
+      "investigations": [
+        "BP (lying & standing)",
+        "RBS",
+        "ECG"
+      ],
+      "advice": [
+        "হঠাৎ মাথা ঘোরাবেন না, ধীরে উঠবেন",
+        "মাথা ঘোরার সময় গাড়ি চালাবেন না"
+      ],
+      "red_flags": [
+        "Vertigo + diplopia, dysarthria, ataxia → posterior circulation stroke"
+      ]
+    },
+    {
+      "id": "oa-knee",
+      "name": "Osteoarthritis (Knee)",
+      "category": "Orthopaedics",
+      "bangla_aliases": [
+        "হাঁটু ব্যথা",
+        "বাত ব্যথা",
+        "জয়েন্টে ব্যথা"
+      ],
+      "keywords": [
+        "knee pain",
+        "osteoarthritis",
+        "oa",
+        "joint pain",
+        "arthritis"
+      ],
+      "investigations": [
+        "X-ray of both knee joints",
+        "CBC",
+        "S. Uric acid"
+      ],
+      "advice": [
+        "ওজন কমাবেন",
+        "সিঁড়ি ভাঙা ও নিচু হয়ে বসা (পিঁড়ি/টয়লেট) এড়িয়ে চলবেন",
+        "হাই কমোড ব্যবহার করবেন",
+        "নিয়মিত ফিজিওথেরাপি ব্যায়াম করবেন"
+      ],
+      "red_flags": []
+    },
+    {
+      "id": "low-back-pain",
+      "name": "Low Back Pain (Mechanical)",
+      "category": "Orthopaedics",
+      "bangla_aliases": [
+        "কোমর ব্যথা",
+        "পিঠে ব্যথা",
+        "মাজা ব্যথা"
+      ],
+      "keywords": [
+        "back pain",
+        "lbp",
+        "lumbago",
+        "sciatica",
+        "lumbar pain"
+      ],
+      "investigations": [
+        "X-ray L/S spine (AP & lateral)"
+      ],
+      "advice": [
+        "শক্ত বিছানায় ঘুমাবেন",
+        "ভারী জিনিস তুলবেন না",
+        "সামনে ঝুঁকে কাজ করবেন না"
+      ],
+      "red_flags": [
+        "Saddle anaesthesia, bladder/bowel dysfunction → cauda equina, urgent MRI"
+      ]
+    },
+    {
+      "id": "neuropathy",
+      "name": "Peripheral Neuropathy",
+      "category": "Neurology",
+      "bangla_aliases": [
+        "হাত পা জ্বালা",
+        "ঝিঁঝি",
+        "হাত পা অবশ"
+      ],
+      "keywords": [
+        "neuropathy",
+        "tingling",
+        "numbness",
+        "burning feet",
+        "paresthesia"
+      ],
+      "investigations": [
+        "FBS",
+        "HbA1c",
+        "S. B12"
+      ],
+      "advice": [
+        "সুগার নিয়ন্ত্রণে রাখবেন",
+        "পায়ের যত্ন নেবেন, খালি পায়ে হাঁটবেন না"
+      ],
+      "red_flags": []
+    },
+    {
+      "id": "tinea",
+      "name": "Fungal Skin Infection (Tinea / Ringworm)",
+      "category": "Dermatology",
+      "bangla_aliases": [
+        "দাদ",
+        "ছত্রাক",
+        "চুলকানি দাদ"
+      ],
+      "keywords": [
+        "tinea",
+        "ringworm",
+        "fungal infection",
+        "dermatophytosis",
+        "jock itch"
+      ],
+      "investigations": [
+        "Skin scraping for fungus (KOH)"
+      ],
+      "advice": [
+        "আক্রান্ত স্থান শুকনো ও পরিষ্কার রাখবেন",
+        "নিজের তোয়ালে-কাপড় আলাদা রাখবেন",
+        "সুতির ঢিলেঢালা কাপড় পরবেন",
+        "স্টেরয়েড ক্রিম ব্যবহার করবেন না"
+      ],
+      "red_flags": []
+    },
+    {
+      "id": "conjunctivitis",
+      "name": "Bacterial Conjunctivitis",
+      "category": "Ophthalmology",
+      "bangla_aliases": [
+        "চোখ উঠা",
+        "চোখ লাল",
+        "চোখে পিচুটি"
+      ],
+      "keywords": [
+        "red eye",
+        "conjunctivitis",
+        "eye discharge",
+        "pink eye"
+      ],
+      "investigations": [],
+      "advice": [
+        "চোখে হাত দেবেন না",
+        "নিজের রুমাল-তোয়ালে আলাদা রাখবেন",
+        "কালো চশমা ব্যবহার করবেন"
+      ],
+      "red_flags": [
+        "Pain, photophobia, reduced vision → refer to ophthalmologist"
+      ]
+    },
+    {
+      "id": "anxiety-insomnia",
+      "name": "Anxiety / Insomnia",
+      "category": "Psychiatry",
+      "bangla_aliases": [
+        "ঘুম না হওয়া",
+        "অনিদ্রা",
+        "দুশ্চিন্তা",
+        "টেনশন"
+      ],
+      "keywords": [
+        "insomnia",
+        "sleeplessness",
+        "anxiety",
+        "stress",
+        "panic"
+      ],
+      "investigations": [
+        "TSH"
+      ],
+      "advice": [
+        "প্রতিদিন একই সময়ে ঘুমাতে যাবেন",
+        "রাতে চা-কফি ও মোবাইল ব্যবহার এড়িয়ে চলবেন",
+        "নিয়মিত হাঁটবেন"
+      ],
+      "red_flags": [
+        "Benzodiazepine: short course only (dependence)"
+      ]
+    }
+  ],
+  "medicines": [
+    {
+      "id": "seclo-20",
+      "brand_name": "Seclo 20",
+      "generic_name": "Omeprazole",
+      "strength": "20 mg",
+      "dosage_form": "Capsule (Delayed Release)",
+      "company": "Square",
+      "drug_class": "PPI",
+      "default_frequency": "1+0+1",
+      "default_duration": "14 days",
+      "instruction": "খাবারের ৩০ মিনিট আগে",
+      "flags": [],
+      "source": "seed"
+    },
+    {
+      "id": "maxpro-20",
+      "brand_name": "Maxpro 20",
+      "generic_name": "Esomeprazole",
+      "strength": "20 mg",
+      "dosage_form": "Tablet (Enteric Coated)",
+      "company": "Renata",
+      "drug_class": "PPI",
+      "default_frequency": "1+0+1",
+      "default_duration": "14 days",
+      "instruction": "খাবারের ৩০ মিনিট আগে",
+      "flags": [],
+      "source": "seed"
+    },
+    {
+      "id": "sergel-20",
+      "brand_name": "Sergel 20",
+      "generic_name": "Esomeprazole",
+      "strength": "20 mg",
+      "dosage_form": "Capsule (Delayed Release)",
+      "company": "Healthcare",
+      "drug_class": "PPI",
+      "default_frequency": "1+0+1",
+      "default_duration": "14 days",
+      "instruction": "খাবারের ৩০ মিনিট আগে",
+      "flags": [],
+      "source": "seed"
+    },
+    {
+      "id": "pantonix-40",
+      "brand_name": "Pantonix 40",
+      "generic_name": "Pantoprazole",
+      "strength": "40 mg",
+      "dosage_form": "Tablet (Enteric Coated)",
+      "company": "Incepta",
+      "drug_class": "PPI",
+      "default_frequency": "1+0+0",
+      "default_duration": "14 days",
+      "instruction": "খাবারের ৩০ মিনিট আগে",
+      "flags": [],
+      "source": "seed"
+    },
+    {
+      "id": "entacyd-plus",
+      "brand_name": "Entacyd Plus",
+      "generic_name": "Aluminium Hydroxide + Magnesium Hydroxide + Simethicone",
+      "strength": "(200 mg+400 mg+30 mg)/5 ml",
+      "dosage_form": "Oral Suspension",
+      "company": "Square",
+      "drug_class": "Antacid",
+      "default_frequency": "2+2+2",
+      "default_duration": "7 days",
+      "instruction": "খাবারের ১ ঘণ্টা পর",
+      "unit": "tsf",
+      "flags": [],
+      "source": "seed"
+    },
+    {
+      "id": "omidon-10",
+      "brand_name": "Omidon 10",
+      "generic_name": "Domperidone",
+      "strength": "10 mg",
+      "dosage_form": "Tablet",
+      "company": "Incepta",
+      "drug_class": "Prokinetic / Antiemetic",
+      "default_frequency": "1+1+1",
+      "default_duration": "7 days",
+      "instruction": "খাবারের ৩০ মিনিট আগে",
+      "flags": [],
+      "source": "seed"
+    },
+    {
+      "id": "algin-50",
+      "brand_name": "Algin 50",
+      "generic_name": "Tiemonium Methylsulphate",
+      "strength": "50 mg",
+      "dosage_form": "Tablet",
+      "company": "Renata",
+      "drug_class": "Antispasmodic",
+      "default_frequency": "1+1+1",
+      "default_duration": "5 days",
+      "instruction": "খাবারের পর",
+      "flags": [],
+      "source": "seed"
+    },
+    {
+      "id": "avolac",
+      "brand_name": "Avolac",
+      "generic_name": "Lactulose",
+      "strength": "3.35 gm/5 ml",
+      "dosage_form": "Oral Solution",
+      "company": "Aristopharma",
+      "drug_class": "Osmotic laxative",
+      "default_frequency": "0+0+3",
+      "default_duration": "14 days",
+      "instruction": "রাতে ঘুমানোর আগে",
+      "unit": "tsf",
+      "flags": [],
+      "source": "seed"
+    },
+    {
+      "id": "ispergul",
+      "brand_name": "Ispergul",
+      "generic_name": "Ispaghula [Psyllium] Husk",
+      "strength": "3.5 gm/5.4 gm",
+      "dosage_form": "Effervescent Powder",
+      "company": "Square",
+      "drug_class": "Bulk-forming laxative",
+      "default_frequency": "0+0+1",
+      "default_duration": "1 month",
+      "instruction": "১ গ্লাস পানিতে গুলিয়ে রাতে",
+      "unit": "sachet",
+      "flags": [],
+      "source": "seed"
+    },
+    {
+      "id": "daflon-500",
+      "brand_name": "Daflon 500",
+      "generic_name": "Micronised Diosmin + Hesperidin",
+      "strength": "450 mg+50 mg",
+      "dosage_form": "Tablet",
+      "company": "Servier",
+      "drug_class": "Venotonic",
+      "default_frequency": "1+0+1",
+      "default_duration": "14 days",
+      "instruction": "খাবারের পর",
+      "flags": [],
+      "source": "seed"
+    },
+    {
+      "id": "zimax-500",
+      "brand_name": "Zimax 500",
+      "generic_name": "Azithromycin",
+      "strength": "500 mg",
+      "dosage_form": "Tablet",
+      "company": "Square",
+      "drug_class": "Macrolide",
+      "default_frequency": "1+0+0",
+      "default_duration": "3 days",
+      "instruction": "খাবারের ১ ঘণ্টা আগে বা ২ ঘণ্টা পরে",
+      "flags": [
+        "antibiotic"
+      ],
+      "source": "seed"
+    },
+    {
+      "id": "azithrocin-500",
+      "brand_name": "Azithrocin 500",
+      "generic_name": "Azithromycin",
+      "strength": "500 mg",
+      "dosage_form": "Tablet",
+      "company": "Beximco",
+      "drug_class": "Macrolide",
+      "default_frequency": "1+0+0",
+      "default_duration": "3 days",
+      "instruction": "খাবারের ১ ঘণ্টা আগে বা ২ ঘণ্টা পরে",
+      "flags": [
+        "antibiotic"
+      ],
+      "source": "seed"
+    },
+    {
+      "id": "remac-500",
+      "brand_name": "Remac 500",
+      "generic_name": "Clarithromycin",
+      "strength": "500 mg",
+      "dosage_form": "Tablet",
+      "company": "Square",
+      "drug_class": "Macrolide",
+      "default_frequency": "1+0+1",
+      "default_duration": "7 days",
+      "instruction": "খাবারের পর",
+      "flags": [
+        "antibiotic"
+      ],
+      "source": "seed"
+    },
+    {
+      "id": "cef3-200",
+      "brand_name": "Cef-3 200",
+      "generic_name": "Cefixime",
+      "strength": "200 mg",
+      "dosage_form": "Capsule",
+      "company": "Square",
+      "drug_class": "Cephalosporin (3rd gen)",
+      "default_frequency": "1+0+1",
+      "default_duration": "7 days",
+      "instruction": "খাবারের পর",
+      "flags": [
+        "antibiotic"
+      ],
+      "source": "seed"
+    },
+    {
+      "id": "cefotil-500",
+      "brand_name": "Cefotil 500",
+      "generic_name": "Cefuroxime Axetil",
+      "strength": "500 mg",
+      "dosage_form": "Tablet",
+      "company": "Square",
+      "drug_class": "Cephalosporin (2nd gen)",
+      "default_frequency": "1+0+1",
+      "default_duration": "7 days",
+      "instruction": "খাবারের পর",
+      "flags": [
+        "antibiotic"
+      ],
+      "source": "seed"
+    },
+    {
+      "id": "moxacil-500",
+      "brand_name": "Moxacil 500",
+      "generic_name": "Amoxicillin",
+      "strength": "500 mg",
+      "dosage_form": "Capsule",
+      "company": "Square",
+      "drug_class": "Penicillin",
+      "default_frequency": "1+1+1",
+      "default_duration": "7 days",
+      "instruction": "খাবারের পর",
+      "flags": [
+        "antibiotic"
+      ],
+      "source": "seed"
+    },
+    {
+      "id": "moxaclav-625",
+      "brand_name": "Moxaclav 625",
+      "generic_name": "Amoxicillin + Clavulanic Acid",
+      "strength": "500 mg+125 mg",
+      "dosage_form": "Tablet",
+      "company": "Square",
+      "drug_class": "Penicillin",
+      "default_frequency": "1+0+1",
+      "default_duration": "7 days",
+      "instruction": "খাবারের পর",
+      "flags": [
+        "antibiotic"
+      ],
+      "source": "seed"
+    },
+    {
+      "id": "ciprocin-500",
+      "brand_name": "Ciprocin 500",
+      "generic_name": "Ciprofloxacin",
+      "strength": "500 mg",
+      "dosage_form": "Tablet",
+      "company": "Square",
+      "drug_class": "Fluoroquinolone",
+      "default_frequency": "1+0+1",
+      "default_duration": "5 days",
+      "instruction": "খাবারের পর",
+      "flags": [
+        "antibiotic",
+        "fluoroquinolone",
+        "pregnancy_avoid"
+      ],
+      "source": "seed"
+    },
+    {
+      "id": "amodis-400",
+      "brand_name": "Amodis 400",
+      "generic_name": "Metronidazole",
+      "strength": "400 mg",
+      "dosage_form": "Tablet",
+      "company": "Square",
+      "drug_class": "Nitroimidazole",
+      "default_frequency": "1+1+1",
+      "default_duration": "7 days",
+      "instruction": "খাবারের পর",
+      "flags": [
+        "antibiotic",
+        "no_alcohol"
+      ],
+      "source": "seed"
+    },
+    {
+      "id": "filmet-400",
+      "brand_name": "Filmet 400",
+      "generic_name": "Metronidazole",
+      "strength": "400 mg",
+      "dosage_form": "Tablet",
+      "company": "Beximco",
+      "drug_class": "Nitroimidazole",
+      "default_frequency": "1+1+1",
+      "default_duration": "7 days",
+      "instruction": "খাবারের পর",
+      "flags": [
+        "antibiotic",
+        "no_alcohol"
+      ],
+      "source": "seed"
+    },
+    {
+      "id": "flugal-150",
+      "brand_name": "Flugal 150",
+      "generic_name": "Fluconazole",
+      "strength": "150 mg",
+      "dosage_form": "Capsule",
+      "company": "Square",
+      "drug_class": "Azole antifungal",
+      "default_frequency": "1 (weekly)",
+      "default_duration": "4 weeks",
+      "instruction": "সপ্তাহে ১টি, খাবারের পর",
+      "flags": [
+        "pregnancy_avoid"
+      ],
+      "source": "seed"
+    },
+    {
+      "id": "almex-400",
+      "brand_name": "Almex 400",
+      "generic_name": "Albendazole",
+      "strength": "400 mg",
+      "dosage_form": "Chewable Tablet",
+      "company": "Square",
+      "drug_class": "Anthelmintic",
+      "default_frequency": "0+0+1",
+      "default_duration": "Single dose",
+      "instruction": "রাতে খাবারের পর চিবিয়ে",
+      "flags": [
+        "pregnancy_avoid"
+      ],
+      "source": "seed"
+    },
+    {
+      "id": "afun",
+      "brand_name": "Afun",
+      "generic_name": "Clotrimazole",
+      "strength": "1%",
+      "dosage_form": "Cream",
+      "company": "Square",
+      "drug_class": "Topical antifungal",
+      "default_frequency": "1+0+1",
+      "default_duration": "4 weeks",
+      "instruction": "আক্রান্ত স্থানে পাতলা করে লাগাবেন",
+      "unit": "application",
+      "flags": [],
+      "source": "seed"
+    },
+    {
+      "id": "ciprocin-eye",
+      "brand_name": "Ciprocin Eye Drops",
+      "generic_name": "Ciprofloxacin",
+      "strength": "0.30%",
+      "dosage_form": "Ophthalmic Solution",
+      "company": "Square",
+      "drug_class": "Topical antibiotic (ophthalmic)",
+      "default_frequency": "1+1+1+1",
+      "default_duration": "7 days",
+      "instruction": "প্রতি চোখে ১ ফোঁটা করে",
+      "unit": "drop",
+      "flags": [],
+      "source": "seed"
+    },
+    {
+      "id": "napa-500",
+      "brand_name": "Napa 500",
+      "generic_name": "Paracetamol",
+      "strength": "500 mg",
+      "dosage_form": "Tablet",
+      "company": "Beximco",
+      "drug_class": "Analgesic / Antipyretic",
+      "default_frequency": "1+1+1",
+      "default_duration": "3 days",
+      "instruction": "খাবারের পর (জ্বর/ব্যথা থাকলে)",
+      "flags": [
+        "paracetamol"
+      ],
+      "source": "seed"
+    },
+    {
+      "id": "ace-500",
+      "brand_name": "Ace 500",
+      "generic_name": "Paracetamol",
+      "strength": "500 mg",
+      "dosage_form": "Tablet",
+      "company": "Square",
+      "drug_class": "Analgesic / Antipyretic",
+      "default_frequency": "1+1+1",
+      "default_duration": "3 days",
+      "instruction": "খাবারের পর (জ্বর/ব্যথা থাকলে)",
+      "flags": [
+        "paracetamol"
+      ],
+      "source": "seed"
+    },
+    {
+      "id": "napa-extend",
+      "brand_name": "Napa Extend",
+      "generic_name": "Paracetamol (ER)",
+      "strength": "665 mg",
+      "dosage_form": "Tablet (Extended Release)",
+      "company": "Beximco",
+      "drug_class": "Analgesic / Antipyretic",
+      "default_frequency": "1+0+1",
+      "default_duration": "5 days",
+      "instruction": "খাবারের পর",
+      "flags": [
+        "paracetamol"
+      ],
+      "source": "seed"
+    },
+    {
+      "id": "napa-extra",
+      "brand_name": "Napa Extra",
+      "generic_name": "Paracetamol + Caffeine",
+      "strength": "500 mg+65 mg",
+      "dosage_form": "Tablet",
+      "company": "Beximco",
+      "drug_class": "Analgesic / Antipyretic",
+      "default_frequency": "1+0+1",
+      "default_duration": "As needed",
+      "instruction": "ব্যথা হলে, খাবারের পর",
+      "flags": [
+        "paracetamol"
+      ],
+      "source": "seed"
+    },
+    {
+      "id": "napa-syrup",
+      "brand_name": "Napa Syrup",
+      "generic_name": "Paracetamol",
+      "strength": "120 mg/5 ml",
+      "dosage_form": "Syrup",
+      "company": "Beximco",
+      "drug_class": "Analgesic / Antipyretic",
+      "default_frequency": "1+1+1",
+      "default_duration": "3 days",
+      "instruction": "জ্বর ১০০°F এর বেশি হলে (১৫ মি.গ্রা./কেজি)",
+      "unit": "tsf",
+      "flags": [
+        "paracetamol"
+      ],
+      "source": "seed"
+    },
+    {
+      "id": "flexi-100",
+      "brand_name": "Flexi 100",
+      "generic_name": "Aceclofenac",
+      "strength": "100 mg",
+      "dosage_form": "Tablet",
+      "company": "Square",
+      "drug_class": "NSAID",
+      "default_frequency": "1+0+1",
+      "default_duration": "7 days",
+      "instruction": "খাবারের পর",
+      "flags": [
+        "nsaid",
+        "pregnancy_avoid"
+      ],
+      "source": "seed"
+    },
+    {
+      "id": "naprosyn-500",
+      "brand_name": "Naprosyn 500",
+      "generic_name": "Naproxen",
+      "strength": "500 mg",
+      "dosage_form": "Tablet",
+      "company": "Radiant",
+      "drug_class": "NSAID",
+      "default_frequency": "1+0+1",
+      "default_duration": "7 days",
+      "instruction": "খাবারের পর",
+      "flags": [
+        "nsaid",
+        "pregnancy_avoid"
+      ],
+      "source": "seed"
+    },
+    {
+      "id": "clofenac-50",
+      "brand_name": "Clofenac 50",
+      "generic_name": "Diclofenac Sodium",
+      "strength": "50 mg",
+      "dosage_form": "Tablet",
+      "company": "Square",
+      "drug_class": "NSAID",
+      "default_frequency": "1+0+1",
+      "default_duration": "5 days",
+      "instruction": "খাবারের পর",
+      "flags": [
+        "nsaid",
+        "pregnancy_avoid"
+      ],
+      "source": "seed"
+    },
+    {
+      "id": "torax-10",
+      "brand_name": "Torax 10",
+      "generic_name": "Ketorolac Tromethamine",
+      "strength": "10 mg",
+      "dosage_form": "Tablet",
+      "company": "Square",
+      "drug_class": "NSAID",
+      "default_frequency": "1+0+1",
+      "default_duration": "3 days",
+      "instruction": "খাবারের পর",
+      "flags": [
+        "nsaid",
+        "pregnancy_avoid"
+      ],
+      "source": "seed"
+    },
+    {
+      "id": "fexo-120",
+      "brand_name": "Fexo 120",
+      "generic_name": "Fexofenadine",
+      "strength": "120 mg",
+      "dosage_form": "Tablet",
+      "company": "Square",
+      "drug_class": "Antihistamine (non-sedating)",
+      "default_frequency": "0+0+1",
+      "default_duration": "7 days",
+      "instruction": "খাবারের পর",
+      "flags": [],
+      "source": "seed"
+    },
+    {
+      "id": "alatrol-10",
+      "brand_name": "Alatrol 10",
+      "generic_name": "Cetirizine",
+      "strength": "10 mg",
+      "dosage_form": "Tablet",
+      "company": "Square",
+      "drug_class": "Antihistamine",
+      "default_frequency": "0+0+1",
+      "default_duration": "7 days",
+      "instruction": "রাতে ঘুমানোর আগে",
+      "flags": [
+        "sedative"
+      ],
+      "source": "seed"
+    },
+    {
+      "id": "monas-10",
+      "brand_name": "Monas 10",
+      "generic_name": "Montelukast",
+      "strength": "10 mg",
+      "dosage_form": "Tablet",
+      "company": "ACME",
+      "drug_class": "Leukotriene receptor antagonist",
+      "default_frequency": "0+0+1",
+      "default_duration": "1 month",
+      "instruction": "রাতে ঘুমানোর আগে",
+      "flags": [],
+      "source": "seed"
+    },
+    {
+      "id": "azmasol-inh",
+      "brand_name": "Azmasol HFA Inhaler",
+      "generic_name": "Salbutamol",
+      "strength": "100 mcg/puff",
+      "dosage_form": "Inhaler",
+      "company": "Beximco",
+      "drug_class": "SABA bronchodilator",
+      "default_frequency": "2 puffs SOS",
+      "default_duration": "As needed",
+      "instruction": "শ্বাসকষ্ট হলে",
+      "unit": "puff",
+      "flags": [],
+      "source": "seed"
+    },
+    {
+      "id": "bexitrol-f",
+      "brand_name": "Bexitrol F",
+      "generic_name": "Salmeterol + Fluticasone Propionate",
+      "strength": "(25 mcg+250 mcg)/puff",
+      "dosage_form": "Inhaler",
+      "company": "Beximco",
+      "drug_class": "ICS + LABA",
+      "default_frequency": "2+0+2",
+      "default_duration": "1 month",
+      "instruction": "ব্যবহারের পর কুলি করবেন",
+      "unit": "puff",
+      "flags": [],
+      "source": "seed"
+    },
+    {
+      "id": "cortan-10",
+      "brand_name": "Cortan 10",
+      "generic_name": "Prednisolone",
+      "strength": "10 mg",
+      "dosage_form": "Tablet",
+      "company": "Incepta",
+      "drug_class": "Corticosteroid",
+      "default_frequency": "2+0+0",
+      "default_duration": "5 days",
+      "instruction": "সকালে খাবারের পর",
+      "flags": [
+        "steroid"
+      ],
+      "source": "seed"
+    },
+    {
+      "id": "adovas",
+      "brand_name": "Adovas",
+      "generic_name": "Adhatoda vasica (Basak)",
+      "strength": "Herbal",
+      "dosage_form": "Syrup",
+      "company": "Square",
+      "drug_class": "Herbal expectorant",
+      "default_frequency": "2+2+2",
+      "default_duration": "7 days",
+      "instruction": "খাবারের পর",
+      "unit": "tsf",
+      "flags": [],
+      "source": "seed"
+    },
+    {
+      "id": "antazol",
+      "brand_name": "Antazol",
+      "generic_name": "Xylometazoline Hydrochloride",
+      "strength": "0.10%",
+      "dosage_form": "Nasal Drop",
+      "company": "Square",
+      "drug_class": "Nasal decongestant",
+      "default_frequency": "2+0+2",
+      "default_duration": "5 days",
+      "instruction": "প্রতি নাকে ২ ফোঁটা (৫ দিনের বেশি নয়)",
+      "unit": "drop",
+      "flags": [],
+      "source": "seed"
+    },
+    {
+      "id": "calamine",
+      "brand_name": "Calamine Lotion",
+      "generic_name": "Calamine + Zinc Oxide + Glycerine",
+      "strength": "15%+5%+5%",
+      "dosage_form": "Lotion",
+      "company": "Amico",
+      "drug_class": "Topical antipruritic",
+      "default_frequency": "1+0+1",
+      "default_duration": "7 days",
+      "instruction": "চুলকানির স্থানে লাগাবেন",
+      "unit": "application",
+      "flags": [],
+      "source": "seed"
+    },
+    {
+      "id": "camlodin-5",
+      "brand_name": "Camlodin 5",
+      "generic_name": "Amlodipine",
+      "strength": "5 mg",
+      "dosage_form": "Tablet",
+      "company": "Square",
+      "drug_class": "Calcium channel blocker",
+      "default_frequency": "1+0+0",
+      "default_duration": "Continue",
+      "instruction": "খাবারের পর",
+      "flags": [],
+      "source": "seed"
+    },
+    {
+      "id": "amdocal-5",
+      "brand_name": "Amdocal 5",
+      "generic_name": "Amlodipine",
+      "strength": "5 mg",
+      "dosage_form": "Tablet",
+      "company": "Beximco",
+      "drug_class": "Calcium channel blocker",
+      "default_frequency": "1+0+0",
+      "default_duration": "Continue",
+      "instruction": "খাবারের পর",
+      "flags": [],
+      "source": "seed"
+    },
+    {
+      "id": "angilock-50",
+      "brand_name": "Angilock 50",
+      "generic_name": "Losartan Potassium",
+      "strength": "50 mg",
+      "dosage_form": "Tablet",
+      "company": "Square",
+      "drug_class": "ARB",
+      "default_frequency": "1+0+0",
+      "default_duration": "Continue",
+      "instruction": "খাবারের পর",
+      "flags": [
+        "pregnancy_avoid"
+      ],
+      "source": "seed"
+    },
+    {
+      "id": "osartil-50",
+      "brand_name": "Osartil 50",
+      "generic_name": "Losartan Potassium",
+      "strength": "50 mg",
+      "dosage_form": "Tablet",
+      "company": "Incepta",
+      "drug_class": "ARB",
+      "default_frequency": "1+0+0",
+      "default_duration": "Continue",
+      "instruction": "খাবারের পর",
+      "flags": [
+        "pregnancy_avoid"
+      ],
+      "source": "seed"
+    },
+    {
+      "id": "tenoren-50",
+      "brand_name": "Tenoren 50",
+      "generic_name": "Atenolol",
+      "strength": "50 mg",
+      "dosage_form": "Tablet",
+      "company": "ACI",
+      "drug_class": "Beta blocker",
+      "default_frequency": "1+0+0",
+      "default_duration": "Continue",
+      "instruction": "খাবারের পর",
+      "flags": [
+        "beta_blocker"
+      ],
+      "source": "seed"
+    },
+    {
+      "id": "atova-10",
+      "brand_name": "Atova 10",
+      "generic_name": "Atorvastatin",
+      "strength": "10 mg",
+      "dosage_form": "Tablet",
+      "company": "Beximco",
+      "drug_class": "Statin",
+      "default_frequency": "0+0+1",
+      "default_duration": "Continue",
+      "instruction": "খাবারের পর",
+      "flags": [
+        "pregnancy_avoid"
+      ],
+      "source": "seed"
+    },
+    {
+      "id": "ecosprin-75",
+      "brand_name": "Ecosprin 75",
+      "generic_name": "Aspirin",
+      "strength": "75 mg",
+      "dosage_form": "Tablet (Enteric Coated)",
+      "company": "ACME",
+      "drug_class": "Antiplatelet",
+      "default_frequency": "0+1+0",
+      "default_duration": "Continue",
+      "instruction": "দুপুরে খাবারের পর",
+      "flags": [
+        "antiplatelet"
+      ],
+      "source": "seed"
+    },
+    {
+      "id": "anclog-75",
+      "brand_name": "Anclog 75",
+      "generic_name": "Clopidogrel",
+      "strength": "75 mg",
+      "dosage_form": "Tablet",
+      "company": "Square",
+      "drug_class": "Antiplatelet",
+      "default_frequency": "0+1+0",
+      "default_duration": "Continue",
+      "instruction": "খাবারের পর",
+      "flags": [
+        "antiplatelet"
+      ],
+      "source": "seed"
+    },
+    {
+      "id": "comet-500",
+      "brand_name": "Comet 500",
+      "generic_name": "Metformin Hydrochloride",
+      "strength": "500 mg",
+      "dosage_form": "Tablet",
+      "company": "Square",
+      "drug_class": "Biguanide",
+      "default_frequency": "1+0+1",
+      "default_duration": "Continue",
+      "instruction": "খাবারের সাথে/পরপরই",
+      "flags": [],
+      "source": "seed"
+    },
+    {
+      "id": "comprid-xr-30",
+      "brand_name": "Comprid XR 30",
+      "generic_name": "Gliclazide",
+      "strength": "30 mg",
+      "dosage_form": "Tablet (Extended Release)",
+      "company": "Square",
+      "drug_class": "Sulfonylurea",
+      "default_frequency": "1+0+0",
+      "default_duration": "Continue",
+      "instruction": "সকালের নাস্তার আগে",
+      "flags": [
+        "hypoglycemia"
+      ],
+      "source": "seed"
+    },
+    {
+      "id": "thyrox-50",
+      "brand_name": "Thyrox 50",
+      "generic_name": "Levothyroxine Sodium",
+      "strength": "50 mcg",
+      "dosage_form": "Tablet",
+      "company": "Renata",
+      "drug_class": "Thyroid hormone",
+      "default_frequency": "1+0+0",
+      "default_duration": "Continue",
+      "instruction": "সকালে খালি পেটে, নাস্তার ৩০ মিনিট আগে",
+      "flags": [],
+      "source": "seed"
+    },
+    {
+      "id": "tryptin-10",
+      "brand_name": "Tryptin 10",
+      "generic_name": "Amitriptyline",
+      "strength": "10 mg",
+      "dosage_form": "Tablet",
+      "company": "Square",
+      "drug_class": "Tricyclic antidepressant",
+      "default_frequency": "0+0+1",
+      "default_duration": "1 month",
+      "instruction": "রাতে ঘুমানোর আগে",
+      "flags": [
+        "sedative"
+      ],
+      "source": "seed"
+    },
+    {
+      "id": "disopan-05",
+      "brand_name": "Disopan 0.5",
+      "generic_name": "Clonazepam",
+      "strength": "0.5 mg",
+      "dosage_form": "Tablet",
+      "company": "Incepta",
+      "drug_class": "Benzodiazepine",
+      "default_frequency": "0+0+1",
+      "default_duration": "14 days",
+      "instruction": "রাতে ঘুমানোর আগে",
+      "flags": [
+        "sedative",
+        "controlled"
+      ],
+      "source": "seed"
+    },
+    {
+      "id": "indever-10",
+      "brand_name": "Indever 10",
+      "generic_name": "Propranolol",
+      "strength": "10 mg",
+      "dosage_form": "Tablet",
+      "company": "ACI",
+      "drug_class": "Beta blocker",
+      "default_frequency": "1+0+1",
+      "default_duration": "1 month",
+      "instruction": "খাবারের পর",
+      "flags": [
+        "beta_blocker"
+      ],
+      "source": "seed"
+    },
+    {
+      "id": "stemetil-5",
+      "brand_name": "Stemetil 5",
+      "generic_name": "Prochlorperazine Maleate",
+      "strength": "5 mg",
+      "dosage_form": "Tablet",
+      "company": "Synovia",
+      "drug_class": "Antiemetic / Antivertigo",
+      "default_frequency": "1+1+1",
+      "default_duration": "5 days",
+      "instruction": "খাবারের পর",
+      "flags": [
+        "sedative"
+      ],
+      "source": "seed"
+    },
+    {
+      "id": "nervalin-75",
+      "brand_name": "Nervalin 75",
+      "generic_name": "Pregabalin",
+      "strength": "75 mg",
+      "dosage_form": "Capsule",
+      "company": "Beximco",
+      "drug_class": "Gabapentinoid",
+      "default_frequency": "0+0+1",
+      "default_duration": "1 month",
+      "instruction": "রাতে ঘুমানোর আগে",
+      "flags": [
+        "sedative"
+      ],
+      "source": "seed"
+    },
+    {
+      "id": "neuro-b",
+      "brand_name": "Neuro-B",
+      "generic_name": "Vitamin B1, B6 & B12",
+      "strength": "100 mg+200 mg+200 mcg",
+      "dosage_form": "Tablet",
+      "company": "Square",
+      "drug_class": "Vitamin B complex",
+      "default_frequency": "1+0+1",
+      "default_duration": "1 month",
+      "instruction": "খাবারের পর",
+      "flags": [
+        "supplement"
+      ],
+      "source": "seed"
+    },
+    {
+      "id": "calbo-d",
+      "brand_name": "Calbo-D",
+      "generic_name": "Calcium Carbonate [Elemental source] + Vitamin D3",
+      "strength": "500 mg+200 IU",
+      "dosage_form": "Tablet",
+      "company": "Square",
+      "drug_class": "Calcium + Vitamin D",
+      "default_frequency": "0+1+0",
+      "default_duration": "1 month",
+      "instruction": "খাবারের পর",
+      "flags": [
+        "supplement"
+      ],
+      "source": "seed"
+    },
+    {
+      "id": "orsaline-n",
+      "brand_name": "Orsaline-N",
+      "generic_name": "Oral Rehydration Salt [Powder]",
+      "strength": "10.25 gm",
+      "dosage_form": "Oral Powder",
+      "company": "ACME",
+      "drug_class": "Oral rehydration salt",
+      "default_frequency": "After each loose stool",
+      "default_duration": "As needed",
+      "instruction": "আধা লিটার বিশুদ্ধ পানিতে গুলিয়ে, প্রতিবার পাতলা পায়খানার পর",
+      "unit": "sachet",
+      "flags": [
+        "supplement"
+      ],
+      "source": "seed"
+    },
+    {
+      "id": "zesup",
+      "brand_name": "Zesup",
+      "generic_name": "Zinc Sulfate Monohydrate",
+      "strength": "10 mg/5 ml",
+      "dosage_form": "Syrup",
+      "company": "Square",
+      "drug_class": "Zinc supplement",
+      "default_frequency": "2+0+0",
+      "default_duration": "10 days",
+      "instruction": "খাবারের পর (৬ মাসের কম বয়সে ১ চামচ)",
+      "unit": "tsf",
+      "flags": [
+        "supplement"
+      ],
+      "source": "seed"
+    }
+  ],
+  "condition_medicine_map": [
+    {
+      "disease_id": "gerd",
+      "medicine_id": "seclo-20",
+      "priority": "primary",
+      "rank": 0
+    },
+    {
+      "disease_id": "gerd",
+      "medicine_id": "maxpro-20",
+      "priority": "primary",
+      "rank": 1
+    },
+    {
+      "disease_id": "gerd",
+      "medicine_id": "pantonix-40",
+      "priority": "secondary",
+      "rank": 2
+    },
+    {
+      "disease_id": "gerd",
+      "medicine_id": "sergel-20",
+      "priority": "secondary",
+      "rank": 3
+    },
+    {
+      "disease_id": "gerd",
+      "medicine_id": "omidon-10",
+      "priority": "secondary",
+      "rank": 4
+    },
+    {
+      "disease_id": "gerd",
+      "medicine_id": "entacyd-plus",
+      "priority": "supportive",
+      "rank": 5
+    },
+    {
+      "disease_id": "pud",
+      "medicine_id": "maxpro-20",
+      "priority": "primary",
+      "rank": 0,
+      "frequency": "1+0+1",
+      "duration": "14 days"
+    },
+    {
+      "disease_id": "pud",
+      "medicine_id": "moxacil-500",
+      "priority": "primary",
+      "rank": 1,
+      "frequency": "2+0+2",
+      "duration": "14 days",
+      "note": "Amoxicillin 1 g BD"
+    },
+    {
+      "disease_id": "pud",
+      "medicine_id": "remac-500",
+      "priority": "primary",
+      "rank": 2,
+      "frequency": "1+0+1",
+      "duration": "14 days"
+    },
+    {
+      "disease_id": "pud",
+      "medicine_id": "amodis-400",
+      "priority": "secondary",
+      "rank": 3,
+      "frequency": "1+0+1",
+      "duration": "14 days",
+      "note": "If penicillin allergic"
+    },
+    {
+      "disease_id": "pud",
+      "medicine_id": "entacyd-plus",
+      "priority": "supportive",
+      "rank": 4
+    },
+    {
+      "disease_id": "chest-pain-mskl",
+      "medicine_id": "flexi-100",
+      "priority": "primary",
+      "rank": 0
+    },
+    {
+      "disease_id": "chest-pain-mskl",
+      "medicine_id": "seclo-20",
+      "priority": "primary",
+      "rank": 1
+    },
+    {
+      "disease_id": "chest-pain-mskl",
+      "medicine_id": "napa-extend",
+      "priority": "secondary",
+      "rank": 2
+    },
+    {
+      "disease_id": "chest-pain-mskl",
+      "medicine_id": "calbo-d",
+      "priority": "supportive",
+      "rank": 3
+    },
+    {
+      "disease_id": "ihd",
+      "medicine_id": "ecosprin-75",
+      "priority": "primary",
+      "rank": 0
+    },
+    {
+      "disease_id": "ihd",
+      "medicine_id": "atova-10",
+      "priority": "primary",
+      "rank": 1
+    },
+    {
+      "disease_id": "ihd",
+      "medicine_id": "anclog-75",
+      "priority": "secondary",
+      "rank": 2
+    },
+    {
+      "disease_id": "ihd",
+      "medicine_id": "tenoren-50",
+      "priority": "secondary",
+      "rank": 3
+    },
+    {
+      "disease_id": "ihd",
+      "medicine_id": "seclo-20",
+      "priority": "supportive",
+      "rank": 4
+    },
+    {
+      "disease_id": "htn",
+      "medicine_id": "camlodin-5",
+      "priority": "primary",
+      "rank": 0
+    },
+    {
+      "disease_id": "htn",
+      "medicine_id": "angilock-50",
+      "priority": "primary",
+      "rank": 1
+    },
+    {
+      "disease_id": "htn",
+      "medicine_id": "amdocal-5",
+      "priority": "secondary",
+      "rank": 2
+    },
+    {
+      "disease_id": "htn",
+      "medicine_id": "osartil-50",
+      "priority": "secondary",
+      "rank": 3
+    },
+    {
+      "disease_id": "htn",
+      "medicine_id": "tenoren-50",
+      "priority": "secondary",
+      "rank": 4
+    },
+    {
+      "disease_id": "htn",
+      "medicine_id": "atova-10",
+      "priority": "supportive",
+      "rank": 5
+    },
+    {
+      "disease_id": "dm2",
+      "medicine_id": "comet-500",
+      "priority": "primary",
+      "rank": 0
+    },
+    {
+      "disease_id": "dm2",
+      "medicine_id": "comprid-xr-30",
+      "priority": "secondary",
+      "rank": 1
+    },
+    {
+      "disease_id": "dm2",
+      "medicine_id": "atova-10",
+      "priority": "supportive",
+      "rank": 2
+    },
+    {
+      "disease_id": "dm2",
+      "medicine_id": "neuro-b",
+      "priority": "supportive",
+      "rank": 3
+    },
+    {
+      "disease_id": "dyslipidemia",
+      "medicine_id": "atova-10",
+      "priority": "primary",
+      "rank": 0
+    },
+    {
+      "disease_id": "hypothyroid",
+      "medicine_id": "thyrox-50",
+      "priority": "primary",
+      "rank": 0
+    },
+    {
+      "disease_id": "hypothyroid",
+      "medicine_id": "calbo-d",
+      "priority": "supportive",
+      "rank": 1
+    },
+    {
+      "disease_id": "fever-viral",
+      "medicine_id": "napa-500",
+      "priority": "primary",
+      "rank": 0
+    },
+    {
+      "disease_id": "fever-viral",
+      "medicine_id": "napa-extend",
+      "priority": "secondary",
+      "rank": 1
+    },
+    {
+      "disease_id": "fever-viral",
+      "medicine_id": "ace-500",
+      "priority": "secondary",
+      "rank": 2
+    },
+    {
+      "disease_id": "fever-viral",
+      "medicine_id": "fexo-120",
+      "priority": "supportive",
+      "rank": 3
+    },
+    {
+      "disease_id": "fever-child",
+      "medicine_id": "napa-syrup",
+      "priority": "primary",
+      "rank": 0
+    },
+    {
+      "disease_id": "fever-child",
+      "medicine_id": "orsaline-n",
+      "priority": "supportive",
+      "rank": 1
+    },
+    {
+      "disease_id": "dengue",
+      "medicine_id": "napa-500",
+      "priority": "primary",
+      "rank": 0,
+      "frequency": "1+1+1",
+      "duration": "5 days",
+      "instruction": "জ্বর থাকলে, ৬ ঘণ্টা পরপর (দিনে ৪টির বেশি নয়)"
+    },
+    {
+      "disease_id": "dengue",
+      "medicine_id": "orsaline-n",
+      "priority": "supportive",
+      "rank": 1
+    },
+    {
+      "disease_id": "typhoid",
+      "medicine_id": "cef3-200",
+      "priority": "primary",
+      "rank": 0,
+      "frequency": "1+0+1",
+      "duration": "14 days"
+    },
+    {
+      "disease_id": "typhoid",
+      "medicine_id": "zimax-500",
+      "priority": "secondary",
+      "rank": 1,
+      "frequency": "1+0+0",
+      "duration": "7 days"
+    },
+    {
+      "disease_id": "typhoid",
+      "medicine_id": "napa-500",
+      "priority": "supportive",
+      "rank": 2
+    },
+    {
+      "disease_id": "common-cold",
+      "medicine_id": "napa-500",
+      "priority": "primary",
+      "rank": 0
+    },
+    {
+      "disease_id": "common-cold",
+      "medicine_id": "fexo-120",
+      "priority": "primary",
+      "rank": 1
+    },
+    {
+      "disease_id": "common-cold",
+      "medicine_id": "adovas",
+      "priority": "secondary",
+      "rank": 2
+    },
+    {
+      "disease_id": "common-cold",
+      "medicine_id": "antazol",
+      "priority": "supportive",
+      "rank": 3
+    },
+    {
+      "disease_id": "pharyngitis",
+      "medicine_id": "moxacil-500",
+      "priority": "primary",
+      "rank": 0,
+      "frequency": "1+1+1",
+      "duration": "10 days"
+    },
+    {
+      "disease_id": "pharyngitis",
+      "medicine_id": "zimax-500",
+      "priority": "secondary",
+      "rank": 1,
+      "note": "If penicillin allergic"
+    },
+    {
+      "disease_id": "pharyngitis",
+      "medicine_id": "napa-500",
+      "priority": "supportive",
+      "rank": 2
+    },
+    {
+      "disease_id": "bronchitis",
+      "medicine_id": "adovas",
+      "priority": "primary",
+      "rank": 0
+    },
+    {
+      "disease_id": "bronchitis",
+      "medicine_id": "napa-500",
+      "priority": "primary",
+      "rank": 1
+    },
+    {
+      "disease_id": "bronchitis",
+      "medicine_id": "zimax-500",
+      "priority": "secondary",
+      "rank": 2
+    },
+    {
+      "disease_id": "bronchitis",
+      "medicine_id": "monas-10",
+      "priority": "secondary",
+      "rank": 3
+    },
+    {
+      "disease_id": "bronchitis",
+      "medicine_id": "fexo-120",
+      "priority": "supportive",
+      "rank": 4
+    },
+    {
+      "disease_id": "cap",
+      "medicine_id": "moxaclav-625",
+      "priority": "primary",
+      "rank": 0
+    },
+    {
+      "disease_id": "cap",
+      "medicine_id": "zimax-500",
+      "priority": "primary",
+      "rank": 1
+    },
+    {
+      "disease_id": "cap",
+      "medicine_id": "cefotil-500",
+      "priority": "secondary",
+      "rank": 2
+    },
+    {
+      "disease_id": "cap",
+      "medicine_id": "napa-500",
+      "priority": "supportive",
+      "rank": 3
+    },
+    {
+      "disease_id": "cap",
+      "medicine_id": "adovas",
+      "priority": "supportive",
+      "rank": 4
+    },
+    {
+      "disease_id": "asthma",
+      "medicine_id": "azmasol-inh",
+      "priority": "primary",
+      "rank": 0
+    },
+    {
+      "disease_id": "asthma",
+      "medicine_id": "bexitrol-f",
+      "priority": "primary",
+      "rank": 1
+    },
+    {
+      "disease_id": "asthma",
+      "medicine_id": "monas-10",
+      "priority": "secondary",
+      "rank": 2
+    },
+    {
+      "disease_id": "asthma",
+      "medicine_id": "cortan-10",
+      "priority": "supportive",
+      "rank": 3
+    },
+    {
+      "disease_id": "allergic-rhinitis",
+      "medicine_id": "fexo-120",
+      "priority": "primary",
+      "rank": 0
+    },
+    {
+      "disease_id": "allergic-rhinitis",
+      "medicine_id": "monas-10",
+      "priority": "primary",
+      "rank": 1
+    },
+    {
+      "disease_id": "allergic-rhinitis",
+      "medicine_id": "alatrol-10",
+      "priority": "secondary",
+      "rank": 2
+    },
+    {
+      "disease_id": "allergic-rhinitis",
+      "medicine_id": "antazol",
+      "priority": "supportive",
+      "rank": 3
+    },
+    {
+      "disease_id": "urticaria",
+      "medicine_id": "fexo-120",
+      "priority": "primary",
+      "rank": 0,
+      "frequency": "1+0+1"
+    },
+    {
+      "disease_id": "urticaria",
+      "medicine_id": "alatrol-10",
+      "priority": "secondary",
+      "rank": 1
+    },
+    {
+      "disease_id": "urticaria",
+      "medicine_id": "calamine",
+      "priority": "supportive",
+      "rank": 2
+    },
+    {
+      "disease_id": "uti",
+      "medicine_id": "cef3-200",
+      "priority": "primary",
+      "rank": 0,
+      "duration": "7 days"
+    },
+    {
+      "disease_id": "uti",
+      "medicine_id": "ciprocin-500",
+      "priority": "secondary",
+      "rank": 1
+    },
+    {
+      "disease_id": "uti",
+      "medicine_id": "napa-500",
+      "priority": "supportive",
+      "rank": 2
+    },
+    {
+      "disease_id": "gastroenteritis",
+      "medicine_id": "orsaline-n",
+      "priority": "primary",
+      "rank": 0
+    },
+    {
+      "disease_id": "gastroenteritis",
+      "medicine_id": "ciprocin-500",
+      "priority": "secondary",
+      "rank": 1,
+      "duration": "3 days",
+      "note": "Bloody stool / cholera"
+    },
+    {
+      "disease_id": "gastroenteritis",
+      "medicine_id": "zimax-500",
+      "priority": "secondary",
+      "rank": 2,
+      "frequency": "1+0+0",
+      "duration": "3 days"
+    },
+    {
+      "disease_id": "gastroenteritis",
+      "medicine_id": "omidon-10",
+      "priority": "supportive",
+      "rank": 3
+    },
+    {
+      "disease_id": "gastroenteritis",
+      "medicine_id": "zesup",
+      "priority": "supportive",
+      "rank": 4
+    },
+    {
+      "disease_id": "amoebiasis",
+      "medicine_id": "amodis-400",
+      "priority": "primary",
+      "rank": 0
+    },
+    {
+      "disease_id": "amoebiasis",
+      "medicine_id": "filmet-400",
+      "priority": "secondary",
+      "rank": 1
+    },
+    {
+      "disease_id": "amoebiasis",
+      "medicine_id": "algin-50",
+      "priority": "supportive",
+      "rank": 2
+    },
+    {
+      "disease_id": "helminthiasis",
+      "medicine_id": "almex-400",
+      "priority": "primary",
+      "rank": 0
+    },
+    {
+      "disease_id": "ibs",
+      "medicine_id": "algin-50",
+      "priority": "primary",
+      "rank": 0
+    },
+    {
+      "disease_id": "ibs",
+      "medicine_id": "tryptin-10",
+      "priority": "secondary",
+      "rank": 1
+    },
+    {
+      "disease_id": "ibs",
+      "medicine_id": "ispergul",
+      "priority": "supportive",
+      "rank": 2
+    },
+    {
+      "disease_id": "constipation",
+      "medicine_id": "ispergul",
+      "priority": "primary",
+      "rank": 0
+    },
+    {
+      "disease_id": "constipation",
+      "medicine_id": "avolac",
+      "priority": "secondary",
+      "rank": 1
+    },
+    {
+      "disease_id": "haemorrhoids",
+      "medicine_id": "daflon-500",
+      "priority": "primary",
+      "rank": 0
+    },
+    {
+      "disease_id": "haemorrhoids",
+      "medicine_id": "avolac",
+      "priority": "secondary",
+      "rank": 1
+    },
+    {
+      "disease_id": "haemorrhoids",
+      "medicine_id": "ispergul",
+      "priority": "supportive",
+      "rank": 2
+    },
+    {
+      "disease_id": "tension-headache",
+      "medicine_id": "napa-extra",
+      "priority": "primary",
+      "rank": 0
+    },
+    {
+      "disease_id": "tension-headache",
+      "medicine_id": "napa-500",
+      "priority": "secondary",
+      "rank": 1
+    },
+    {
+      "disease_id": "tension-headache",
+      "medicine_id": "tryptin-10",
+      "priority": "supportive",
+      "rank": 2
+    },
+    {
+      "disease_id": "migraine",
+      "medicine_id": "naprosyn-500",
+      "priority": "primary",
+      "rank": 0
+    },
+    {
+      "disease_id": "migraine",
+      "medicine_id": "napa-extra",
+      "priority": "primary",
+      "rank": 1
+    },
+    {
+      "disease_id": "migraine",
+      "medicine_id": "omidon-10",
+      "priority": "secondary",
+      "rank": 2
+    },
+    {
+      "disease_id": "migraine",
+      "medicine_id": "indever-10",
+      "priority": "supportive",
+      "rank": 3
+    },
+    {
+      "disease_id": "vertigo",
+      "medicine_id": "stemetil-5",
+      "priority": "primary",
+      "rank": 0
+    },
+    {
+      "disease_id": "vertigo",
+      "medicine_id": "neuro-b",
+      "priority": "supportive",
+      "rank": 1
+    },
+    {
+      "disease_id": "oa-knee",
+      "medicine_id": "flexi-100",
+      "priority": "primary",
+      "rank": 0
+    },
+    {
+      "disease_id": "oa-knee",
+      "medicine_id": "seclo-20",
+      "priority": "primary",
+      "rank": 1
+    },
+    {
+      "disease_id": "oa-knee",
+      "medicine_id": "napa-extend",
+      "priority": "secondary",
+      "rank": 2
+    },
+    {
+      "disease_id": "oa-knee",
+      "medicine_id": "calbo-d",
+      "priority": "supportive",
+      "rank": 3
+    },
+    {
+      "disease_id": "low-back-pain",
+      "medicine_id": "naprosyn-500",
+      "priority": "primary",
+      "rank": 0
+    },
+    {
+      "disease_id": "low-back-pain",
+      "medicine_id": "seclo-20",
+      "priority": "primary",
+      "rank": 1
+    },
+    {
+      "disease_id": "low-back-pain",
+      "medicine_id": "flexi-100",
+      "priority": "secondary",
+      "rank": 2
+    },
+    {
+      "disease_id": "low-back-pain",
+      "medicine_id": "neuro-b",
+      "priority": "supportive",
+      "rank": 3
+    },
+    {
+      "disease_id": "neuropathy",
+      "medicine_id": "nervalin-75",
+      "priority": "primary",
+      "rank": 0
+    },
+    {
+      "disease_id": "neuropathy",
+      "medicine_id": "tryptin-10",
+      "priority": "secondary",
+      "rank": 1
+    },
+    {
+      "disease_id": "neuropathy",
+      "medicine_id": "neuro-b",
+      "priority": "supportive",
+      "rank": 2
+    },
+    {
+      "disease_id": "tinea",
+      "medicine_id": "flugal-150",
+      "priority": "primary",
+      "rank": 0
+    },
+    {
+      "disease_id": "tinea",
+      "medicine_id": "afun",
+      "priority": "primary",
+      "rank": 1
+    },
+    {
+      "disease_id": "tinea",
+      "medicine_id": "fexo-120",
+      "priority": "supportive",
+      "rank": 2
+    },
+    {
+      "disease_id": "conjunctivitis",
+      "medicine_id": "ciprocin-eye",
+      "priority": "primary",
+      "rank": 0
+    },
+    {
+      "disease_id": "conjunctivitis",
+      "medicine_id": "fexo-120",
+      "priority": "supportive",
+      "rank": 1
+    },
+    {
+      "disease_id": "anxiety-insomnia",
+      "medicine_id": "disopan-05",
+      "priority": "primary",
+      "rank": 0
+    },
+    {
+      "disease_id": "anxiety-insomnia",
+      "medicine_id": "tryptin-10",
+      "priority": "secondary",
+      "rank": 1
+    }
+  ],
+  "investigations": [
+    "CBC",
+    "ESR",
+    "CRP",
+    "RBS",
+    "FBS",
+    "2HABF",
+    "HbA1c",
+    "Lipid profile",
+    "S. Creatinine",
+    "S. Electrolytes",
+    "SGPT",
+    "S. Uric acid",
+    "TSH",
+    "FT4",
+    "Urine R/M/E",
+    "Urine C/S",
+    "Stool R/M/E",
+    "Chest X-ray P/A view",
+    "ECG",
+    "Echocardiogram",
+    "Troponin I",
+    "USG of whole abdomen",
+    "Endoscopy of upper GIT",
+    "NS1 Ag",
+    "Dengue IgM/IgG",
+    "Blood C/S",
+    "Widal test",
+    "H. pylori stool antigen",
+    "X-ray L/S spine (AP & lateral)",
+    "X-ray of both knee joints",
+    "Spirometry",
+    "S. B12"
+  ],
+  "advice": [
+    "প্রচুর পানি পান করবেন",
+    "পর্যাপ্ত বিশ্রাম নেবেন",
+    "তেল-মশলাযুক্ত খাবার পরিহার করবেন",
+    "ধূমপান ও জর্দা/তামাক বর্জন করবেন",
+    "লবণ কম খাবেন",
+    "চিনি ও মিষ্টি জাতীয় খাবার বর্জন করবেন",
+    "প্রতিদিন ৩০ মিনিট হাঁটবেন",
+    "ওষুধের কোর্স পূর্ণ করবেন",
+    "সমস্যা বাড়লে দ্রুত যোগাযোগ করবেন",
+    "পরবর্তী সাক্ষাতে প্রেসক্রিপশন ও রিপোর্ট সাথে আনবেন"
+  ]
+}

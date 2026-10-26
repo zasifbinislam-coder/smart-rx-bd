@@ -1,0 +1,10 @@
+node_modules
+dist
+dev-dist
+*.log
+.DS_Store
+seeds/imported_*.json
+*.tsbuildinfo
+# full Medex export (licensing/size) — the built public/medex-index.json is what ships
+data/medex/
+data/sample/medex-index.sample.json

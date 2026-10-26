@@ -1,0 +1,160 @@
+export type Priority = 'primary' | 'secondary' | 'supportive';
+
+export interface Condition {
+  id: string;
+  name: string;
+  category: string;
+  bangla_aliases: string[];
+  keywords: string[];
+  investigations: string[];
+  advice: string[];
+  red_flags: string[];
+}
+
+export interface Medicine {
+  id: string;
+  brand_name: string;
+  generic_name: string;
+  strength: string;
+  dosage_form: string;
+  company: string;
+  drug_class: string;
+  default_frequency: string;
+  default_duration: string;
+  instruction: string;
+  /** Dose unit when not "1 tablet": tsf, puff, drop, sachet, application */
+  unit?: string;
+  /** CDS tags: nsaid, antiplatelet, sedative, beta_blocker, fluoroquinolone, pregnancy_avoid, ... */
+  flags: string[];
+  /** medex = on the market list; registry = registered with DGDA but not confirmed on the market */
+  source: 'seed' | 'custom' | 'import' | 'medex' | 'registry';
+}
+
+export interface ConditionMedicine {
+  disease_id: string;
+  medicine_id: string;
+  priority: Priority;
+  rank: number;
+  frequency?: string;
+  duration?: string;
+  instruction?: string;
+  note?: string;
+}
+
+
+export interface RxItem {
+  uid: string;
+  medicineId?: string;
+  brand: string;
+  generic: string;
+  strength: string;
+  form: string;
+  drugClass: string;
+  flags: string[];
+  unit?: string;
+  frequency: string;
+  duration: string;
+  instruction: string;
+}
+
+export interface Diagnosis {
+  /** Condition id when picked from the knowledge base; absent for free text */
+  id?: string;
+  /** Medex indication id when picked from the reverse index */
+  indicationId?: string;
+  /** WHO ICD-11 code when picked from the ICD-11 list */
+  icd?: string;
+  name: string;
+}
+
+export interface Patient {
+  name: string;
+  age: string;
+  gender: '' | 'Male' | 'Female' | 'Other';
+  pregnant: boolean;
+  date: string;
+  phone: string;
+  bp: string;
+  pulse: string;
+  weight: string;
+  temp: string;
+  spo2: string;
+  allergies: string;
+  complaints: string;
+  examination: string;
+}
+
+export interface DoctorProfile {
+  name: string;
+  nameBn: string;
+  degrees: string;
+  specialty: string;
+  bmdc: string;
+  chamber: string;
+  address: string;
+  phone: string;
+  visitingHours: string;
+  /** Hide header/footer for pre-printed pads */
+  prePrintedPad: boolean;
+  prePrintedTopMm: number;
+  rxLang: 'bn' | 'en';
+  showGeneric: boolean;
+}
+
+export interface SavedPrescription {
+  id?: number;
+  createdAt: number;
+  patientName: string;
+  patient: Patient;
+  diagnoses: Diagnosis[];
+  items: RxItem[];
+  investigations: string[];
+  advice: string[];
+  followUp: string;
+}
+
+// ---------- Medex reverse index (public/medex-index.json, built by scripts/build_medex_index.js) ----------
+
+export type FormGroup = 'oral' | 'liquid' | 'inhal' | 'eye' | 'ear' | 'nasal' | 'topical' | 'pv-pr' | 'inj';
+
+export interface MedexGeneric {
+  id: string;
+  name: string;
+  cls: string;
+  flags: string[];
+  /** Class-aware default regimen for oral forms: [frequency, duration, instruction] */
+  dose: [string, string, string];
+  brandCount: number;
+  /** Top-ranked brand ids per dosage-form group */
+  top: Partial<Record<FormGroup, string[]>>;
+}
+
+export interface MedexBrand {
+  id: string;
+  name: string;
+  gid: string;
+  strength: string;
+  form: string;
+  company: string;
+  /** Registered with DGDA but not on the market list */
+  registryOnly?: boolean;
+}
+
+export interface Indication {
+  id: string;
+  term: string;
+  synonyms: string[];
+  bangla: string[];
+  condition_id?: string;
+  forms?: FormGroup[];
+  /** [generic id, score, evidence tier 1–3 (3 = first-line)] — best first */
+  generics: [string, number, number?][];
+}
+
+export interface MedexIndexFile {
+  meta: { version: string; built: string; counts: Record<string, number> };
+  generics: MedexGeneric[];
+  /** [id, brand, generic id, strength, form, company, 1 when registry-only] */
+  brands: [string, string, string, string, string, string, 1?][];
+  indications: Indication[];
+}
