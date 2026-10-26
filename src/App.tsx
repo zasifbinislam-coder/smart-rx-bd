@@ -1,6 +1,6 @@
-import { useCallback, useEffect, useState } from 'react';
-import { FilePlus2, History, Printer, Save, Settings, Wifi, WifiOff } from 'lucide-react';
-import { useRx } from './store/useRx';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { AlertTriangle, FilePlus2, History, Printer, Save, Settings, Wifi, WifiOff } from 'lucide-react';
+import { isSampleDoctor, useRx } from './store/useRx';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db, getSetting, seedMeta } from './db';
 import { BACKUP_DUE_DAYS } from './lib/backup';
@@ -22,14 +22,18 @@ const focus = (id: string) => document.getElementById(id)?.focus();
 const isTyping = (t: EventTarget | null) => t instanceof HTMLElement && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));
 
 export default function App() {
-  const { ready, init, items, patient, newPatient, savePrescription } = useRx();
+  const { ready, init, items, patient, diagnoses, newPatient, savePrescription, storageError } = useRx();
   const [modal, setModal] = useState<ModalName>(null);
   const [toast, setToast] = useState('');
   const [online, setOnline] = useState(navigator.onLine);
   // amber dot on History when there are saved prescriptions and no backup in the last week
   const backupDue = useLiveQuery(async () => {
-    const [count, last] = await Promise.all([db.prescriptions.count(), getSetting<number>('lastBackupAt')]);
-    return count > 0 && (!last || Date.now() - last > BACKUP_DUE_DAYS * 864e5);
+    try {
+      const [count, last] = await Promise.all([db.prescriptions.count(), getSetting<number>('lastBackupAt')]);
+      return count > 0 && (!last || Date.now() - last > BACKUP_DUE_DAYS * 864e5);
+    } catch {
+      return false; // storage unavailable — reported by the banner instead
+    }
   }, []);
 
   useEffect(() => { void init(); }, [init]);
@@ -39,12 +43,34 @@ export default function App() {
     return () => { removeEventListener('online', on); removeEventListener('offline', off); };
   }, []);
 
-  const flash = (msg: string) => { setToast(msg); setTimeout(() => setToast(''), 1800); };
-  const save = useCallback(async () => { await savePrescription(); flash('Prescription saved'); }, [savePrescription]);
+  const toastTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const flash = useCallback((msg: string, ms = 1800) => {
+    clearTimeout(toastTimer.current);
+    setToast(msg);
+    toastTimer.current = setTimeout(() => setToast(''), ms);
+  }, []);
+  const save = useCallback(async () => {
+    if (!items.length && !patient.name.trim() && !diagnoses.length) return flash('Nothing to save yet');
+    try {
+      await savePrescription();
+      flash('Prescription saved');
+    } catch (e) {
+      console.error('Save failed', e);
+      flash('Could not save — browser storage is full or blocked. Print / save as PDF instead.', 6000);
+    }
+  }, [items.length, patient.name, diagnoses.length, savePrescription, flash]);
   const print = useCallback(() => {
-    document.title = `Rx_${(patient.name || 'patient').replace(/\s+/g, '_')}_${patient.date}`; // becomes the PDF file name
+    const { doctor } = useRx.getState();
+    if (isSampleDoctor(doctor) && !doctor.prePrintedPad && !confirm('The pad still shows the SAMPLE doctor name and BMDC number. Print anyway?')) return;
     window.print();
-    document.title = 'Smart Rx BD';
+  }, []);
+
+  // PDF file name for any print path (button, Ctrl+P, browser menu)
+  useEffect(() => {
+    const before = () => { document.title = `Rx_${(patient.name || 'patient').replace(/\s+/g, '_')}_${patient.date}`; };
+    const after = () => { document.title = 'Smart Rx BD'; };
+    addEventListener('beforeprint', before); addEventListener('afterprint', after);
+    return () => { removeEventListener('beforeprint', before); removeEventListener('afterprint', after); };
   }, [patient.name, patient.date]);
   const reset = useCallback(() => {
     if (!items.length || confirm('Start a new prescription? Unsaved changes will be lost.')) { newPatient(); setTimeout(() => focus('p-name')); }
@@ -77,7 +103,7 @@ export default function App() {
   }
 
   return (
-    <div className="flex h-full flex-col overflow-y-auto lg:overflow-hidden">
+    <div className="print-flat flex h-full flex-col overflow-y-auto lg:overflow-hidden">
       <header className="no-print sticky top-0 z-10 flex items-center gap-2 border-b border-slate-200 bg-white px-4 py-2">
         <div className="grid size-8 place-items-center rounded-lg bg-teal-700 font-serif text-lg font-bold text-white">℞</div>
         <div className="leading-tight">
@@ -99,8 +125,13 @@ export default function App() {
         </nav>
       </header>
 
-      <div className="flex flex-1 flex-col lg:min-h-0 lg:flex-row">
+      <div className="print-flat flex flex-1 flex-col lg:min-h-0 lg:flex-row">
         <main className="no-print space-y-3 p-3 lg:min-h-0 lg:overflow-y-auto lg:w-[48%] lg:p-4 xl:w-[46%]">
+          {storageError && (
+            <div role="alert" className="flex items-start gap-2 rounded-lg border border-rose-300 bg-rose-50 px-3 py-2 text-xs text-rose-900">
+              <AlertTriangle size={14} className="mt-0.5 shrink-0" /> {storageError}
+            </div>
+          )}
           <PatientPanel />
           <DiagnosisSearch />
           <CdsAlerts />
@@ -129,8 +160,8 @@ export default function App() {
             </p>
           </footer>
         </main>
-        <aside className="flex-1 border-l lg:min-h-0 lg:overflow-y-auto border-slate-200 bg-slate-200/60 p-3 lg:p-5" aria-label="Prescription preview">
-          <div className="mx-auto max-w-[210mm]">
+        <aside className="print-flat flex-1 border-l lg:min-h-0 lg:overflow-y-auto border-slate-200 bg-slate-200/60 p-3 lg:p-5" aria-label="Prescription preview">
+          <div className="print-flat mx-auto max-w-[210mm]">
             <PrescriptionPad onEditPad={() => setModal('settings')} />
           </div>
         </aside>

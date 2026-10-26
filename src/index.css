@@ -34,16 +34,22 @@ body { @apply bg-slate-100 text-slate-800 antialiased; }
   background: white;
   color: #0f172a;
   font-family: var(--font-bn);
+  /* keep the teal header rule and footer band when "Background graphics" is off in the print dialog */
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
 }
 
-@page { size: A4; margin: 0; }
+/* Page 1 starts at the paper edge (header band, pre-printed pad offset); a long prescription continues on page 2
+   with a top margin, and every page keeps a bottom margin clear of the printer's unprintable strip. */
+@page { size: A4; margin: 10mm 0; }
+@page :first { margin-top: 0; }
 
 @media print {
-  html, body, #root { height: auto; background: white; }
-  body * { visibility: hidden; }
-  #print-root, #print-root * { visibility: visible; }
-  #print-root { position: absolute; inset: 0 auto auto 0; }
-  .rx-scale { transform: none !important; height: auto !important; }
-  .rx-page { box-shadow: none !important; min-height: 297mm; }
+  html, body, #root { height: auto; overflow: visible; background: white; }
   .no-print { display: none !important; }
+  /* the editor layout around the pad: plain blocks, so the pad flows onto as many pages as it needs */
+  .print-flat { display: block !important; overflow: visible !important; height: auto !important; min-height: 0 !important;
+    max-width: none !important; padding: 0 !important; margin: 0 !important; border: 0 !important; background: none !important; }
+  .rx-scale { transform: none !important; height: auto !important; }
+  .rx-page { box-shadow: none !important; min-height: 287mm; }
 }

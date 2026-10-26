@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { CalendarClock, ClipboardList, FlaskConical, Plus } from 'lucide-react';
 import { useRx } from '../store/useRx';
 import { commonAdvice, commonInvestigations } from '../db';
+import { fmtDate, toBnDigits, todayISO } from '../lib/format';
 
 const FOLLOW_UPS = ['৩ দিন পর', '৭ দিন পর', '১৪ দিন পর', '১ মাস পর', '৩ মাস পর', 'রিপোর্টসহ দেখা করবেন'];
 
@@ -18,7 +19,12 @@ function AddInput({ id, placeholder, onAdd }: { id: string; placeholder: string;
 }
 
 export default function InvestigationsAdvice() {
-  const { diagnoses, conditionById, investigations, advice, followUp, toggleInvestigation, toggleAdvice, setFollowUp } = useRx();
+  const { diagnoses, conditionById, investigations, advice, followUp, toggleInvestigation, toggleAdvice, setFollowUp, doctor } = useRx();
+  const onDate = (iso: string) => {
+    if (!iso) return;
+    const d = fmtDate(iso);
+    setFollowUp(doctor.rxLang === 'bn' ? `${toBnDigits(d)} তারিখে` : `on ${d}`);
+  };
   const conditionAdvice = diagnoses.flatMap((d) => (d.id ? conditionById.get(d.id)?.advice ?? [] : []));
   const ixOptions = unique([...investigations, ...commonInvestigations]);
   const adviceOptions = unique([...advice, ...conditionAdvice, ...commonAdvice]);
@@ -64,7 +70,9 @@ export default function InvestigationsAdvice() {
               {f}
             </button>
           ))}
-          <input id="followup" className="field w-48 py-1 font-bn text-xs" placeholder="অথবা লিখুন / তারিখ" value={followUp} onChange={(e) => setFollowUp(e.target.value)} />
+          <input id="followup" className="field w-48 py-1 font-bn text-xs" placeholder="অথবা লিখুন" value={followUp} onChange={(e) => setFollowUp(e.target.value)} />
+          <input type="date" className="field w-auto py-1 text-xs" aria-label="Follow-up date" title="Pick a follow-up date" value=""
+            min={todayISO()} onChange={(e) => onDate(e.target.value)} />
         </div>
       </div>
     </section>

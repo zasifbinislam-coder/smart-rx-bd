@@ -1,14 +1,25 @@
-import type { RxItem } from '../types';
+import type { Patient, RxItem } from '../types';
 
 const BN_DIGITS = '০১২৩৪৫৬৭৮৯';
 export const toBnDigits = (s: string) => s.replace(/[0-9]/g, (d) => BN_DIGITS[+d]);
 
-const UNIT_LABEL: Record<string, { bn: string; en: string }> = {
+export const UNIT_LABEL: Record<string, { bn: string; en: string }> = {
   tsf: { bn: 'চামচ', en: 'tsf' },
   puff: { bn: 'চাপ', en: 'puff' },
   drop: { bn: 'ফোঁটা', en: 'drop' },
   sachet: { bn: 'প্যাকেট', en: 'sachet' },
   application: { bn: 'বার', en: 'application' },
+  ml: { bn: 'মি.লি.', en: 'ml' },
+};
+
+/** Age in years from the age field and its unit; NaN when no age was entered */
+export const ageInYears = (p: Pick<Patient, 'age' | 'ageUnit'>) => {
+  const n = parseFloat(p.age);
+  return p.ageUnit === 'M' ? n / 12 : p.ageUnit === 'D' ? n / 365 : n;
+};
+
+export const AGE_UNIT_LABEL: Record<Patient['ageUnit'], { bn: string; en: string }> = {
+  Y: { bn: 'বছর', en: 'Y' }, M: { bn: 'মাস', en: 'M' }, D: { bn: 'দিন', en: 'D' },
 };
 
 // Market dosage forms are verbose ("Capsule (Delayed Release)", "IM/IV Injection"); the pad uses the usual short forms.

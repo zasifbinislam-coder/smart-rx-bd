@@ -12,6 +12,9 @@ interface Props {
 /** Native <dialog>: gives us focus trapping, Esc-to-close and a top layer for free. */
 export default function Modal({ open, title, onClose, children, width = 'max-w-2xl' }: Props) {
   const ref = useRef<HTMLDialogElement>(null);
+  // A text selection dragged from a field out onto the backdrop also ends in a click on the dialog — only a press
+  // that starts on the backdrop closes it, so a half-filled form is not lost.
+  const downOnBackdrop = useRef(false);
   useEffect(() => {
     const d = ref.current;
     if (!d) return;
@@ -27,7 +30,8 @@ export default function Modal({ open, title, onClose, children, width = 'max-w-2
     <dialog
       ref={ref}
       onClose={onClose}
-      onClick={(e) => e.target === ref.current && onClose()}
+      onMouseDown={(e) => { downOnBackdrop.current = e.target === ref.current; }}
+      onClick={(e) => e.target === ref.current && downOnBackdrop.current && onClose()}
       className={`no-print m-auto w-[calc(100%-2rem)] ${width} rounded-xl p-0 shadow-2xl backdrop:bg-slate-900/40`}
     >
       {open && (

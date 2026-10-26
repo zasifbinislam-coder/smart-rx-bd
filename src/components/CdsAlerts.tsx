@@ -10,8 +10,8 @@ const STYLE: Record<Severity, { box: string; Icon: typeof Info }> = {
 };
 
 export default function CdsAlerts() {
-  const { items, diagnoses, patient, conditionById } = useRx();
-  const alerts = useMemo(() => runCds(items, diagnoses, patient, conditionById), [items, diagnoses, patient, conditionById]);
+  const { items, diagnoses, patient } = useRx();
+  const alerts = useMemo(() => runCds(items, diagnoses, patient), [items, diagnoses, patient]);
   const [showInfo, setShowInfo] = useState(false);
   const critical = alerts.filter((a) => a.severity !== 'info');
   const info = alerts.filter((a) => a.severity === 'info');
@@ -21,7 +21,7 @@ export default function CdsAlerts() {
     <section aria-live="polite" aria-label="Clinical decision support" className="space-y-1.5">
       {critical.length === 0 && items.length > 0 && (
         <div className="flex items-center gap-2 rounded-md border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs text-emerald-800">
-          <ShieldCheck size={14} /> No interaction, duplication or allergy conflicts detected.
+          <ShieldCheck size={14} /> No alerts from the built-in checks (interactions, duplicates, allergy, pregnancy, age). Not exhaustive — use clinical judgement.
         </div>
       )}
       {critical.map(({ id, severity, message }) => {
@@ -35,7 +35,7 @@ export default function CdsAlerts() {
       {info.length > 0 && (
         <div className="rounded-md border border-sky-200 bg-sky-50/60 text-xs text-sky-900">
           <button className="flex w-full items-center gap-2 px-3 py-1.5" onClick={() => setShowInfo(!showInfo)} aria-expanded={showInfo}>
-            <Info size={14} /> {info.length} clinical note{info.length > 1 ? 's' : ''} &amp; red flags
+            <Info size={14} /> {info.length} clinical note{info.length > 1 ? 's' : ''}
             <ChevronDown size={14} className={`ml-auto transition ${showInfo ? 'rotate-180' : ''}`} />
           </button>
           {showInfo && (

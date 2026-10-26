@@ -70,6 +70,8 @@ export interface Diagnosis {
 export interface Patient {
   name: string;
   age: string;
+  /** Y = years, M = months, D = days (infants) */
+  ageUnit: 'Y' | 'M' | 'D';
   gender: '' | 'Male' | 'Female' | 'Other';
   pregnant: boolean;
   date: string;
@@ -81,6 +83,8 @@ export interface Patient {
   spo2: string;
   allergies: string;
   complaints: string;
+  /** Past medical / drug history */
+  history: string;
   examination: string;
 }
 

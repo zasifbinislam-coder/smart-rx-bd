@@ -47,7 +47,7 @@ export async function restoreBackup(file: File) {
   }
   const existing = new Set((await db.prescriptions.toArray()).map((p) => `${p.createdAt}|${p.patientName}`));
   const fresh = data.prescriptions
-    .filter((p) => p && typeof p.createdAt === 'number' && Array.isArray(p.items) && !existing.has(`${p.createdAt}|${p.patientName}`))
+    .filter((p) => p && typeof p.createdAt === 'number' && Array.isArray(p.items) && p.patient && typeof p.patient === 'object' && !existing.has(`${p.createdAt}|${p.patientName}`))
     .map(({ id: _id, ...p }) => p);
   const custom = (data.customMedicines ?? []).filter((m) => m?.source === 'custom' && typeof m.id === 'string');
   await db.transaction('rw', [db.prescriptions, db.medicines, db.settings], async () => {

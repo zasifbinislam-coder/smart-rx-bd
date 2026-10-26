@@ -35,15 +35,24 @@ Chrome/Edge ("Install Smart Rx").
 3. **Checklist** — each condition shows *Primary*, *Secondary / Alternative* and *Supportive* medicines with
    condition-specific default regimens (e.g. H. pylori triple therapy). Tick to add; dose, duration and instruction
    are editable inline, with one-click আগে / পরে (before / after meal).
-4. **CDS alerts** update live: duplicate generic / same class (two PPIs, two NSAIDs), NSAID or antiplatelet in dengue,
-   NSAID with GERD/PUD or without PPI cover, NSAID/beta-blocker in asthma, allergy matching (incl. penicillin →
-   cephalosporin cross-reactivity), pregnancy, fluoroquinolone under 18, sedatives in elderly, plus condition red flags.
+4. **CDS alerts** update live: duplicate generic or shared ingredient (Napa + Napa Extra), duplicate therapy (dual
+   NSAID, two PPIs / statins / ARBs…), NSAID or blood thinner in dengue, NSAID with GERD/PUD or without PPI cover,
+   bleeding risk (NSAID / antiplatelet / anticoagulant), ACE inhibitor + ARB, RAAS blocker + potassium-sparing drug,
+   "triple whammy", QT prolongation (fluoroquinolone / macrolide / domperidone…), warfarin, clopidogrel + omeprazole,
+   statin + CYP3A4 inhibitor, benzodiazepine + opioid, PDE-5 + nitrate, methotrexate + trimethoprim, beta-blocker in
+   asthma, allergy matching (incl. penicillin → cephalosporin), pregnancy (teratogens named) and teratogens in women of
+   childbearing age, age limits (fluoroquinolone < 18, aspirin < 16, codeine/tramadol < 12, promethazine < 2,
+   tetracycline < 8), missing weight under 12, paracetamol mg/kg/day and 4 g/day ceiling, sedatives in the elderly.
+   Rules match generic names as well as flags, so custom medicines are checked too; eye / ear / nasal / skin
+   preparations are left out of the systemic rules. Each condition card shows its red flags.
 5. **Investigations, advice, follow-up** — suggested per condition; custom entries with Enter.
 6. **Print / PDF** (`Ctrl P`) — A4 print CSS; choose "Save as PDF" in the print dialog (the file name is pre-filled
    with the patient name and date). Pad settings support **pre-printed pads** (hides header/footer and leaves a
    configurable top margin), Bangla/English dose language, and generic names on/off.
-7. **Save** (`Ctrl S`) to local history; reopen from **History** (`Alt H`). The in-progress prescription also
-   survives a page reload.
+7. **Save** (`Ctrl S`) to local history; reopen from **History** (`Alt H`) to edit or reprint, or **New visit** to
+   copy it into a follow-up prescription dated today (the original stays in history). The in-progress prescription
+   also survives a page reload. Without browser storage (private window, blocked, disk full) the app still opens
+   from the bundled seed and prints, with a banner saying nothing will be saved.
 
 ### Keyboard shortcuts
 
@@ -183,7 +192,9 @@ each at its most commonly marketed strength.
   (Tab/Cap · Syrup · Inhaler · Eye · …) and brand with chips; swapping a brand keeps your dose edits.
 - **Curated cards** get a collapsible *More from drug database* list of generics the curated list doesn't cover.
 - A database brand that matches a curated record resolves to the curated one (its hand-set dosing wins).
-- CDS rules use the knowledge-map flags, so they cover every brand (e.g. any anticoagulant in dengue is flagged).
+- CDS rules use the knowledge-map flags plus generic-name patterns in `src/lib/cds.ts`, so they cover every brand
+  (e.g. any anticoagulant in dengue is flagged) and teratogens the flag map misses (warfarin, valproic acid, misoprostol…).
+- Paediatric / oral drops get an **ml** dose unit, never teaspoons (80 mg/ml drops ≠ 120 mg/5 ml syrup).
 
 Measured with the full dataset: UI interactive in ~180 ms; first load ~1.5–3 s while 20k brands are written to
 IndexedDB, then ~220 ms on later loads (also offline); ~16 ms per keystroke; 2.6 MB index (precached).

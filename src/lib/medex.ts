@@ -21,7 +21,9 @@ const FORM_DEFAULTS: Partial<Record<FormGroup, { frequency: string; duration: st
 export function brandToMedicine(b: MedexBrand, g: MedexGeneric | undefined): Medicine {
   const group = formGroup(b.form);
   const [frequency, duration, instruction] = g?.dose ?? ['1+0+1', '7 days', 'খাবারের পর'];
-  const d = FORM_DEFAULTS[group] ?? { frequency, duration, instruction, unit: group === 'liquid' ? 'tsf' : undefined };
+  // Paediatric / oral drops are concentrated (paracetamol 80 mg/ml vs 120 mg/5 ml syrup): dosed in ml, never in teaspoons
+  const liquidUnit = /drop/i.test(b.form) ? 'ml' : 'tsf';
+  const d = FORM_DEFAULTS[group] ?? { frequency, duration, instruction, unit: group === 'liquid' ? liquidUnit : undefined };
   return {
     id: b.id,
     brand_name: b.name,

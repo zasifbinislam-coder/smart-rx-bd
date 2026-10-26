@@ -35,6 +35,13 @@ export const seedMeta = seed.meta;
 export const commonInvestigations: string[] = seed.investigations;
 export const commonAdvice: string[] = seed.advice;
 
+/** The seed as shipped in the bundle — used directly when IndexedDB can't be opened */
+export const bundledSeed = () => ({
+  conditions: seed.conditions as Condition[],
+  medicines: seed.medicines.map((m) => ({ ...m, source: 'seed' }) as Medicine),
+  map: seed.condition_medicine_map as ConditionMedicine[],
+});
+
 /** Loads the bundled seed into IndexedDB when it is new or has a newer version. Custom medicines are never touched. */
 export async function ensureSeeded() {
   const current = await db.settings.get('seedVersion');
@@ -75,7 +82,7 @@ const readMedex = async (version: string | null): Promise<MedexData> => {
  * Offline (or file missing) it silently falls back to whatever was stored last time.
  */
 export async function loadMedexIndex(): Promise<MedexData> {
-  const stored = (await getSetting<string>('medexVersion')) ?? null;
+  const stored = (await getSetting<string>('medexVersion').catch(() => undefined)) ?? null;
   let file: MedexIndexFile | undefined;
   try {
     const res = await fetch(`${import.meta.env.BASE_URL}medex-index.json`);
@@ -86,12 +93,17 @@ export async function loadMedexIndex(): Promise<MedexData> {
   if (!file || file.meta.version === stored) return readMedex(stored);
 
   const brands: MedexBrand[] = file.brands.map(([id, name, gid, strength, form, company, reg]) => ({ id, name, gid, strength, form, company, ...(reg ? { registryOnly: true } : {}) }));
-  await db.transaction('rw', [db.medexGenerics, db.medexBrands, db.indications, db.settings], async () => {
-    await Promise.all([db.medexGenerics.clear(), db.medexBrands.clear(), db.indications.clear()]);
-    await db.medexGenerics.bulkPut(file.generics);
-    await db.medexBrands.bulkPut(brands);
-    await db.indications.bulkPut(file.indications);
-    await db.settings.put({ key: 'medexVersion', value: file.meta.version });
-  });
+  try {
+    await db.transaction('rw', [db.medexGenerics, db.medexBrands, db.indications, db.settings], async () => {
+      await Promise.all([db.medexGenerics.clear(), db.medexBrands.clear(), db.indications.clear()]);
+      await db.medexGenerics.bulkPut(file.generics);
+      await db.medexBrands.bulkPut(brands);
+      await db.indications.bulkPut(file.indications);
+      await db.settings.put({ key: 'medexVersion', value: file.meta.version });
+    });
+  } catch (e) {
+    // storage full or unavailable: this session still uses the downloaded index (the transaction rolled back)
+    console.error('Could not store the drug index', e);
+  }
   return { version: file.meta.version, generics: file.generics, brands, indications: file.indications };
 }

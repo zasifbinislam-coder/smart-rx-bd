@@ -5,8 +5,8 @@ import { useRx } from '../store/useRx';
 import type { Medicine } from '../types';
 import { shortStrength } from '../lib/format';
 
-const FORMS = ['Tablet', 'Capsule', 'Syrup', 'Suspension', 'Injection', 'Inhaler', 'Eye Drops', 'Nasal Drops', 'Ear Drops', 'Cream', 'Ointment', 'Gel', 'Lotion', 'Sachet', 'Suppository'];
-const UNIT_BY_FORM: Record<string, string> = { Syrup: 'tsf', Suspension: 'tsf', Inhaler: 'puff', 'Eye Drops': 'drop', 'Nasal Drops': 'drop', 'Ear Drops': 'drop', Cream: 'application', Ointment: 'application', Gel: 'application', Lotion: 'application', Sachet: 'sachet' };
+const FORMS = ['Tablet', 'Capsule', 'Syrup', 'Suspension', 'Paediatric Drops', 'Injection', 'Inhaler', 'Eye Drops', 'Nasal Drops', 'Ear Drops', 'Cream', 'Ointment', 'Gel', 'Lotion', 'Sachet', 'Suppository'];
+const UNIT_BY_FORM: Record<string, string> = { Syrup: 'tsf', Suspension: 'tsf', 'Paediatric Drops': 'ml', Inhaler: 'puff', 'Eye Drops': 'drop', 'Nasal Drops': 'drop', 'Ear Drops': 'drop', Cream: 'application', Ointment: 'application', Gel: 'application', Lotion: 'application', Sachet: 'sachet' };
 
 const blank = { brand_name: '', generic_name: '', strength: '', dosage_form: 'Tablet', company: '', drug_class: '', default_frequency: '1+0+1', default_duration: '7 days', instruction: 'খাবারের পর' };
 
@@ -17,6 +17,7 @@ export default function AddMedicineModal({ open, onClose }: { open: boolean; onC
   const [active, setActive] = useState(0);
   const [form, setForm] = useState(blank);
   const [remember, setRemember] = useState(true);
+  const [error, setError] = useState('');
 
   const deferredQ = useDeferredValue(q.trim());
   const results = useMemo(
@@ -24,7 +25,7 @@ export default function AddMedicineModal({ open, onClose }: { open: boolean; onC
     [deferredQ, medicineIndex, medicines],
   );
 
-  const close = () => { setQ(''); setActive(0); setForm(blank); setTab('search'); onClose(); };
+  const close = () => { setQ(''); setActive(0); setForm(blank); setTab('search'); setError(''); onClose(); };
   const add = (m: Medicine, keepOpen: boolean) => { addMedicine(m); if (!keepOpen) close(); };
 
   const onSearchKey = (e: React.KeyboardEvent) => {
@@ -32,7 +33,9 @@ export default function AddMedicineModal({ open, onClose }: { open: boolean; onC
     else if (e.key === 'ArrowUp') { e.preventDefault(); setActive((a) => Math.max(a - 1, 0)); }
     else if (e.key === 'Enter') {
       e.preventDefault();
-      if (results[active]) add(results[active], e.shiftKey);
+      // Enter can beat the deferred render ("napa⏎" typed fast): search the text as typed, not the stale list
+      const pick = deferredQ === q.trim() ? results[active] : medicineIndex?.search(q.trim(), { limit: 1 })[0];
+      if (pick) add(pick, e.shiftKey);
       else { setForm({ ...blank, brand_name: q }); setTab('custom'); }
     }
   };
@@ -41,8 +44,16 @@ export default function AddMedicineModal({ open, onClose }: { open: boolean; onC
     e.preventDefault();
     if (!form.brand_name.trim()) return;
     const data = { ...form, unit: UNIT_BY_FORM[form.dosage_form], flags: [] as string[] };
-    const m: Medicine = remember ? await saveCustomMedicine(data) : { ...data, id: `temp-${Date.now()}`, source: 'custom' };
-    add(m, false);
+    const temp: Medicine = { ...data, id: `temp-${Date.now()}`, source: 'custom' };
+    if (!remember) return add(temp, false);
+    try {
+      add(await saveCustomMedicine(data), false);
+    } catch (err) {
+      console.error(err);
+      // storage full / blocked: still prescribe it, just not saved to the list
+      addMedicine(temp);
+      setError('Added to this prescription, but it could not be saved to your medicine list (browser storage unavailable).');
+    }
   };
 
   const f = (key: keyof typeof blank, label: string, wrap = '', extra: React.InputHTMLAttributes<HTMLInputElement> = {}) => (
@@ -113,6 +124,7 @@ export default function AddMedicineModal({ open, onClose }: { open: boolean; onC
             <input type="checkbox" className="size-4 accent-teal-700" checked={remember} onChange={(e) => setRemember(e.target.checked)} />
             Save to my medicine list for future search
           </label>
+          {error && <p role="alert" className="col-span-6 rounded-md bg-amber-50 px-3 py-2 text-xs text-amber-900">{error}</p>}
           <div className="col-span-6 flex justify-end gap-2 pt-1">
             <button type="button" className="btn-ghost" onClick={close}>Cancel</button>
             <button type="submit" className="btn-primary">Add to prescription</button>

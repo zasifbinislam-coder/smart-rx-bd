@@ -10,7 +10,10 @@ const RULES = [
   [/domperidone|metoclopramide|itopride|mosapride|prokinetic/i, 'Prokinetic / Antiemetic', [], ['1+1+1', '7 days', BM]],
   [/ondansetron|antiemetic/i, 'Antiemetic', [], ['1+0+1', '3 days', BM]],
   [/clopidogrel|ticagrelor|prasugrel|antiplatelet|aspirin \(low|^.*\|\s*aspirin$/i, 'Antiplatelet', ['antiplatelet'], ['0+1+0', 'Continue', AM]],
-  [/non-?steroidal|nsaid|cox-2|diclofenac|aceclofenac|naproxen|ibuprofen|ketorolac|etoricoxib|celecoxib|indomethacin|mefenamic|piroxicam|meloxicam|tenoxicam|ketoprofen|flurbiprofen/i, 'NSAID', ['nsaid', 'pregnancy_avoid'], ['1+0+1', '5 days', AM]],
+  // Steroid eye drops share the curated class "Ophthalmic corticosteroid / NSAID" — keep them out of the NSAID rule
+  [/\|\s*(fluorometholone|loteprednol|difluprednate|rimexolone)/i, 'Corticosteroid', ['steroid'], ['1+0+1', '7 days', AM]],
+  // "non-steroidal anti-inflammatory", not any "(non-steroidal)" drug such as finerenone
+  [/non-?steroidal anti|nsaid|cox-2|diclofenac|aceclofenac|naproxen|ibuprofen|ketorolac|etoricoxib|celecoxib|indomethacin|mefenamic|piroxicam|meloxicam|tenoxicam|ketoprofen|flurbiprofen/i, 'NSAID', ['nsaid', 'pregnancy_avoid'], ['1+0+1', '5 days', AM]],
   [/paracetamol|acetaminophen/i, 'Analgesic / Antipyretic', ['paracetamol'], ['1+1+1', '3 days', AM]],
   [/opioid|tramadol|tapentadol|morphine|pethidine|codeine/i, 'Opioid analgesic', ['sedative', 'controlled'], ['1+0+1', '3 days', AM]],
   [/quinolone|floxacin/i, 'Fluoroquinolone', ['antibiotic', 'fluoroquinolone', 'pregnancy_avoid'], ['1+0+1', '5 days', AM]],
@@ -36,7 +39,7 @@ const RULES = [
   [/ace inhibitor|angiotensin.converting|pril\b/i, 'ACE inhibitor', ['pregnancy_avoid'], ['1+0+0', 'Continue', AM]],
   [/calcium channel|dipine\b|diltiazem|verapamil/i, 'Calcium channel blocker', [], ['1+0+0', 'Continue', AM]],
   [/statin|hmg-coa/i, 'Statin', ['pregnancy_avoid'], ['0+0+1', 'Continue', AM]],
-  [/diuretic|furosemide|frusemide|torsemide|spironolactone|hydrochlorothiazide|indapamide|chlorthalidone/i, 'Diuretic', [], ['1+0+0', 'Continue', 'সকালে খাবারের পর']],
+  [/diuretic|mineralocorticoid (receptor )?antagonist|eplerenone|finerenone|furosemide|frusemide|torsemide|spironolactone|hydrochlorothiazide|indapamide|chlorthalidone/i, 'Diuretic', [], ['1+0+0', 'Continue', 'সকালে খাবারের পর']],
   [/nitrate|nitroglycerin|glyceryl trinitrate|isosorbide|trimetazidine|ranolazine|nicorandil/i, 'Anti-anginal', [], ['1+0+1', 'Continue', AM]],
   [/sulfonylurea|sulphonylurea|gliclazide|glimepiride|glibenclamide|glipizide/i, 'Sulfonylurea', ['hypoglycemia'], ['1+0+0', 'Continue', 'সকালের নাস্তার আগে']],
   [/biguanide|metformin/i, 'Biguanide', [], ['1+0+1', 'Continue', 'খাবারের সাথে/পরপরই']],

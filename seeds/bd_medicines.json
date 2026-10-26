@@ -1,6 +1,6 @@
 {
   "meta": {
-    "version": 2,
+    "version": 3,
     "generated": "2026-10-26",
     "standard": "Medex/Arogga-style brand records",
     "disclaimer": "Curated brands are audited against the 2024 Bangladesh market list (npm run audit:seed). Default doses are typical adult regimens and must be individualised by the prescribing physician; decision-support alerts are an aid, not a substitute for clinical judgement."
@@ -236,7 +236,9 @@
         "চর্বিযুক্ত খাবার, গরু/খাসির মাংস, ডিমের কুসুম কম খাবেন",
         "নিয়মিত ব্যায়াম করবেন"
       ],
-      "red_flags": []
+      "red_flags": [
+        "Muscle pain / weakness or dark urine on a statin → check CK (myopathy)"
+      ]
     },
     {
       "id": "hypothyroid",
@@ -261,7 +263,9 @@
         "ওষুধ প্রতিদিন একই সময়ে খালি পেটে খাবেন",
         "৬-৮ সপ্তাহ পর TSH পরীক্ষা করবেন"
       ],
-      "red_flags": []
+      "red_flags": [
+        "Drowsiness, hypothermia, bradycardia → myxoedema coma, admit"
+      ]
     },
     {
       "id": "fever-viral",
@@ -291,7 +295,8 @@
         "৩ দিনের বেশি জ্বর থাকলে আবার দেখাবেন"
       ],
       "red_flags": [
-        "Fever >3 days in season → test for dengue (NS1 / CBC); avoid NSAIDs until excluded"
+        "Fever >3 days in season → test for dengue (NS1 / CBC); avoid NSAIDs until excluded",
+        "High fever with neck stiffness, severe headache, altered consciousness, petechial rash or seizure → suspect meningitis / encephalitis, refer urgently"
       ]
     },
     {
@@ -319,7 +324,8 @@
       ],
       "red_flags": [
         "Dose paracetamol by weight (10–15 mg/kg/dose, max 4 doses/day)",
-        "Infant <3 months with fever → refer"
+        "Infant <3 months with fever → refer",
+        "Neck stiffness, bulging fontanelle, lethargy, not feeding, non-blanching rash or convulsion → refer urgently (meningitis / sepsis)"
       ]
     },
     {
@@ -404,7 +410,9 @@
         "গরম পানির ভাপ নেবেন",
         "ঠান্ডা পানীয় পরিহার করবেন"
       ],
-      "red_flags": []
+      "red_flags": [
+        "Breathlessness, chest pain, fast breathing in a child or fever beyond 3 days → assess for pneumonia"
+      ]
     },
     {
       "id": "pharyngitis",
@@ -674,7 +682,9 @@
         "ওষুধ চলাকালীন ও শেষ হওয়ার ৪৮ ঘণ্টা পর পর্যন্ত অ্যালকোহল নিষেধ",
         "ফুটানো পানি পান করবেন"
       ],
-      "red_flags": []
+      "red_flags": [
+        "Fever with right upper abdominal pain / tender liver → amoebic liver abscess (USG)"
+      ]
     },
     {
       "id": "helminthiasis",
@@ -751,7 +761,10 @@
         "শাকসবজি, ফলমূল ও আঁশযুক্ত খাবার বেশি খাবেন",
         "নিয়মিত হাঁটবেন"
       ],
-      "red_flags": []
+      "red_flags": [
+        "New onset after 50, rectal bleeding, weight loss or anaemia → colonoscopy",
+        "Vomiting, distension and no flatus → intestinal obstruction, refer"
+      ]
     },
     {
       "id": "haemorrhoids",
@@ -887,7 +900,9 @@
         "হাই কমোড ব্যবহার করবেন",
         "নিয়মিত ফিজিওথেরাপি ব্যায়াম করবেন"
       ],
-      "red_flags": []
+      "red_flags": [
+        "Hot, red, swollen joint with fever → septic arthritis, aspirate / refer"
+      ]
     },
     {
       "id": "low-back-pain",
@@ -942,7 +957,10 @@
         "সুগার নিয়ন্ত্রণে রাখবেন",
         "পায়ের যত্ন নেবেন, খালি পায়ে হাঁটবেন না"
       ],
-      "red_flags": []
+      "red_flags": [
+        "Rapidly ascending weakness or breathing difficulty → Guillain–Barré syndrome, admit",
+        "Foot ulcer or infection in diabetes → urgent foot care"
+      ]
     },
     {
       "id": "tinea",
@@ -1830,7 +1848,8 @@
       "default_duration": "Continue",
       "instruction": "সকালের নাস্তার আগে",
       "flags": [
-        "hypoglycemia"
+        "hypoglycemia",
+        "pregnancy_avoid"
       ],
       "source": "seed"
     },
@@ -1877,7 +1896,8 @@
       "instruction": "রাতে ঘুমানোর আগে",
       "flags": [
         "sedative",
-        "controlled"
+        "controlled",
+        "pregnancy_avoid"
       ],
       "source": "seed"
     },
@@ -1925,7 +1945,8 @@
       "default_duration": "1 month",
       "instruction": "রাতে ঘুমানোর আগে",
       "flags": [
-        "sedative"
+        "sedative",
+        "pregnancy_avoid"
       ],
       "source": "seed"
     },

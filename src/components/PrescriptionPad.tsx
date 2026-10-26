@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef, useState } from 'react';
-import { Pencil } from 'lucide-react';
-import { useRx } from '../store/useRx';
-import { doseLine, fmtDate, formAbbr, shortGeneric, toBnDigits } from '../lib/format';
+import { AlertTriangle, Pencil } from 'lucide-react';
+import { isSampleDoctor, useRx } from '../store/useRx';
+import { AGE_UNIT_LABEL, doseLine, fmtDate, formAbbr, shortGeneric, toBnDigits } from '../lib/format';
 import type { RxItem } from '../types';
 
 const A4_PX = 794; // 210mm at 96dpi
@@ -45,114 +45,126 @@ export default function PrescriptionPad({ onEditPad }: { onEditPad: () => void }
   ].filter(([, v]) => v) as [string, string][];
   const complaints = patient.complaints.split('\n').map((s) => s.trim()).filter(Boolean);
   const exam = patient.examination.split('\n').map((s) => s.trim()).filter(Boolean);
+  const history = patient.history.split('\n').map((s) => s.trim()).filter(Boolean);
+  const sex = patient.gender === 'Female' && patient.pregnant ? 'Female (Pregnant)' : patient.gender;
 
   return (
-    <div ref={wrapRef} className="w-full">
-      <div className="rx-scale origin-top-left" style={{ transform: `scale(${scale})`, height: pageH * scale }}>
-        <div id="print-root">
-          <div ref={pageRef} className="rx-page relative flex flex-col shadow-lg ring-1 ring-slate-200">
-            {doctor.prePrintedPad ? (
-              <div style={{ height: `${doctor.prePrintedTopMm}mm` }} />
-            ) : (
-              <header className="group relative flex items-start justify-between gap-6 border-b-[3px] border-teal-700 px-[14mm] pt-[10mm] pb-[4mm]">
-                <div>
-                  <h1 className="font-sans text-[22px] leading-tight font-bold text-teal-800">{doctor.name}</h1>
-                  <p className="font-sans text-[12.5px] font-medium text-slate-700">{doctor.degrees}</p>
-                  <p className="font-sans text-[12.5px] text-slate-600">{doctor.specialty}</p>
-                  <p className="mt-0.5 font-sans text-[11.5px] font-semibold text-slate-700">BMDC Reg. No: {doctor.bmdc}</p>
-                </div>
-                <div className="text-right">
-                  <h2 className="text-[19px] leading-tight font-bold text-teal-800">{doctor.nameBn}</h2>
-                  <p className="text-[12.5px] font-semibold text-slate-700">{doctor.chamber}</p>
-                  <p className="max-w-[80mm] text-[11.5px] text-slate-600">{doctor.address}</p>
-                  <p className="text-[11.5px] text-slate-600">মোবাইল: {doctor.phone}</p>
-                </div>
-                <button onClick={onEditPad} className="no-print absolute top-2 right-2 hidden items-center gap-1 rounded bg-white/90 px-2 py-1 font-sans text-xs text-slate-600 shadow ring-1 ring-slate-200 group-hover:flex">
-                  <Pencil size={12} /> Edit pad
-                </button>
-              </header>
-            )}
-
-            {/* Patient bar */}
-            <div className="mx-[14mm] mt-[3mm] grid grid-cols-[1fr_auto_auto_auto] gap-x-6 border-b border-slate-300 pb-[2mm] font-sans text-[12.5px]">
-              <Field label="Name" value={patient.name} />
-              <Field label="Age" value={patient.age && `${patient.age} Y`} />
-              <Field label="Sex" value={patient.gender} />
-              <Field label="Date" value={fmtDate(patient.date)} />
-            </div>
-
-            {/* Body */}
-            <div className="mx-[14mm] grid flex-1 grid-cols-[52mm_1fr]">
-              <aside className="space-y-[4mm] border-r border-slate-300 py-[4mm] pr-[4mm] text-[12px] leading-snug">
-                <Block title="C/C" lines={complaints} />
-                {(vitals.length > 0 || exam.length > 0) && (
+    <>
+      {isSampleDoctor(doctor) && !doctor.prePrintedPad && (
+        <div className="no-print mb-3 flex items-center gap-2 rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-xs text-amber-900">
+          <AlertTriangle size={14} className="shrink-0" />
+          <span className="flex-1">The pad shows <b>sample</b> doctor details and BMDC number. Enter your own before printing.</span>
+          <button className="btn-outline py-1 text-xs" onClick={onEditPad}>Set up pad</button>
+        </div>
+      )}
+      <div ref={wrapRef} className="print-flat w-full">
+        <div className="rx-scale origin-top-left" style={{ transform: `scale(${scale})`, height: pageH * scale }}>
+          <div id="print-root">
+            <div ref={pageRef} className="rx-page relative flex flex-col shadow-lg ring-1 ring-slate-200">
+              {doctor.prePrintedPad ? (
+                <div style={{ height: `${doctor.prePrintedTopMm}mm` }} />
+              ) : (
+                <header className="group relative flex items-start justify-between gap-6 border-b-[3px] border-teal-700 px-[14mm] pt-[10mm] pb-[4mm]">
                   <div>
-                    <h4 className="font-sans text-[12px] font-bold text-teal-800">O/E</h4>
-                    <ul className="mt-0.5 space-y-px">
-                      {vitals.map(([k, v]) => <li key={k}><span className="font-sans text-slate-500">{k}:</span> <span className="font-sans">{v}</span></li>)}
-                      {exam.map((l, i) => <li key={i}>{l}</li>)}
-                    </ul>
+                    <h1 className="font-sans text-[22px] leading-tight font-bold text-teal-800">{doctor.name}</h1>
+                    <p className="font-sans text-[12.5px] font-medium text-slate-700">{doctor.degrees}</p>
+                    <p className="font-sans text-[12.5px] text-slate-600">{doctor.specialty}</p>
+                    <p className="mt-0.5 font-sans text-[11.5px] font-semibold text-slate-700">BMDC Reg. No: {doctor.bmdc}</p>
                   </div>
-                )}
-                <Block title="Dx" lines={diagnoses.map((d) => (d.icd ? `${d.name} (${d.icd})` : d.name))} bold />
-                <Block title="Ix" lines={investigations} />
-                {patient.allergies && <Block title="Drug allergy" lines={[patient.allergies]} danger />}
-              </aside>
+                  <div className="text-right">
+                    <h2 className="text-[19px] leading-tight font-bold text-teal-800">{doctor.nameBn}</h2>
+                    <p className="text-[12.5px] font-semibold text-slate-700">{doctor.chamber}</p>
+                    <p className="max-w-[80mm] text-[11.5px] text-slate-600">{doctor.address}</p>
+                    <p className="text-[11.5px] text-slate-600">মোবাইল: {doctor.phone}</p>
+                  </div>
+                  <button onClick={onEditPad} className="no-print absolute top-2 right-2 hidden items-center gap-1 rounded bg-white/90 px-2 py-1 font-sans text-xs text-slate-600 shadow ring-1 ring-slate-200 group-hover:flex">
+                    <Pencil size={12} /> Edit pad
+                  </button>
+                </header>
+              )}
 
-              <main className="flex flex-col py-[4mm] pl-[6mm]">
-                <div className="font-serif text-[34px] leading-none font-bold text-teal-800">℞</div>
-                <ol className="mt-[3mm] space-y-[3.2mm]">
-                  {items.map((i, idx) => (
-                    <li key={i.uid} className="grid grid-cols-[7mm_1fr] break-inside-avoid">
-                      <span className="text-[13.5px] font-semibold">{num(idx + 1)}.</span>
-                      <div>
-                        <p className="font-sans text-[13.5px] leading-tight">
-                          <span className="text-slate-600">{formAbbr(i.form)}</span> <span className="font-bold">{brandWithStrength(i)}</span>
-                          {doctor.showGeneric && i.generic && <span className="ml-1.5 text-[10.5px] text-slate-500 italic">({shortGeneric(i.generic)})</span>}
-                        </p>
-                        <p className="mt-0.5 text-[13px] text-slate-800">{doseLine(i, doctor.rxLang)}</p>
-                      </div>
-                    </li>
-                  ))}
-                </ol>
-                {items.length === 0 && (
-                  <p className="no-print mt-8 text-center font-sans text-sm text-slate-300">Medicines you tick will appear here</p>
-                )}
+              {/* Patient bar */}
+              <div className="mx-[14mm] mt-[3mm] grid grid-cols-[1fr_auto_auto_auto] gap-x-6 border-b border-slate-300 pb-[2mm] font-sans text-[12.5px]">
+                <Field label="Name" value={patient.name} />
+                <Field label="Age" value={patient.age && `${patient.age} ${AGE_UNIT_LABEL[patient.ageUnit].en}`} />
+                <Field label="Sex" value={sex} />
+                <Field label="Date" value={fmtDate(patient.date)} />
+              </div>
 
-                {advice.length > 0 && (
-                  <section className="mt-[7mm] break-inside-avoid">
-                    <h4 className="text-[13.5px] font-bold text-teal-800 underline underline-offset-4">{bn ? 'উপদেশ' : 'Advice'}</h4>
-                    <ul className="mt-[1.5mm] list-disc space-y-0.5 pl-5 text-[12.5px]">
-                      {advice.map((a) => <li key={a}>{a}</li>)}
-                    </ul>
-                  </section>
-                )}
+              {/* Body */}
+              <div className="mx-[14mm] grid flex-1 grid-cols-[52mm_1fr]">
+                <aside className="space-y-[4mm] border-r border-slate-300 py-[4mm] pr-[4mm] text-[12px] leading-snug">
+                  <Block title="C/C" lines={complaints} />
+                  <Block title="H/O" lines={history} />
+                  {(vitals.length > 0 || exam.length > 0) && (
+                    <div>
+                      <h4 className="font-sans text-[12px] font-bold text-teal-800">O/E</h4>
+                      <ul className="mt-0.5 space-y-px">
+                        {vitals.map(([k, v]) => <li key={k}><span className="font-sans text-slate-500">{k}:</span> <span className="font-sans">{v}</span></li>)}
+                        {exam.map((l, i) => <li key={i}>{l}</li>)}
+                      </ul>
+                    </div>
+                  )}
+                  <Block title="Dx" lines={diagnoses.map((d) => (d.icd ? `${d.name} (${d.icd})` : d.name))} bold />
+                  <Block title="Ix" lines={investigations} />
+                  {patient.allergies && <Block title="Drug allergy" lines={[patient.allergies]} danger />}
+                </aside>
 
-                <div className="mt-auto flex items-end justify-between pt-[10mm]">
-                  <p className="text-[13px]">
-                    {followUp && (<><span className="font-bold text-teal-800">{bn ? 'পরবর্তী সাক্ষাৎ:' : 'Follow-up:'}</span> {followUp}</>)}
-                  </p>
-                  <div className="w-[55mm] border-t border-slate-500 pt-1 text-center font-sans text-[11px] text-slate-600">Signature</div>
-                </div>
-              </main>
+                <main className="flex flex-col py-[4mm] pl-[6mm]">
+                  <div className="font-serif text-[34px] leading-none font-bold text-teal-800">℞</div>
+                  <ol className="mt-[3mm] space-y-[3.2mm]">
+                    {items.map((i, idx) => (
+                      <li key={i.uid} className="grid grid-cols-[7mm_1fr] break-inside-avoid">
+                        <span className="text-[13.5px] font-semibold">{num(idx + 1)}.</span>
+                        <div>
+                          <p className="font-sans text-[13.5px] leading-tight">
+                            <span className="text-slate-600">{formAbbr(i.form)}</span> <span className="font-bold">{brandWithStrength(i)}</span>
+                            {doctor.showGeneric && i.generic && <span className="ml-1.5 text-[10.5px] text-slate-500 italic">({shortGeneric(i.generic)})</span>}
+                          </p>
+                          <p className="mt-0.5 text-[13px] text-slate-800">{doseLine(i, doctor.rxLang)}</p>
+                        </div>
+                      </li>
+                    ))}
+                  </ol>
+                  {items.length === 0 && (
+                    <p className="no-print mt-8 text-center font-sans text-sm text-slate-300">Medicines you tick will appear here</p>
+                  )}
+
+                  {advice.length > 0 && (
+                    <section className="mt-[7mm] break-inside-avoid">
+                      <h4 className="text-[13.5px] font-bold text-teal-800 underline underline-offset-4">{bn ? 'উপদেশ' : 'Advice'}</h4>
+                      <ul className="mt-[1.5mm] list-disc space-y-0.5 pl-5 text-[12.5px]">
+                        {advice.map((a) => <li key={a}>{a}</li>)}
+                      </ul>
+                    </section>
+                  )}
+
+                  <div className="mt-auto flex items-end justify-between pt-[10mm]">
+                    <p className="text-[13px]">
+                      {followUp && (<><span className="font-bold text-teal-800">{bn ? 'পরবর্তী সাক্ষাৎ:' : 'Follow-up:'}</span> {followUp}</>)}
+                    </p>
+                    <div className="w-[55mm] border-t border-slate-500 pt-1 text-center font-sans text-[11px] text-slate-600">Signature</div>
+                  </div>
+                </main>
+              </div>
+
+              {!doctor.prePrintedPad && (
+                <footer className="mt-[4mm] flex items-center justify-between bg-teal-700 px-[14mm] py-[2.5mm] text-[11px] text-white">
+                  <span>চেম্বার: {doctor.chamber}</span>
+                  <span>সময়: {doctor.visitingHours}</span>
+                </footer>
+              )}
             </div>
-
-            {!doctor.prePrintedPad && (
-              <footer className="mt-[4mm] flex items-center justify-between bg-teal-700 px-[14mm] py-[2.5mm] text-[11px] text-white">
-                <span>চেম্বার: {doctor.chamber}</span>
-                <span>সময়: {doctor.visitingHours}</span>
-              </footer>
-            )}
           </div>
         </div>
       </div>
-    </div>
+    </>
   );
 }
 
 function Field({ label, value }: { label: string; value: string }) {
   return (
-    <p className="truncate">
+    <p className="min-w-0 break-words">
       <span className="text-slate-500">{label}:</span> <span className="font-semibold">{value || ' '.repeat(8)}</span>
     </p>
   );

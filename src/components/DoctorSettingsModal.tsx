@@ -5,10 +5,10 @@ import type { DoctorProfile } from '../types';
 export default function DoctorSettingsModal({ open, onClose }: { open: boolean; onClose: () => void }) {
   const doctor = useRx((s) => s.doctor);
   const setDoctor = useRx((s) => s.setDoctor);
-  const f = (key: keyof DoctorProfile, label: string, wrap = 'col-span-2 sm:col-span-1', cls = '') => (
+  const f = (key: keyof DoctorProfile, label: string, wrap = 'col-span-2 sm:col-span-1', cls = '', placeholder = '') => (
     <div className={wrap}>
       <label className="label" htmlFor={`doc-${key}`}>{label}</label>
-      <input id={`doc-${key}`} className={`field ${cls}`} value={doctor[key] as string} onChange={(e) => setDoctor({ [key]: e.target.value })} />
+      <input id={`doc-${key}`} className={`field ${cls}`} value={doctor[key] as string} placeholder={placeholder} onChange={(e) => setDoctor({ [key]: e.target.value })} />
     </div>
   );
 
@@ -19,7 +19,7 @@ export default function DoctorSettingsModal({ open, onClose }: { open: boolean; 
         {f('nameBn', 'নাম (বাংলা)', undefined, 'font-bn')}
         {f('degrees', 'Degrees', 'col-span-2')}
         {f('specialty', 'Specialty / Designation')}
-        {f('bmdc', 'BMDC Reg. No')}
+        {f('bmdc', 'BMDC Reg. No *', undefined, '', 'A-12345')}
         {f('chamber', 'Chamber name')}
         {f('phone', 'Phone (serial)')}
         {f('address', 'Chamber address', 'col-span-2')}
@@ -34,7 +34,7 @@ export default function DoctorSettingsModal({ open, onClose }: { open: boolean; 
           {doctor.prePrintedPad && (
             <label className="flex items-center gap-2 pl-6">
               Top blank space
-              <input type="number" min={0} max={120} className="field w-20" value={doctor.prePrintedTopMm} onChange={(e) => setDoctor({ prePrintedTopMm: +e.target.value })} /> mm
+              <input type="number" min={0} max={120} className="field w-20" value={doctor.prePrintedTopMm} onChange={(e) => setDoctor({ prePrintedTopMm: Math.min(120, Math.max(0, +e.target.value || 0)) })} /> mm
             </label>
           )}
           <label className="flex items-center gap-2">

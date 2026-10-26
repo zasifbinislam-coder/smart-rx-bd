@@ -1,7 +1,7 @@
 import { create } from 'zustand';
-import { persist } from 'zustand/middleware';
+import { createJSONStorage, persist } from 'zustand/middleware';
 import type Fuse from 'fuse.js';
-import { db, ensureSeeded, getSetting, loadMedexIndex, putSetting } from '../db';
+import { bundledSeed, db, ensureSeeded, getSetting, loadMedexIndex, putSetting } from '../db';
 import { buildConditionIndex, buildIndicationIndex, buildMedicineIndex, type MedicineSearch } from '../lib/search';
 import { MedexCatalog } from '../lib/medex';
 import { Icd11Search, loadIcd11 } from '../lib/icd11';
@@ -9,9 +9,15 @@ import { todayISO, uid } from '../lib/format';
 import type { Condition, ConditionMedicine, Diagnosis, DoctorProfile, Indication, Medicine, Patient, RxItem, SavedPrescription } from '../types';
 
 export const emptyPatient = (): Patient => ({
-  name: '', age: '', gender: '', pregnant: false, date: todayISO(), phone: '',
-  bp: '', pulse: '', weight: '', temp: '', spo2: '', allergies: '', complaints: '', examination: '',
+  name: '', age: '', ageUnit: 'Y', gender: '', pregnant: false, date: todayISO(), phone: '',
+  bp: '', pulse: '', weight: '', temp: '', spo2: '', allergies: '', complaints: '', history: '', examination: '',
 });
+
+/** Fills fields added in later versions, so older drafts and saved prescriptions open cleanly */
+const normalizePatient = (p?: Partial<Patient>): Patient => ({ ...emptyPatient(), ...p });
+
+/** The sample pad shipped with the app — printing it would put a made-up BMDC number on a prescription */
+export const isSampleDoctor = (d: DoctorProfile) => d.bmdc.trim() === defaultDoctor.bmdc || !d.bmdc.trim() || !d.name.trim();
 
 export const defaultDoctor: DoctorProfile = {
   name: 'Dr. Md. Rahim Uddin',
@@ -54,6 +60,8 @@ interface KB {
   medexStatus: 'loading' | 'ready' | 'unavailable';
   indicationIndex?: Fuse<Indication>;
   icd11: Icd11Search | null;
+  /** Set when IndexedDB is unavailable (private window, blocked or full): the app runs from the bundled seed */
+  storageError: string | null;
 }
 
 interface Actions {
@@ -75,7 +83,8 @@ interface Actions {
   setDoctor: (d: Partial<DoctorProfile>) => void;
   newPatient: () => void;
   savePrescription: () => Promise<number>;
-  loadPrescription: (p: SavedPrescription) => void;
+  /** asNewVisit: copy it into a new prescription dated today (follow-up visit) instead of editing the saved one */
+  loadPrescription: (p: SavedPrescription, asNewVisit?: boolean) => void;
 }
 
 export type RxState = Draft & KB & Actions;
@@ -99,6 +108,13 @@ export const toRxItem = (m: Medicine, o: Partial<Pick<RxItem, 'frequency' | 'dur
 
 const toggleIn = (list: string[], v: string) => (list.includes(v) ? list.filter((x) => x !== v) : [...list, v]);
 
+/** localStorage that never throws (quota exceeded, storage disabled): losing the draft beats breaking every keystroke */
+const safeLocalStorage = {
+  getItem: (k: string) => { try { return localStorage.getItem(k); } catch { return null; } },
+  setItem: (k: string, v: string) => { try { localStorage.setItem(k, v); } catch (e) { console.warn('Draft not saved', e); } },
+  removeItem: (k: string) => { try { localStorage.removeItem(k); } catch { /* ignore */ } },
+};
+
 export const useRx = create<RxState>()(
   persist(
     (set, get) => ({
@@ -113,15 +129,25 @@ export const useRx = create<RxState>()(
       medex: null,
       medexStatus: 'loading',
       icd11: null,
+      storageError: null,
 
       init: async () => {
-        await ensureSeeded();
-        const [conditions, medicines, map, doctor] = await Promise.all([
-          db.conditions.toArray(),
-          db.medicines.toArray(),
-          db.conditionMap.toArray(),
-          getSetting<DoctorProfile>('doctor'),
-        ]);
+        let conditions: Condition[], medicines: Medicine[], map: ConditionMedicine[], doctor: DoctorProfile | undefined;
+        let storageError: string | null = null;
+        try {
+          await ensureSeeded();
+          [conditions, medicines, map, doctor] = await Promise.all([
+            db.conditions.toArray(),
+            db.medicines.toArray(),
+            db.conditionMap.toArray(),
+            getSetting<DoctorProfile>('doctor'),
+          ]);
+        } catch (e) {
+          // Private window, storage blocked by the browser or disk full: keep working from the bundled seed.
+          console.error('IndexedDB unavailable', e);
+          storageError = 'Browser storage is unavailable (private window, blocked or disk full). You can write and print prescriptions, but they will not be saved.';
+          ({ conditions, medicines, map } = bundledSeed());
+        }
         const mapByCondition = new Map<string, ConditionMedicine[]>();
         for (const row of map.sort((a, b) => a.rank - b.rank)) {
           mapByCondition.set(row.disease_id, [...(mapByCondition.get(row.disease_id) ?? []), row]);
@@ -136,6 +162,7 @@ export const useRx = create<RxState>()(
           conditionIndex: buildConditionIndex(conditions),
           medicineIndex: buildMedicineIndex(medicines),
           doctor: { ...defaultDoctor, ...doctor },
+          storageError,
         });
         void loadIcd11().then((icd11) => set({ icd11 }));
         // The Medex index can be tens of thousands of brands — load it after the UI is interactive.
@@ -227,8 +254,10 @@ export const useRx = create<RxState>()(
 
       savePrescription: async () => {
         const s = get();
+        // editing a saved prescription keeps its original date in the history
+        const previous = s.loadedId ? await db.prescriptions.get(s.loadedId) : undefined;
         const record: SavedPrescription = {
-          createdAt: Date.now(),
+          createdAt: previous?.createdAt ?? Date.now(),
           patientName: s.patient.name || 'Unnamed',
           patient: s.patient,
           diagnoses: s.diagnoses,
@@ -237,19 +266,34 @@ export const useRx = create<RxState>()(
           advice: s.advice,
           followUp: s.followUp,
         };
-        const id = s.loadedId ? (await db.prescriptions.put({ ...record, id: s.loadedId }), s.loadedId) : await db.prescriptions.add(record);
+        const id = previous ? (await db.prescriptions.put({ ...record, id: previous.id }), previous.id!) : await db.prescriptions.add(record);
         set({ loadedId: id });
         return id;
       },
 
-      loadPrescription: (p) =>
-        set({ patient: p.patient, diagnoses: p.diagnoses, items: p.items, investigations: p.investigations, advice: p.advice, followUp: p.followUp, loadedId: p.id }),
+      loadPrescription: (p, asNewVisit = false) =>
+        set({
+          patient: { ...normalizePatient(p.patient), ...(asNewVisit ? { date: todayISO(), bp: '', pulse: '', temp: '', spo2: '' } : {}) },
+          diagnoses: p.diagnoses ?? [],
+          // fresh uids: the same medicine list may be loaded again into another draft
+          items: (p.items ?? []).map((i) => ({ ...i, flags: i.flags ?? [], uid: asNewVisit ? uid() : i.uid })),
+          investigations: p.investigations ?? [],
+          advice: p.advice ?? [],
+          followUp: asNewVisit ? '' : p.followUp ?? '',
+          loadedId: asNewVisit ? undefined : p.id,
+        }),
     }),
     {
       name: 'smart-rx-draft',
       version: 1,
+      storage: createJSONStorage(() => safeLocalStorage),
+      merge: (persisted, current) => {
+        const p = (persisted ?? {}) as Partial<Draft>;
+        return { ...current, ...p, patient: normalizePatient(p.patient) };
+      },
       // Only the in-progress prescription survives a reload; the knowledge base lives in IndexedDB.
       partialize: (s) => ({ patient: s.patient, diagnoses: s.diagnoses, items: s.items, investigations: s.investigations, advice: s.advice, followUp: s.followUp, loadedId: s.loadedId }),
     },
   ),
 );
+

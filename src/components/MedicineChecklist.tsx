@@ -1,4 +1,4 @@
-import { FlaskConical, X } from 'lucide-react';
+import { FlaskConical, Siren, X } from 'lucide-react';
 import { useRx } from '../store/useRx';
 import type { Condition, ConditionMedicine, Priority } from '../types';
 import DoseEditor from './DoseEditor';
@@ -39,6 +39,15 @@ function ConditionCard({ condition }: { condition: Condition }) {
           <X size={14} />
         </button>
       </header>
+      {condition.red_flags.length > 0 && (
+        <div role="note" aria-label={`${condition.name} red flags`} className="flex gap-2 border-b border-rose-200 bg-rose-50 px-4 py-2 text-xs text-rose-900">
+          <Siren size={14} className="mt-0.5 shrink-0 text-rose-600" />
+          <div>
+            <span className="font-semibold">Red flags &amp; cautions:</span>
+            <ul className="mt-0.5 space-y-0.5">{condition.red_flags.map((f) => <li key={f}>• {f}</li>)}</ul>
+          </div>
+        </div>
+      )}
       <div className="divide-y divide-slate-100">
         {GROUPS.map((g) => {
           const list = rows.filter((r) => r.priority === g.key);

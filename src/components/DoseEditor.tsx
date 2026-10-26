@@ -1,6 +1,6 @@
 import type { RxItem } from '../types';
 import { useRx } from '../store/useRx';
-import { AFTER_MEAL, BEFORE_MEAL } from '../lib/format';
+import { AFTER_MEAL, BEFORE_MEAL, UNIT_LABEL } from '../lib/format';
 
 /** Inline dose / duration / timing modifier bound to a prescription item. */
 export default function DoseEditor({ item }: { item: RxItem }) {
@@ -19,7 +19,7 @@ export default function DoseEditor({ item }: { item: RxItem }) {
   );
 
   return (
-    <div className="grid grid-cols-[5.5rem_6rem_1fr] items-center gap-1.5">
+    <div className="grid grid-cols-[5.5rem_4.5rem_6rem_1fr] items-center gap-1.5">
       <input
         className="field py-1 font-mono text-xs"
         list="freq-presets"
@@ -29,6 +29,16 @@ export default function DoseEditor({ item }: { item: RxItem }) {
         aria-label={`Dose for ${item.brand}`}
         title="Dose pattern (morning+noon+night)"
       />
+      <select
+        className="field px-1 py-1 text-xs"
+        value={item.unit ?? ''}
+        onChange={(e) => set({ unit: e.target.value || undefined })}
+        aria-label={`Dose unit for ${item.brand}`}
+        title="What one dose is: a tablet, a teaspoon (5 ml), ml, drops…"
+      >
+        <option value="">tab/cap</option>
+        {Object.entries(UNIT_LABEL).map(([k, v]) => <option key={k} value={k}>{v.en}</option>)}
+      </select>
       <input
         className="field py-1 text-xs"
         list="duration-presets"
