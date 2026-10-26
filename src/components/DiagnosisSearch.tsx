@@ -47,27 +47,25 @@ export default function DiagnosisSearch() {
   }, [q, conditionIndex, indicationIndex, conditionById, medicineIndex]);
 
   // Brand search covers the whole drug database; fuzzy (typo) matching only when no diagnosis matched
-  const deferredQ = useDeferredValue(q.trim());
-  const medOptions = useMemo<Option[]>(
-    () =>
-      deferredQ.length >= 2
-        ? (medicineIndex?.search(deferredQ, { limit: 6, fuzzy: dxOptions.length === 0 }) ?? []).map((item) => ({ kind: 'medicine', item }))
-        : [],
-    [deferredQ, medicineIndex, dxOptions.length],
-  );
+  const medsFor = (query: string, dxCount: number): Option[] =>
+    query.length >= 2 ? (medicineIndex?.search(query, { limit: 6, fuzzy: dxCount === 0 }) ?? []).map((item) => ({ kind: 'medicine' as const, item })) : [];
   // Every WHO ICD-11 diagnosis is searchable too (English titles or codes such as "BA00")
-  const icdOptions = useMemo<Option[]>(
-    () => (icd11 ? icd11.search(deferredQ, dxOptions.length ? 4 : 7).map((item) => ({ kind: 'icd' as const, item })) : []),
-    [deferredQ, icd11, dxOptions.length],
-  );
-  // ICD-11 word matches ("typh fev" → Typhoid fever) outrank loose fuzzy guesses among the curated / indication terms
+  const icdFor = (query: string, dxCount: number): Option[] => (icd11 ? icd11.search(query, dxCount ? 4 : 7).map((item) => ({ kind: 'icd' as const, item })) : []);
+  // Order: strong curated / indication matches first (measured: real matches score < 0.4, "pressure" → Hypertension 0.36;
+  // junk guesses ≥ 0.58, "typh fev" 0.70), then ICD-11, then brands. Without a strong match, text that starts a brand name
+  // ("flexi") lists brands before ICD-11 titles that merely share the prefix ("Flexion deformity").
+  const assemble = (query: string, dx: Option[], best: number, icd: Option[], meds: Option[]): Option[] => {
+    const ordered = best <= 0.5 ? [...dx, ...icd, ...meds] : medicineIndex?.hasBrandPrefix(query) ? [...meds, ...icd, ...dx] : [...icd, ...dx, ...meds];
+    return [...ordered, { kind: 'free', text: query }];
+  };
+
+  const deferredQ = useDeferredValue(q.trim());
+  const medOptions = useMemo(() => medsFor(deferredQ, dxOptions.length), [deferredQ, medicineIndex, dxOptions.length]);
+  const icdOptions = useMemo(() => icdFor(deferredQ, dxOptions.length), [deferredQ, icd11, dxOptions.length]);
   const options = useMemo<Option[]>(() => {
-    if (!q.trim()) return [];
-    const settled = deferredQ === q.trim();
-    const icd = settled ? icdOptions : [];
-    // measured: real matches score < 0.4 ("pressure" → Hypertension 0.36), junk guesses ≥ 0.58 ("typh fev" 0.70)
-    const dx = icd.length && dxBest > 0.5 ? [...icd, ...dxOptions] : [...dxOptions, ...icd];
-    return [...dx, ...(settled ? medOptions : []), { kind: 'free', text: q.trim() }];
+    const query = q.trim();
+    if (!query) return [];
+    return deferredQ === query ? assemble(query, dxOptions, dxBest, icdOptions, medOptions) : [...dxOptions, { kind: 'free', text: query }];
   }, [q, dxOptions, dxBest, icdOptions, medOptions, deferredQ]);
 
   const choose = (o: Option) => {
@@ -88,7 +86,16 @@ export default function DiagnosisSearch() {
   const onKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === 'ArrowDown') { e.preventDefault(); setOpen(true); setActive((a) => Math.min(a + 1, options.length - 1)); }
     else if (e.key === 'ArrowUp') { e.preventDefault(); setActive((a) => Math.max(a - 1, 0)); }
-    else if (e.key === 'Enter' && options[active]) { e.preventDefault(); choose(options[active]); }
+    else if (e.key === 'Enter' && q.trim()) {
+      e.preventDefault();
+      const query = q.trim();
+      // Enter can arrive before the deferred brand / ICD-11 results render ("flexi⏎" typed fast): the top pick is then
+      // computed right here, so a brand never turns into a free-text diagnosis. An item the user arrowed to is kept.
+      const pick = deferredQ === query || active > 0
+        ? options[active]
+        : assemble(query, dxOptions, dxBest, icdFor(query, dxOptions.length), medsFor(query, dxOptions.length))[0];
+      if (pick) choose(pick);
+    }
     else if (e.key === 'Escape') { setQ(''); setOpen(false); }
     else if (e.key === 'Backspace' && !q && diagnoses.length) removeDiagnosis(diagnoses[diagnoses.length - 1].name);
   };
@@ -133,7 +140,8 @@ export default function DiagnosisSearch() {
                 role="option"
                 aria-selected={i === active}
                 onMouseDown={(e) => { e.preventDefault(); choose(o); }}
-                onMouseEnter={() => setActive(i)}
+                // mousemove, not mouseenter: a list opening under a resting pointer must not steal the highlight from Enter
+                onMouseMove={() => i !== active && setActive(i)}
                 className={`flex cursor-pointer items-center gap-2 px-3 py-1.5 text-sm ${i === active ? 'bg-teal-50' : ''}`}
               >
                 {o.kind === 'condition' && (
