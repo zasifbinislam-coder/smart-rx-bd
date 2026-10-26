@@ -106,6 +106,18 @@ src/components/                UI (PatientPanel, DiagnosisSearch, MedicineCheckl
 When you edit the seed, bump `meta.version`; the app re-seeds IndexedDB on next load (custom medicines the doctor
 added are kept). Run `npm run validate:seed` before shipping.
 
+## Deploy (GitHub + Vercel)
+
+The app is a static site — patient data never leaves the doctor's browser (IndexedDB), so hosting serves files only.
+
+1. Push this repository to GitHub (keep it **private**: it contains the raw data snapshots and your business code).
+2. On vercel.com: **Add New → Project → Import** the repository. `vercel.json` sets everything (Vite, `npm ci`,
+   `npm run build`, output `dist`, Node 24, caching and security headers) — no settings to change.
+3. Every `git push` to `main` redeploys. Data refreshes (`npm run fetch:dgda`, `build:index`, …) are run locally and
+   committed; Vercel only builds the app.
+
+The deployed site is public: anyone with the link can use it. Add sign-in / licensing before selling access.
+
 ## Medicine data pipeline
 
 ```

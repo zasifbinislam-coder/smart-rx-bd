@@ -89,6 +89,8 @@ def build_sheet(wb, title, legend, columns, rows, *, inputs, hidden, validations
 
 
 wb = Workbook()
+wb.properties.creator = wb.properties.lastModifiedBy = 'Smart Rx BD'
+wb.properties.title = 'Smart Rx BD — ডাক্তারের রিভিউ শিট'
 guide = wb.active
 guide.title = '০ নির্দেশনা'
 

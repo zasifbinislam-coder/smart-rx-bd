@@ -8,3 +8,6 @@ seeds/imported_*.json
 # full Medex export (licensing/size) — the built public/medex-index.json is what ships
 data/medex/
 data/sample/medex-index.sample.json
+.vercel
+.env
+.env.*
