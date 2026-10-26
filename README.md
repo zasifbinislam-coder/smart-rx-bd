@@ -132,6 +132,7 @@ npm run fetch:dgda         # re-download the DGDA registry snapshot (≈9 min, r
 npm run fetch:icd11        # re-download ICD-11 from the national server (≈5 min) …
 npm run build:icd11        # … and rebuild public/icd11-index.json
 npm run notices            # regenerate public/THIRD_PARTY_NOTICES.txt after dependency changes
+python3 scripts/make_review_sheet.py . "docs/ডাক্তারের-রিভিউ-শিট.xlsx"   # doctor review workbook (needs openpyxl)
 npm run build:index        # rebuild public/medex-index.json from the market list + registry (≈1.5 s)
 npm run build:knowledge    # regenerate seeds/generic_knowledge.json after editing scripts/knowledge/*
 npm run audit:seed         # check curated brands against the market list (--fix applies safe corrections)
