@@ -43,6 +43,9 @@ export const defaultDoctor: DoctorProfile = {
 /** Without cloud sign-in configured the app is the local-only build and every registered doctor has full access */
 const accessFor = (reg: Registration): Access => (!cloudEnabled || (reg.paidUntil ?? 0) > Date.now() ? 'registered' : 'locked');
 
+/** Watermarked prints a doctor gets in demo mode */
+export const DEMO_PRINTS = 5;
+
 const pristine = (d: Pick<Draft, 'patient' | 'items' | 'loadedId'>) => !d.loadedId && !d.items.length && !d.patient.name.trim() && !d.patient.fee;
 
 /** The draft's fee follows a change of the doctor's fees, unless it was typed by hand */
@@ -93,6 +96,9 @@ interface KB {
   icd11: Icd11Search | null;
   /** Set when IndexedDB is unavailable (private window, blocked or full): the app runs from the bundled seed */
   storageError: string | null;
+  /** Watermarked prints left in demo mode (kept on this device, so closing the tab does not reset it) */
+  demoPrintsLeft: number;
+  spendDemoPrint: () => void;
   access: Access;
 }
 
@@ -170,20 +176,23 @@ export const useRx = create<RxState>()(
       medexStatus: 'loading',
       icd11: null,
       storageError: null,
+      demoPrintsLeft: DEMO_PRINTS,
       access: 'pending',
 
       init: async () => {
         let conditions: Condition[], medicines: Medicine[], map: ConditionMedicine[], doctor: DoctorProfile | undefined;
         let registration: Registration | undefined;
+        let demoUsed: number | undefined;
         let storageError: string | null = null;
         try {
           await ensureSeeded();
-          [conditions, medicines, map, doctor, registration] = await Promise.all([
+          [conditions, medicines, map, doctor, registration, demoUsed] = await Promise.all([
             db.conditions.toArray(),
             db.medicines.toArray(),
             db.conditionMap.toArray(),
             getSetting<DoctorProfile>('doctor'),
             getSetting<Registration>('registration'),
+            getSetting<number>('demoPrintsUsed'),
           ]);
         } catch (e) {
           // Private window, storage blocked by the browser or disk full: keep working from the bundled seed.
@@ -208,6 +217,7 @@ export const useRx = create<RxState>()(
           // the first draft of the session was made before the pad settings were read
           ...(pristine(get()) ? { patient: { ...get().patient, fee: feeFor(doctor?.fees, get().patient.visitType) } } : {}),
           storageError,
+          demoPrintsLeft: Math.max(0, Math.min(DEMO_PRINTS, demoUsed !== undefined ? DEMO_PRINTS - demoUsed : DEMO_PRINTS)),
           access: !registration ? 'pending' : accessFor(registration),
         });
         if (registration) void get().refreshSubscription();
@@ -335,6 +345,12 @@ export const useRx = create<RxState>()(
 
       // The demo uses the sample pad and is not remembered: the welcome screen comes back on the next visit.
       startDemo: () => set({ access: 'demo' }),
+
+      spendDemoPrint: () => {
+        const left = Math.max(0, get().demoPrintsLeft - 1);
+        set({ demoPrintsLeft: left });
+        void putSetting('demoPrintsUsed', DEMO_PRINTS - left).catch(() => undefined);
+      },
 
       newPatient: () => {
         const draft = emptyDraft();

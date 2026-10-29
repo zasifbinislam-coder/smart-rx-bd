@@ -19,7 +19,7 @@ function brandWithStrength({ brand, strength: s }: RxItem) {
 }
 
 export default function PrescriptionPad({ onEditPad }: { onEditPad: () => void }) {
-  const { doctor, patient, diagnoses, items, investigations, advice, followUp } = useRx();
+  const { doctor, patient, diagnoses, items, investigations, advice, followUp, access } = useRx();
   const wrapRef = useRef<HTMLDivElement>(null);
   const pageRef = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(1);
@@ -61,6 +61,7 @@ export default function PrescriptionPad({ onEditPad }: { onEditPad: () => void }
         <div className="rx-scale origin-top-left" style={{ transform: `scale(${scale})`, height: pageH * scale }}>
           <div id="print-root">
             <div ref={pageRef} className="rx-page relative flex flex-col shadow-lg ring-1 ring-slate-200">
+              {access === 'demo' && <div aria-hidden className="demo-mark" />}
               {doctor.prePrintedPad ? (
                 <div style={{ height: `${doctor.prePrintedTopMm}mm` }} />
               ) : (

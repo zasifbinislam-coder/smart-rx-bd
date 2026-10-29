@@ -27,9 +27,11 @@ const focus = (id: string) => document.getElementById(id)?.focus();
 const isTyping = (t: EventTarget | null) => t instanceof HTMLElement && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));
 
 export default function App() {
-  const { ready, init, items, patient, diagnoses, investigations, newPatient, storageError, access, syncAutoIx, ensurePid } = useRx();
+  const { ready, init, demoPrintsLeft, items, patient, diagnoses, investigations, newPatient, storageError, access, syncAutoIx, ensurePid } = useRx();
   const demo = access === 'demo';
   const locked = access === 'locked';
+  // demo prints carry a watermark; once the five are used the pad cannot print at all
+  const demoOut = demo && demoPrintsLeft <= 0;
   const [modal, setModal] = useState<ModalName>(null);
   const [toast, setToast] = useState('');
   const [online, setOnline] = useState(navigator.onLine);
@@ -78,7 +80,7 @@ export default function App() {
   }, [flash]);
   const print = useCallback(() => {
     const { doctor, access } = useRx.getState();
-    if (access === 'demo') return flash('Demo mode — register to print prescriptions', 3000);
+    if (access === 'demo' && useRx.getState().demoPrintsLeft <= 0) return flash('Demo prints used up — register to print', 3000);
     if (access === 'locked') return flash('Subscription inactive — printing is off', 3000);
     if (isSampleDoctor(doctor) && !doctor.prePrintedPad && !confirm('The pad still shows the SAMPLE doctor name and BMDC number. Print anyway?')) return;
     window.print();
@@ -90,6 +92,7 @@ export default function App() {
     const before = () => {
       document.title = `Rx_${(patient.name || 'patient').replace(/\s+/g, '_')}_${patient.date}`;
       const s = useRx.getState();
+      if (s.access === 'demo') s.spendDemoPrint();
       if (s.access !== 'demo' && s.access !== 'locked' && (s.items.length || s.patient.name.trim())) s.savePrescription().catch((e) => console.error('Save on print failed', e));
     };
     const after = () => { document.title = 'Smart Rx BD'; };
@@ -162,10 +165,10 @@ export default function App() {
           <button className="btn-outline" onClick={() => void save()} title="Save (Ctrl+S)"><Save size={16} /><span className="hidden sm:inline">Save</span></button>
           {locked ? (
             <button className="btn-primary" onClick={() => setModal('account')} title="Subscription inactive">Activate to print</button>
-          ) : demo ? (
+          ) : demoOut ? (
             <button className="btn-primary" onClick={exitDemo} title="Register to save your own pad and print">Register to print</button>
           ) : (
-            <button className="btn-primary" onClick={print} title="Print / Save PDF (Ctrl+P)"><Printer size={16} /> Print<span className="hidden lg:inline"> / PDF</span></button>
+            <button className="btn-primary" onClick={print} title="Print / Save PDF (Ctrl+P)"><Printer size={16} /> Print<span className="hidden lg:inline"> / PDF</span>{demo && <span className="text-xs opacity-80"> (demo {demoPrintsLeft})</span>}</button>
           )}
         </nav>
       </header>
@@ -175,7 +178,7 @@ export default function App() {
           {demo && (
             <div role="status" className="flex items-center gap-2 rounded-lg border border-sky-300 bg-sky-50 px-3 py-2 text-xs text-sky-900">
               <Eye size={14} className="shrink-0" />
-              <span className="flex-1">Demo mode — try everything with the sample doctor. Printing is off. <span className="font-bn">ডেমো মোড — প্রিন্ট বন্ধ।</span></span>
+              <span className="flex-1">Demo mode — try everything with the sample doctor. Prints carry a DEMO watermark ({demoPrintsLeft} left). <span className="font-bn">ডেমো মোড — প্রিন্টে ডেমো ওয়াটারমার্ক থাকবে।</span></span>
               <button className="btn-outline py-1 text-xs" onClick={exitDemo}>Register</button>
             </div>
           )}
@@ -211,8 +214,8 @@ export default function App() {
             </p>
           </footer>
         </main>
-        {(demo || locked) && <p className="hidden p-10 text-center text-lg print:block">{demo ? 'Smart Rx BD demo — printing is available after registration.' : 'Printing is off until the subscription is active.'}</p>}
-        <aside className={`print-flat ${demo || locked ? 'demo-hide ' : ''} flex-1 border-l lg:min-h-0 lg:overflow-y-auto border-slate-200 bg-slate-200/60 p-3 lg:p-5`} aria-label="Prescription preview">
+        {(demoOut || locked) && <p className="hidden p-10 text-center text-lg print:block">{demoOut ? 'Smart Rx BD demo — printing is available after registration.' : 'Printing is off until the subscription is active.'}</p>}
+        <aside className={`print-flat ${demoOut || locked ? 'demo-hide ' : ''} flex-1 border-l lg:min-h-0 lg:overflow-y-auto border-slate-200 bg-slate-200/60 p-3 lg:p-5`} aria-label="Prescription preview">
           <div className="print-flat mx-auto max-w-[210mm]">
             <PrescriptionPad onEditPad={() => setModal('settings')} />
           </div>
