@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { AlertTriangle, BellRing, BookmarkPlus, Eye, FilePlus2, FlaskConical, History, Wallet, Printer, Save, Settings, Wifi, WifiOff } from 'lucide-react';
+import { AlertTriangle, BellRing, BookmarkPlus, Eye, Share2, FilePlus2, FlaskConical, History, Wallet, Printer, Save, Settings, Wifi, WifiOff } from 'lucide-react';
 import { isSampleDoctor, useRx } from './store/useRx';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db, getSetting } from './db';
@@ -14,6 +14,7 @@ import InvestigationsAdvice from './components/InvestigationsAdvice';
 import PrescriptionPad from './components/PrescriptionPad';
 import AddMedicineModal from './components/AddMedicineModal';
 import DoctorSettingsModal from './components/DoctorSettingsModal';
+import ShareModal from './components/ShareModal';
 import FollowUpsModal from './components/FollowUpsModal';
 import { dueFollowUps } from './lib/followUps';
 import TemplatesModal from './components/TemplatesModal';
@@ -25,7 +26,7 @@ import AccountsModal from './components/AccountsModal';
 import InvestigationsModal from './components/InvestigationsModal';
 import WelcomeGate from './components/WelcomeGate';
 
-type ModalName = 'add' | 'settings' | 'history' | 'legal' | 'accounts' | 'account' | 'tests' | 'templates' | 'followups' | null;
+type ModalName = 'add' | 'settings' | 'history' | 'legal' | 'accounts' | 'account' | 'tests' | 'templates' | 'followups' | 'share' | null;
 
 const focus = (id: string) => document.getElementById(id)?.focus();
 const isTyping = (t: EventTarget | null) => t instanceof HTMLElement && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));
@@ -91,6 +92,17 @@ export default function App() {
     if (access === 'locked') return flash('Subscription inactive — printing is off', 3000);
     if (isSampleDoctor(doctor) && !doctor.prePrintedPad && !confirm('The pad still shows the SAMPLE doctor name and BMDC number. Print anyway?')) return;
     window.print();
+  }, [flash]);
+
+  // sharing counts as printing: the same demo allowance and subscription rules apply
+  const allowShare = useCallback(() => {
+    const s = useRx.getState();
+    if (s.access === 'locked') { flash('Subscription inactive — sharing is off', 3000); return false; }
+    if (s.access === 'demo') {
+      if (s.demoPrintsLeft <= 0) { flash('Demo prints used up — register to share', 3000); return false; }
+      s.spendDemoPrint();
+    }
+    return true;
   }, [flash]);
 
   // PDF file name for any print path (button, Ctrl+P, browser menu). Printing also saves, so every printed
@@ -175,6 +187,7 @@ export default function App() {
           <button className="btn-ghost" onClick={() => setModal('accounts')} title="Accounts — patients and fees"><Wallet size={16} /><span className="hidden md:inline">হিসাব</span></button>
           <button className="btn-ghost" onClick={() => setModal('settings')} title="Pad settings"><Settings size={16} /><span className="hidden md:inline">Pad</span></button>
           <button className="btn-outline" onClick={() => void save()} title="Save (Ctrl+S)"><Save size={16} /><span className="hidden sm:inline">Save</span></button>
+          <button className="btn-outline" onClick={() => setModal('share')} title="Send as PDF / WhatsApp"><Share2 size={16} /><span className="hidden lg:inline">Send</span></button>
           {locked ? (
             <button className="btn-primary" onClick={() => setModal('account')} title="Subscription inactive">Activate to print</button>
           ) : demoOut ? (
@@ -243,6 +256,7 @@ export default function App() {
       <DoctorSettingsModal open={modal === 'settings'} onClose={() => setModal(null)} />
       <HistoryModal open={modal === 'history'} onClose={() => setModal(null)} />
       <LegalModal open={modal === 'legal'} onClose={() => setModal(null)} />
+      <ShareModal open={modal === 'share'} onClose={() => setModal(null)} allow={allowShare} />
       <FollowUpsModal open={modal === 'followups'} onClose={() => setModal(null)} rows={followUps} />
       <TemplatesModal open={modal === 'templates'} onClose={() => setModal(null)} />
       <AccountModal open={modal === 'account'} onClose={() => setModal(null)} />
