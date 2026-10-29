@@ -7,6 +7,17 @@ import { useRx } from '../store/useRx';
 import { PAD_COLORS, PAD_STYLES, onColor, safeColor } from '../lib/padTheme';
 import type { DoctorProfile } from '../types';
 
+/** Tiny stand-in for each style's header, so the choice can be seen before picking */
+const miniHeader = (style: string, color: string): React.CSSProperties => {
+  switch (style) {
+    case 'filled': return { background: color };
+    case 'boxed': return { margin: 3, border: `2px solid ${color}`, borderRadius: 4, padding: 3 };
+    case 'stripe': case 'minimal': return { borderBottom: '1px solid #cbd5e1' };
+    case 'elegant': return { borderBottom: `3px double ${color}` };
+    default: return { borderBottom: `2px solid ${color}` };
+  }
+};
+
 export default function DoctorSettingsModal({ open, onClose }: { open: boolean; onClose: () => void }) {
   const doctor = useRx((s) => s.doctor);
   const setDoctor = useRx((s) => s.setDoctor);
@@ -48,13 +59,13 @@ export default function DoctorSettingsModal({ open, onClose }: { open: boolean; 
 
         <fieldset className="col-span-2 mt-2 rounded-lg border border-slate-200 p-3 text-sm">
           <legend className="px-1 text-xs font-semibold text-slate-500 uppercase">Pad design · প্যাড ডিজাইন</legend>
-          <div role="radiogroup" aria-label="Header style" className="grid grid-cols-3 gap-2">
+          <div role="radiogroup" aria-label="Header style" className="grid grid-cols-2 gap-2 sm:grid-cols-4">
             {PAD_STYLES.map((st) => (
               <button key={st.id} type="button" role="radio" aria-checked={doctor.padStyle === st.id} onClick={() => setDoctor({ padStyle: st.id })} title={st.hint}
                 className={`rounded-lg border-2 p-2 text-left text-xs ${doctor.padStyle === st.id ? 'border-teal-700 bg-teal-50' : 'border-slate-200 hover:bg-slate-50'}`}>
                 <span aria-hidden className="mb-1.5 block h-12 overflow-hidden rounded border border-slate-200 bg-white">
-                  <span className="block px-1.5 pt-1.5 pb-1" style={st.id === 'filled' ? { background: color } : { borderBottom: `2px solid ${color}` }}>
-                    <span className={`flex flex-col gap-0.5 ${st.id === 'centered' ? 'items-center' : ''}`}>
+                  <span className="block px-1.5 pt-1.5 pb-1" style={miniHeader(st.id, color)}>
+                    <span className={`flex flex-col gap-0.5 ${st.id === 'centered' ? 'items-center' : ''} ${st.id === 'stripe' ? 'border-l-[3px] pl-1' : ''}`} style={st.id === 'stripe' ? { borderColor: color } : undefined}>
                       <span className="h-1.5 w-8 rounded-sm" style={{ background: st.id === 'filled' ? onColor(color) : color }} />
                       <span className="h-1 w-12 rounded-sm bg-slate-300" />
                     </span>

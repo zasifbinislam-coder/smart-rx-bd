@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import { AlertTriangle, Pencil } from 'lucide-react';
 import { isSampleDoctor, useRx } from '../store/useRx';
-import { padVars } from '../lib/padTheme';
+import { layoutFor, padVars } from '../lib/padTheme';
 import { AGE_UNIT_LABEL, doseLine, fmtDate, formAbbr, shortGeneric, toBnDigits } from '../lib/format';
 import type { RxItem } from '../types';
 
@@ -49,8 +49,7 @@ export default function PrescriptionPad({ onEditPad }: { onEditPad: () => void }
   const history = patient.history.split('\n').map((s) => s.trim()).filter(Boolean);
   const sex = patient.gender === 'Female' && patient.pregnant ? 'Female (Pregnant)' : patient.gender;
 
-  const filled = doctor.padStyle === 'filled';
-  const centered = doctor.padStyle === 'centered';
+  const layout = layoutFor(doctor.padStyle);
   return (
     <>
       {isSampleDoctor(doctor) && !doctor.prePrintedPad && (
@@ -67,18 +66,17 @@ export default function PrescriptionPad({ onEditPad }: { onEditPad: () => void }
               {doctor.prePrintedPad ? (
                 <div style={{ height: `${doctor.prePrintedTopMm}mm` }} />
               ) : (
-                <header className={`group relative flex gap-6 border-b-[3px] border-(--rx-accent) px-[14mm] pt-[10mm] pb-[4mm] ${
-                  centered ? 'flex-col items-center text-center' : 'items-start justify-between'} ${filled ? 'rx-header-filled bg-(--rx-accent)' : ''}`}>
-                  <div>
-                    <h1 className="font-sans text-[22px] leading-tight font-bold text-(--rx-ink)">{doctor.name}</h1>
+                <header className={`group relative flex gap-6 ${layout.header} ${layout.filled ? 'rx-header-filled' : ''}`}>
+                  <div className={layout.left}>
+                    <h1 className={`${layout.names || 'font-sans'} text-[22px] leading-tight font-bold text-(--rx-ink)`}>{doctor.name}</h1>
                     <p className="font-sans text-[12.5px] font-medium text-slate-700">{doctor.degrees}</p>
                     <p className="font-sans text-[12.5px] text-slate-600">{doctor.specialty}</p>
                     <p className="mt-0.5 font-sans text-[11.5px] font-semibold text-slate-700">BMDC Reg. No: {doctor.bmdc}</p>
                   </div>
-                  <div className={centered ? '' : 'text-right'}>
+                  <div className={layout.right}>
                     <h2 className="text-[19px] leading-tight font-bold text-(--rx-ink)">{doctor.nameBn}</h2>
                     <p className="text-[12.5px] font-semibold text-slate-700">{doctor.chamber}</p>
-                    <p className={`text-[11.5px] text-slate-600 ${centered ? '' : 'max-w-[80mm]'}`}>{doctor.address}</p>
+                    <p className={`text-[11.5px] text-slate-600 ${layout.right ? 'max-w-[80mm]' : ''}`}>{doctor.address}</p>
                     {doctor.phone && <p className="text-[11.5px] text-slate-600">মোবাইল: {doctor.phone}</p>}
                   </div>
                   <button onClick={onEditPad} className="no-print absolute top-2 right-2 hidden items-center gap-1 rounded bg-white/90 px-2 py-1 font-sans text-xs text-slate-600 shadow ring-1 ring-slate-200 group-hover:flex">
@@ -154,8 +152,7 @@ export default function PrescriptionPad({ onEditPad }: { onEditPad: () => void }
               </div>
 
               {!doctor.prePrintedPad && (
-                <footer className={`mt-[4mm] flex items-center justify-between px-[14mm] py-[2.5mm] text-[11px] ${
-                  centered ? 'border-t-2 border-(--rx-accent) text-slate-700' : 'rx-footer-bar bg-(--rx-accent)'}`}>
+                <footer className={`mt-[4mm] flex items-center justify-between px-[14mm] py-[2.5mm] text-[11px] ${layout.footer}`}>
                   <span>চেম্বার: {doctor.chamber}</span>
                   <span>সময়: {doctor.visitingHours}</span>
                 </footer>
