@@ -18,7 +18,8 @@ export default function CdsAlerts() {
 
   if (!items.length && !diagnoses.length) return null;
   return (
-    <section aria-live="polite" aria-label="Clinical decision support" className="space-y-1.5">
+    <section aria-live="polite" aria-label="Clinical decision support"
+      className="sticky top-[49px] z-[5] -mx-3 max-h-[40vh] space-y-1.5 overflow-y-auto bg-slate-100 px-3 py-1 lg:top-0 lg:-mx-4 lg:px-4">
       {critical.length === 0 && items.length > 0 && (
         <div className="flex items-center gap-2 rounded-md border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs text-emerald-800">
           <ShieldCheck size={14} /> No alerts from the built-in checks (interactions, duplicates, allergy, pregnancy, age). Not exhaustive — use clinical judgement.

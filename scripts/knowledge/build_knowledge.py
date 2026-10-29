@@ -196,6 +196,11 @@ C = {
  'metformin': T('Biguanide', 'diabetes:3 pcos:2'),
  'su': T('Sulfonylurea', 'diabetes:3', ['hypoglycemia']),
  'dpp4': T('DPP-4 inhibitor', 'diabetes:3'),
+ 'pcab': T('Potassium-competitive acid blocker', 'gerd:3 dyspepsia:2 peptic-ulcer:2 h-pylori:1'),
+ 'pcsk9': T('PCSK9 inhibitor', 'dyslipidaemia:3'),
+ 'cgrp': T('Migraine (CGRP antagonist)', 'migraine:3'),
+ 'il4': T('Biologic (IL-4 / IL-13 inhibitor)', 'dermatitis:3 asthma:2'),
+ 'sclerostin': T('Osteoporosis (sclerostin inhibitor)', 'osteoporosis:3'),
  'sglt2': T('SGLT2 inhibitor', 'diabetes:3 heart-failure:2 ckd:2'),
  'dm_combo': T('Oral antidiabetic combination', 'diabetes:3'),
  'dm_other': T('Oral antidiabetic', 'diabetes:2'),
@@ -427,7 +432,11 @@ assign('dpp4', 'linagliptin', 'sitagliptin', 'vildagliptin', 'alogliptin benzoat
 assign('sglt2', 'empagliflozin', 'dapagliflozin propanediol', 'canagliflozin')
 assign('dm_other', 'pioglitazone', 'repaglinide', 'acarbose', 'voglibose')
 assign('insulin', 'insulin human rdna + isophane insulin human', 'insulin human long-acting', 'insulin human fast-acting', 'insulin glargine rdna', 'protamine crystallised insulin aspart', 'insulin lispro + insulin lispro protamine', 'biphasic insulin aspart rdna')
-assign('glp1', 'semaglutide')
+assign('glp1', 'semaglutide', 'tirzepatide')
+# newer / less common drugs: listed so the doctor can prescribe them by generic name (see data/supplement)
+assign('anticoag', 'edoxaban'); assign('dpp4', 'teneligliptin'); assign('prokinetic', 'levosulpiride', 'mosapride')
+assign('pcab', 'fexuprazan', 'tegoprazan'); assign('pcsk9', 'inclisiran', 'evolocumab'); assign('cgrp', 'rimegepant')
+assign('il4', 'dupilumab'); assign('sclerostin', 'romosozumab'); assign('antimal', 'tafenoquine')
 assign('thyroxine', 'levothyroxine'); assign('antithyroid', 'carbimazole')
 assign('steroid', 'prednisolone', 'dexamethasone', 'methylprednisolone', 'deflazacort', 'hydrocortisone', 'methylprednisolone succcinate', 'betamethasone')
 A['dexamethasone'] = ('steroid', {'chemo-nausea': 1, 'eye-inflammation': 2, 'covid': 1})

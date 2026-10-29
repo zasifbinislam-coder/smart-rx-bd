@@ -68,6 +68,8 @@ export interface Diagnosis {
 }
 
 export interface Patient {
+  /** Patient ID, kept on every prescription so a returning patient can be found by it */
+  pid: string;
   name: string;
   age: string;
   /** Y = years, M = months, D = days (infants) */
@@ -86,7 +88,12 @@ export interface Patient {
   /** Past medical / drug history */
   history: string;
   examination: string;
+  /** Visit fee in taka, for the doctor's own accounts — never printed */
+  fee: string;
+  visitType: VisitType;
 }
+
+export type VisitType = 'new' | 'followup' | 'report';
 
 export interface DoctorProfile {
   name: string;
@@ -103,6 +110,8 @@ export interface DoctorProfile {
   prePrintedTopMm: number;
   rxLang: 'bn' | 'en';
   showGeneric: boolean;
+  /** Visit fee (taka) per visit type, filled in when the type is picked; 0 = none */
+  fees: Record<VisitType, number>;
 }
 
 export interface SavedPrescription {

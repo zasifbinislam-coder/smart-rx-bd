@@ -52,4 +52,6 @@ body { @apply bg-slate-100 text-slate-800 antialiased; }
     max-width: none !important; padding: 0 !important; margin: 0 !important; border: 0 !important; background: none !important; }
   .rx-scale { transform: none !important; height: auto !important; }
   .rx-page { box-shadow: none !important; min-height: 287mm; }
+  /* demo mode: the pad never prints (also from the browser's own Print menu) */
+  .demo-hide { display: none !important; }
 }

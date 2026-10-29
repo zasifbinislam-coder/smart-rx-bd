@@ -1,16 +1,20 @@
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 import type Fuse from 'fuse.js';
-import { bundledSeed, db, ensureSeeded, getSetting, loadMedexIndex, putSetting } from '../db';
+import { cloudEnabled } from '../lib/supabase';
+import { fetchSubscription, hasSession } from '../lib/auth';
+import { bundledSeed, db, ensureSeeded, getSetting, loadMedexIndex, nextPatientId, noteUsedPid, putSetting } from '../db';
 import { buildConditionIndex, buildIndicationIndex, buildMedicineIndex, type MedicineSearch } from '../lib/search';
 import { MedexCatalog } from '../lib/medex';
 import { Icd11Search, loadIcd11 } from '../lib/icd11';
-import { todayISO, uid } from '../lib/format';
+import { wantedTests } from '../lib/autoTests';
+import { feeFor, todayISO, uid } from '../lib/format';
 import type { Condition, ConditionMedicine, Diagnosis, DoctorProfile, Indication, Medicine, Patient, RxItem, SavedPrescription } from '../types';
 
 export const emptyPatient = (): Patient => ({
-  name: '', age: '', ageUnit: 'Y', gender: '', pregnant: false, date: todayISO(), phone: '',
+  pid: '', name: '', age: '', ageUnit: 'Y', gender: '', pregnant: false, date: todayISO(), phone: '',
   bp: '', pulse: '', weight: '', temp: '', spo2: '', allergies: '', complaints: '', history: '', examination: '',
+  fee: '', visitType: 'new',
 });
 
 /** Fills fields added in later versions, so older drafts and saved prescriptions open cleanly */
@@ -33,13 +37,40 @@ export const defaultDoctor: DoctorProfile = {
   prePrintedTopMm: 45,
   rxLang: 'bn',
   showGeneric: true,
+  fees: { new: 0, followup: 0, report: 0 },
 };
+
+/** Without cloud sign-in configured the app is the local-only build and every registered doctor has full access */
+const accessFor = (reg: Registration): Access => (!cloudEnabled || (reg.paidUntil ?? 0) > Date.now() ? 'registered' : 'locked');
+
+const pristine = (d: Pick<Draft, 'patient' | 'items' | 'loadedId'>) => !d.loadedId && !d.items.length && !d.patient.name.trim() && !d.patient.fee;
+
+/** The draft's fee follows a change of the doctor's fees, unless it was typed by hand */
+const withNewFees = (p: Patient, before: DoctorProfile['fees'], after: DoctorProfile['fees']) =>
+  p.fee === feeFor(before, p.visitType) ? { ...p, fee: feeFor(after, p.visitType) } : p;
+
+/** Stored once the doctor registers on this device */
+export interface Registration {
+  registeredAt: number;
+  phone: string;
+  email: string;
+  /** LEGAL_VERSION the doctor accepted */
+  terms: string;
+  /** Last subscription end the server reported (epoch ms) — lets a paid doctor print offline */
+  paidUntil?: number;
+}
+
+/** pending = welcome screen; demo = look around without registering (printing is off) */
+/** locked = registered but the subscription is not active: records stay readable, printing is off */
+export type Access = 'pending' | 'demo' | 'registered' | 'locked';
 
 interface Draft {
   patient: Patient;
   diagnoses: Diagnosis[];
   items: RxItem[];
   investigations: string[];
+  /** Tests ticked by the red-flag rules (not by the doctor): removed again if the patient stops meeting the flag */
+  autoIx: string[];
   advice: string[];
   followUp: string;
   loadedId?: number;
@@ -62,6 +93,7 @@ interface KB {
   icd11: Icd11Search | null;
   /** Set when IndexedDB is unavailable (private window, blocked or full): the app runs from the bundled seed */
   storageError: string | null;
+  access: Access;
 }
 
 interface Actions {
@@ -77,11 +109,19 @@ interface Actions {
   removeItem: (uid: string) => void;
   moveItem: (uid: string, dir: -1 | 1) => void;
   toggleInvestigation: (name: string) => void;
+  /** Tick / untick the tests the red flags call for, from the diagnoses and the patient's details */
+  syncAutoIx: () => void;
   toggleAdvice: (text: string) => void;
   setFollowUp: (f: string) => void;
   saveCustomMedicine: (m: Omit<Medicine, 'id' | 'source'>) => Promise<Medicine>;
   setDoctor: (d: Partial<DoctorProfile>) => void;
+  register: (doctor: Partial<DoctorProfile>, reg: Omit<Registration, 'registeredAt'>) => Promise<void>;
+  startDemo: () => void;
+  /** Asks the server for the subscription and updates access; offline, the last known state stands */
+  refreshSubscription: () => Promise<void>;
   newPatient: () => void;
+  /** Gives a patient without an ID the next free one */
+  ensurePid: () => Promise<void>;
   savePrescription: () => Promise<number>;
   /** asNewVisit: copy it into a new prescription dated today (follow-up visit) instead of editing the saved one */
   loadPrescription: (p: SavedPrescription, asNewVisit?: boolean) => void;
@@ -89,7 +129,7 @@ interface Actions {
 
 export type RxState = Draft & KB & Actions;
 
-const emptyDraft = (): Draft => ({ patient: emptyPatient(), diagnoses: [], items: [], investigations: [], advice: [], followUp: '' });
+const emptyDraft = (): Draft => ({ patient: emptyPatient(), diagnoses: [], items: [], investigations: [], autoIx: [], advice: [], followUp: '' });
 
 export const toRxItem = (m: Medicine, o: Partial<Pick<RxItem, 'frequency' | 'duration' | 'instruction'>> = {}): RxItem => ({
   uid: uid(),
@@ -130,17 +170,20 @@ export const useRx = create<RxState>()(
       medexStatus: 'loading',
       icd11: null,
       storageError: null,
+      access: 'pending',
 
       init: async () => {
         let conditions: Condition[], medicines: Medicine[], map: ConditionMedicine[], doctor: DoctorProfile | undefined;
+        let registration: Registration | undefined;
         let storageError: string | null = null;
         try {
           await ensureSeeded();
-          [conditions, medicines, map, doctor] = await Promise.all([
+          [conditions, medicines, map, doctor, registration] = await Promise.all([
             db.conditions.toArray(),
             db.medicines.toArray(),
             db.conditionMap.toArray(),
             getSetting<DoctorProfile>('doctor'),
+            getSetting<Registration>('registration'),
           ]);
         } catch (e) {
           // Private window, storage blocked by the browser or disk full: keep working from the bundled seed.
@@ -162,8 +205,12 @@ export const useRx = create<RxState>()(
           conditionIndex: buildConditionIndex(conditions),
           medicineIndex: buildMedicineIndex(medicines),
           doctor: { ...defaultDoctor, ...doctor },
+          // the first draft of the session was made before the pad settings were read
+          ...(pristine(get()) ? { patient: { ...get().patient, fee: feeFor(doctor?.fees, get().patient.visitType) } } : {}),
           storageError,
+          access: !registration ? 'pending' : accessFor(registration),
         });
+        if (registration) void get().refreshSubscription();
         void loadIcd11().then((icd11) => set({ icd11 }));
         // The Medex index can be tens of thousands of brands — load it after the UI is interactive.
         void loadMedexIndex()
@@ -188,7 +235,8 @@ export const useRx = create<RxState>()(
       addDiagnosis: (d) =>
         set((s) => {
           if (s.diagnoses.some((x) => x.name === d.name)) return s;
-          // A known condition pre-selects its advice; its investigations stay as one-click suggestions.
+          // A known condition pre-selects its advice; its investigations stay as one-click suggestions (the ones its
+          // red flags call for, given this patient, are ticked by syncAutoIx).
           const c = d.id ? s.conditionById.get(d.id) : undefined;
           const advice = c ? [...s.advice, ...c.advice.filter((a) => !s.advice.includes(a))] : s.advice;
           return { diagnoses: [...s.diagnoses, d], advice };
@@ -231,6 +279,19 @@ export const useRx = create<RxState>()(
           return { items };
         }),
 
+      syncAutoIx: () =>
+        set((s) => {
+          const wanted = wantedTests(s.diagnoses.filter((d) => d.id && s.conditionById.has(d.id)), s.patient).map((w) => w.test);
+          // a test already in autoIx is never ticked again: the doctor may have unticked it
+          const add = wanted.filter((t) => !s.autoIx.includes(t) && !s.investigations.includes(t));
+          const stale = s.autoIx.filter((t) => !wanted.includes(t));
+          if (!add.length && !stale.length) return s;
+          return {
+            investigations: [...s.investigations.filter((t) => !stale.includes(t)), ...add],
+            autoIx: [...s.autoIx.filter((t) => !stale.includes(t)), ...add],
+          };
+        }),
+
       toggleInvestigation: (name) => set((s) => ({ investigations: toggleIn(s.investigations, name) })),
       toggleAdvice: (text) => set((s) => ({ advice: toggleIn(s.advice, text) })),
       setFollowUp: (followUp) => set({ followUp }),
@@ -246,11 +307,45 @@ export const useRx = create<RxState>()(
 
       setDoctor: (d) => {
         const doctor = { ...get().doctor, ...d };
-        set({ doctor });
+        set({ doctor, patient: withNewFees(get().patient, get().doctor.fees, doctor.fees) });
         void putSetting('doctor', doctor);
       },
 
-      newPatient: () => set({ ...emptyDraft(), loadedId: undefined }),
+      register: async (d, reg) => {
+        const doctor = { ...get().doctor, ...d };
+        // the app opens once the registration is stored, so closing the tab right away cannot lose it; without
+        // browser storage it lasts for this session only (the banner already says so)
+        await Promise.all([putSetting('doctor', doctor), putSetting('registration', { ...reg, registeredAt: Date.now() })]).catch((e) => console.error('Could not store the registration', e));
+        set({ doctor, access: accessFor({ ...reg, registeredAt: 0 }), patient: withNewFees(get().patient, get().doctor.fees, doctor.fees) });
+        void get().refreshSubscription();
+      },
+
+      refreshSubscription: async () => {
+        if (!cloudEnabled || get().access === 'demo' || get().access === 'pending') return;
+        try {
+          if (!(await hasSession())) { set({ access: 'locked' }); return; }
+          const sub = await fetchSubscription();
+          const reg = await getSetting<Registration>('registration');
+          if (reg) await putSetting('registration', { ...reg, paidUntil: sub.paidUntil }).catch(() => undefined);
+          set({ access: sub.status === 'active' ? 'registered' : 'locked' });
+        } catch (e) {
+          console.warn('Subscription check failed — keeping the last known state', e);
+        }
+      },
+
+      // The demo uses the sample pad and is not remembered: the welcome screen comes back on the next visit.
+      startDemo: () => set({ access: 'demo' }),
+
+      newPatient: () => {
+        const draft = emptyDraft();
+        set({ ...draft, patient: { ...draft.patient, fee: feeFor(get().doctor.fees, 'new') }, loadedId: undefined });
+      },
+
+      ensurePid: async () => {
+        if (get().patient.pid) return;
+        const pid = await nextPatientId().catch(() => '1001'); // no browser storage: numbering restarts, IDs only last this session
+        if (!get().patient.pid) set((s) => ({ patient: { ...s.patient, pid } }));
+      },
 
       savePrescription: async () => {
         const s = get();
@@ -268,20 +363,30 @@ export const useRx = create<RxState>()(
         };
         const id = previous ? (await db.prescriptions.put({ ...record, id: previous.id }), previous.id!) : await db.prescriptions.add(record);
         set({ loadedId: id });
+        await noteUsedPid(record.patient.pid).catch(() => undefined);
         return id;
       },
 
-      loadPrescription: (p, asNewVisit = false) =>
+      loadPrescription: (p, asNewVisit = false) => {
+        const loadedIx = p.investigations ?? [];
+        const patient = {
+          ...normalizePatient(p.patient),
+          ...(asNewVisit ? { date: todayISO(), bp: '', pulse: '', temp: '', spo2: '', visitType: 'followup' as const, fee: feeFor(get().doctor.fees, 'followup') } : {}),
+        };
+        // tests the red flags would call for but the doctor left out of this prescription must not come back
+        const skipped = wantedTests((p.diagnoses ?? []).filter((d) => d.id && get().conditionById.has(d.id)), patient).map((w) => w.test).filter((t) => !loadedIx.includes(t));
         set({
-          patient: { ...normalizePatient(p.patient), ...(asNewVisit ? { date: todayISO(), bp: '', pulse: '', temp: '', spo2: '' } : {}) },
+          patient,
           diagnoses: p.diagnoses ?? [],
           // fresh uids: the same medicine list may be loaded again into another draft
           items: (p.items ?? []).map((i) => ({ ...i, flags: i.flags ?? [], uid: asNewVisit ? uid() : i.uid })),
-          investigations: p.investigations ?? [],
+          investigations: loadedIx,
+          autoIx: skipped,
           advice: p.advice ?? [],
           followUp: asNewVisit ? '' : p.followUp ?? '',
           loadedId: asNewVisit ? undefined : p.id,
-        }),
+        });
+      },
     }),
     {
       name: 'smart-rx-draft',
@@ -292,7 +397,7 @@ export const useRx = create<RxState>()(
         return { ...current, ...p, patient: normalizePatient(p.patient) };
       },
       // Only the in-progress prescription survives a reload; the knowledge base lives in IndexedDB.
-      partialize: (s) => ({ patient: s.patient, diagnoses: s.diagnoses, items: s.items, investigations: s.investigations, advice: s.advice, followUp: s.followUp, loadedId: s.loadedId }),
+      partialize: (s) => ({ patient: s.patient, diagnoses: s.diagnoses, items: s.items, investigations: s.investigations, autoIx: s.autoIx, advice: s.advice, followUp: s.followUp, loadedId: s.loadedId }),
     },
   ),
 );

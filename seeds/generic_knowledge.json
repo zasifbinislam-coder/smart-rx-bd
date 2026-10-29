@@ -4626,6 +4626,14 @@
     "anxiety": 2
    }
   },
+  "dupilumab": {
+   "cls": "Biologic (IL-4 / IL-13 inhibitor)",
+   "flags": [],
+   "ind": {
+    "dermatitis": 3,
+    "asthma": 2
+   }
+  },
   "dutasteride": {
    "cls": "5-alpha reductase inhibitor",
    "flags": [],
@@ -4675,6 +4683,17 @@
     "tinea": 2,
     "dermatitis": 2,
     "candidiasis": 1
+   }
+  },
+  "edoxaban": {
+   "cls": "Anticoagulant",
+   "flags": [
+    "anticoagulant"
+   ],
+   "ind": {
+    "dvt": 3,
+    "thrombosis": 3,
+    "arrhythmia": 1
    }
   },
   "efavirenz": {
@@ -5214,6 +5233,13 @@
     "transplant": 2
    }
   },
+  "evolocumab": {
+   "cls": "PCSK9 inhibitor",
+   "flags": [],
+   "ind": {
+    "dyslipidaemia": 3
+   }
+  },
   "ezetimibe": {
    "cls": "Lipid-lowering agent",
    "flags": [],
@@ -5431,6 +5457,16 @@
     "urticaria": 3,
     "allergy": 2,
     "allergic-conjunctivitis": 1
+   }
+  },
+  "fexuprazan": {
+   "cls": "Potassium-competitive acid blocker",
+   "flags": [],
+   "ind": {
+    "gerd": 3,
+    "peptic-ulcer": 3,
+    "h-pylori": 2,
+    "dyspepsia": 2
    }
   },
   "filgrastim": {
@@ -6738,6 +6774,13 @@
     "influenza": 3
    }
   },
+  "inclisiran": {
+   "cls": "PCSK9 inhibitor",
+   "flags": [],
+   "ind": {
+    "dyslipidaemia": 3
+   }
+  },
   "indacaterol": {
    "cls": "Bronchodilator (anticholinergic / LABA)",
    "flags": [],
@@ -7632,6 +7675,16 @@
    "flags": [],
    "ind": {
     "heart-failure": 3
+   }
+  },
+  "levosulpiride": {
+   "cls": "Prokinetic / Antiemetic",
+   "flags": [],
+   "ind": {
+    "nausea": 3,
+    "dyspepsia": 2,
+    "flatulence": 2,
+    "gerd": 1
    }
   },
   "levothyroxine": {
@@ -8570,6 +8623,16 @@
     "postop-pain": 3,
     "pain": 2,
     "back-pain": 1
+   }
+  },
+  "mosapride": {
+   "cls": "Prokinetic / Antiemetic",
+   "flags": [],
+   "ind": {
+    "nausea": 3,
+    "dyspepsia": 2,
+    "flatulence": 2,
+    "gerd": 1
    }
   },
   "moxifloxacin": {
@@ -10782,6 +10845,13 @@
     "diarrhoea": 2
    }
   },
+  "rimegepant": {
+   "cls": "Migraine (CGRP antagonist)",
+   "flags": [],
+   "ind": {
+    "migraine": 3
+   }
+  },
   "rimexolone": {
    "cls": "Ophthalmic corticosteroid / NSAID",
    "flags": [],
@@ -10876,6 +10946,13 @@
    "flags": [],
    "ind": {
     "copd": 3
+   }
+  },
+  "romosozumab": {
+   "cls": "Osteoporosis (sclerostin inhibitor)",
+   "flags": [],
+   "ind": {
+    "osteoporosis": 3
    }
   },
   "ropinirole": {
@@ -11599,6 +11676,13 @@
     "bph": 2
    }
   },
+  "tafenoquine": {
+   "cls": "Antimalarial",
+   "flags": [],
+   "ind": {
+    "malaria": 3
+   }
+  },
   "tafluprost": {
    "cls": "Antiglaucoma",
    "flags": [],
@@ -11663,6 +11747,16 @@
     "ibs": 2
    }
   },
+  "tegoprazan": {
+   "cls": "Potassium-competitive acid blocker",
+   "flags": [],
+   "ind": {
+    "gerd": 3,
+    "peptic-ulcer": 3,
+    "h-pylori": 2,
+    "dyspepsia": 2
+   }
+  },
   "teicoplanin": {
    "cls": "Antibacterial (MRSA-active)",
    "flags": [
@@ -11722,6 +11816,13 @@
     "mi": 3,
     "thrombosis": 3,
     "dvt": 2
+   }
+  },
+  "teneligliptin": {
+   "cls": "DPP-4 inhibitor",
+   "flags": [],
+   "ind": {
+    "diabetes": 3
    }
   },
   "tenofovir alafenamide": {
@@ -11969,6 +12070,14 @@
    "ind": {
     "copd": 3,
     "asthma": 1
+   }
+  },
+  "tirzepatide": {
+   "cls": "GLP-1 receptor agonist",
+   "flags": [],
+   "ind": {
+    "diabetes": 3,
+    "obesity": 2
    }
   },
   "tizanidine": {

@@ -11,3 +11,4 @@ data/sample/medex-index.sample.json
 .vercel
 .env
 .env.*
+!.env.example

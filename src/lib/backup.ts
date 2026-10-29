@@ -1,4 +1,4 @@
-import { db, getSetting, putSetting } from '../db';
+import { db, getSetting, noteUsedPid, putSetting } from '../db';
 import type { DoctorProfile, Medicine, SavedPrescription } from '../types';
 
 /**
@@ -55,5 +55,7 @@ export async function restoreBackup(file: File) {
     await db.medicines.bulkPut(custom);
     if (data.doctor) await db.settings.put({ key: 'doctor', value: data.doctor });
   });
+  // keep new patient IDs ahead of the ones just restored
+  for (const p of fresh as SavedPrescription[]) await noteUsedPid(p.patient.pid ?? '');
   return { added: fresh.length, skipped: data.prescriptions.length - fresh.length, customMedicines: custom.length, from: data.createdAt };
 }

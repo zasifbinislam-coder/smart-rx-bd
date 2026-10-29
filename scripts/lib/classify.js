@@ -4,6 +4,9 @@ const BM = 'খাবারের ৩০ মিনিট আগে', AM = 'খ�
 // [match against "<drug class> | <generic>", short class, flags, [frequency, duration, instruction]]
 // First match wins, so specific rules come before broad ones.
 const RULES = [
+  // newer drugs whose schedule varies (once weekly / monthly / single dose / as needed): no default pattern, the doctor sets it
+  [/edoxaban|tafenoquine|inclisiran|evolocumab|dupilumab|romosozumab|rimegepant/i, '', [], ['As directed', 'Continue', 'ডাক্তারের নির্দেশমতো']],
+  [/fexuprazan|tegoprazan|potassium-competitive/i, 'Potassium-competitive acid blocker', [], ['1+0+0', '14 days', '']],
   [/proton pump|\b(omep|esomep|pantop|rabep|lansop|dexlansop)razole/i, 'PPI', [], ['1+0+1', '14 days', BM]],
   [/h2 receptor|histamine-2|famotidine|nizatidine/i, 'H2 blocker', [], ['1+0+1', '14 days', BM]],
   [/antacid|alginate/i, 'Antacid', [], ['2+2+2', '7 days', 'খাবারের ১ ঘণ্টা পর']],
@@ -44,6 +47,8 @@ const RULES = [
   [/sulfonylurea|sulphonylurea|gliclazide|glimepiride|glibenclamide|glipizide/i, 'Sulfonylurea', ['hypoglycemia'], ['1+0+0', 'Continue', 'সকালের নাস্তার আগে']],
   [/biguanide|metformin/i, 'Biguanide', [], ['1+0+1', 'Continue', 'খাবারের সাথে/পরপরই']],
   [/dpp-?4|gliptin|sglt2|gliflozin|thiazolidinedione|glitazone/i, 'Oral antidiabetic', [], ['1+0+0', 'Continue', AM]],
+  // weekly / daily injections: no tablet-style pattern as a default — the doctor sets the dose
+  [/glp-?1|tirzepatide|semaglutide|liraglutide|dulaglutide|exenatide/i, 'GLP-1 receptor agonist', [], ['As directed', 'Continue', 'ডাক্তারের নির্দেশমতো']],
   [/insulin/i, 'Insulin', ['hypoglycemia'], ['As directed', 'Continue', 'খাবারের ১৫-৩০ মিনিট আগে']],
   [/antithyroid|carbimazole|methimazole|propylthiouracil/i, 'Antithyroid', ['pregnancy_avoid'], ['1+0+1', 'Continue', AM]],
   [/thyroid|levothyroxine|thyroxine/i, 'Thyroid hormone', [], ['1+0+0', 'Continue', 'সকালে খালি পেটে, নাস্তার ৩০ মিনিট আগে']],

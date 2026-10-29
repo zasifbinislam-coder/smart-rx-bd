@@ -75,7 +75,7 @@ export default function PrescriptionPad({ onEditPad }: { onEditPad: () => void }
                     <h2 className="text-[19px] leading-tight font-bold text-teal-800">{doctor.nameBn}</h2>
                     <p className="text-[12.5px] font-semibold text-slate-700">{doctor.chamber}</p>
                     <p className="max-w-[80mm] text-[11.5px] text-slate-600">{doctor.address}</p>
-                    <p className="text-[11.5px] text-slate-600">মোবাইল: {doctor.phone}</p>
+                    {doctor.phone && <p className="text-[11.5px] text-slate-600">মোবাইল: {doctor.phone}</p>}
                   </div>
                   <button onClick={onEditPad} className="no-print absolute top-2 right-2 hidden items-center gap-1 rounded bg-white/90 px-2 py-1 font-sans text-xs text-slate-600 shadow ring-1 ring-slate-200 group-hover:flex">
                     <Pencil size={12} /> Edit pad
@@ -84,8 +84,9 @@ export default function PrescriptionPad({ onEditPad }: { onEditPad: () => void }
               )}
 
               {/* Patient bar */}
-              <div className="mx-[14mm] mt-[3mm] grid grid-cols-[1fr_auto_auto_auto] gap-x-6 border-b border-slate-300 pb-[2mm] font-sans text-[12.5px]">
+              <div className="mx-[14mm] mt-[3mm] grid grid-cols-[1fr_auto_auto_auto_auto] gap-x-6 border-b border-slate-300 pb-[2mm] font-sans text-[12.5px]">
                 <Field label="Name" value={patient.name} />
+                <Field label="ID" value={patient.pid} />
                 <Field label="Age" value={patient.age && `${patient.age} ${AGE_UNIT_LABEL[patient.ageUnit].en}`} />
                 <Field label="Sex" value={sex} />
                 <Field label="Date" value={fmtDate(patient.date)} />

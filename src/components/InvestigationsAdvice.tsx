@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { CalendarClock, ClipboardList, FlaskConical, Plus } from 'lucide-react';
 import { useRx } from '../store/useRx';
 import { commonAdvice, commonInvestigations } from '../db';
+import { wantedTests } from '../lib/autoTests';
 import { fmtDate, toBnDigits, todayISO } from '../lib/format';
 
 const FOLLOW_UPS = ['৩ দিন পর', '৭ দিন পর', '১৪ দিন পর', '১ মাস পর', '৩ মাস পর', 'রিপোর্টসহ দেখা করবেন'];
@@ -18,13 +19,14 @@ function AddInput({ id, placeholder, onAdd }: { id: string; placeholder: string;
   );
 }
 
-export default function InvestigationsAdvice() {
-  const { diagnoses, conditionById, investigations, advice, followUp, toggleInvestigation, toggleAdvice, setFollowUp, doctor } = useRx();
+export default function InvestigationsAdvice({ onMoreTests }: { onMoreTests?: () => void }) {
+  const { diagnoses, conditionById, patient, autoIx, investigations, advice, followUp, toggleInvestigation, toggleAdvice, setFollowUp, doctor } = useRx();
   const onDate = (iso: string) => {
     if (!iso) return;
     const d = fmtDate(iso);
     setFollowUp(doctor.rxLang === 'bn' ? `${toBnDigits(d)} তারিখে` : `on ${d}`);
   };
+  const why = new Map(wantedTests(diagnoses, patient).map((w) => [w.test, w.reason]));
   const conditionAdvice = diagnoses.flatMap((d) => (d.id ? conditionById.get(d.id)?.advice ?? [] : []));
   const ixOptions = unique([...investigations, ...commonInvestigations]);
   const adviceOptions = unique([...advice, ...conditionAdvice, ...commonAdvice]);
@@ -36,11 +38,17 @@ export default function InvestigationsAdvice() {
           <FlaskConical size={16} className="text-teal-700" /> Investigations <span className="kbd ml-auto">Alt+I</span>
         </h2>
         <AddInput id="ix-add" placeholder="Add test… (Enter)" onAdd={(v) => !investigations.includes(v) && toggleInvestigation(v)} />
+        {onMoreTests && (
+          <button className="mt-1 block text-left text-xs font-medium text-teal-700 hover:underline" onClick={onMoreTests}>All tests by department →</button>
+        )}
         <div className="mt-2 grid max-h-56 grid-cols-1 gap-x-3 overflow-y-auto pr-1 sm:grid-cols-2">
           {ixOptions.map((ix) => (
             <label key={ix} className="flex items-center gap-2 py-0.5 text-xs text-slate-700">
               <input type="checkbox" className="size-3.5 accent-teal-700" checked={investigations.includes(ix)} onChange={() => toggleInvestigation(ix)} />
               {ix}
+              {autoIx.includes(ix) && investigations.includes(ix) && why.has(ix) && (
+                <span className="rounded bg-teal-50 px-1 text-[10px] text-teal-700" title="Ticked automatically from the red flags">auto · {why.get(ix)}</span>
+              )}
             </label>
           ))}
         </div>

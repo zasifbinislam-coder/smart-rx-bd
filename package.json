@@ -11,18 +11,20 @@
     "typecheck": "tsc -b --noEmit",
     "validate:seed": "node scripts/validate_seed.js",
     "import:medex": "node scripts/medex_importer.js",
-    "build:index": "node scripts/build_medex_index.js --csv data/mendeley/bd_medicinal_products.csv --dgda data/dgda/dgda_registry.json",
+    "build:index": "node scripts/build_medex_index.js --csv data/mendeley/bd_medicinal_products.csv --csv data/supplement/brands.csv --dgda data/dgda/dgda_registry.json",
     "build:index:sample": "node scripts/build_medex_index.js --medex-dir data/sample/medex --out data/sample/medex-index.sample.json",
     "audit:seed": "node scripts/audit_seed.js --csv data/mendeley/bd_medicinal_products.csv",
     "build:knowledge": "python3 scripts/knowledge/build_knowledge.py seeds/generic_knowledge.json seeds/indication_lexicon.json",
     "fetch:dgda": "node scripts/fetch_dgda_registry.js",
     "fetch:icd11": "node scripts/fetch_icd11.js",
     "build:icd11": "node scripts/build_icd11_index.js",
-    "notices": "node scripts/notices.js"
+    "notices": "node scripts/notices.js",
+    "test": "vitest run"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.0",
     "@fontsource/hind-siliguri": "^5.3.0",
+    "@supabase/supabase-js": "^2.118.0",
     "dexie": "^4.4.7",
     "dexie-react-hooks": "^4.4.0",
     "fuse.js": "^7.5.0",
@@ -39,7 +41,8 @@
     "tailwindcss": "^4.3.3",
     "typescript": "^7.0.2",
     "vite": "^8.3.5",
-    "vite-plugin-pwa": "^2.0.0"
+    "vite-plugin-pwa": "^2.0.0",
+    "vitest": "^5.0.5"
   },
   "engines": {
     "node": "24.x"

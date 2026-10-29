@@ -1,4 +1,4 @@
-import type { Patient, RxItem } from '../types';
+import type { Patient, RxItem, VisitType } from '../types';
 
 const BN_DIGITS = '০১২৩৪৫৬৭৮৯';
 export const toBnDigits = (s: string) => s.replace(/[0-9]/g, (d) => BN_DIGITS[+d]);
@@ -77,6 +77,16 @@ export const shortGeneric = (g: string, max = 3) => {
   const parts = g.split(' + ');
   return parts.length > max ? `${parts.slice(0, 2).join(' + ')} + … (${parts.length} ingredients)` : g;
 };
+
+export const VISIT_TYPES: { id: VisitType; en: string; bn: string }[] = [
+  { id: 'new', en: 'New patient', bn: 'নতুন রোগী' },
+  { id: 'followup', en: 'Follow-up', bn: 'ফলো-আপ' },
+  { id: 'report', en: 'Report', bn: 'রিপোর্ট দেখানো' },
+];
+export const visitLabel = (t: VisitType | undefined) => VISIT_TYPES.find((v) => v.id === t)?.en ?? 'New patient';
+
+/** The doctor's fee for a visit type, as the patient field holds it ('' when none is set) */
+export const feeFor = (fees: Partial<Record<VisitType, number>> | undefined, t: VisitType) => (fees?.[t] ? String(fees[t]) : '');
 
 export const todayISO = () => {
   const d = new Date();

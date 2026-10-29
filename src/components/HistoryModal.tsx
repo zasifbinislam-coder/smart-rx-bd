@@ -14,7 +14,7 @@ export default function HistoryModal({ open, onClose }: { open: boolean; onClose
   // the search runs over every saved prescription, not just the latest page
   const rows = useLiveQuery(
     () => db.prescriptions.orderBy('createdAt').reverse()
-      .filter((r) => !needle || r.patientName.toLowerCase().includes(needle) || !!r.patient?.phone?.includes(needle))
+      .filter((r) => !needle || r.patientName.toLowerCase().includes(needle) || !!r.patient?.phone?.includes(needle) || r.patient?.pid === needle)
       .limit(200).toArray()
       .catch(() => []),
     [needle],
@@ -63,7 +63,7 @@ export default function HistoryModal({ open, onClose }: { open: boolean; onClose
       {status && (
         <p role="status" className={`mb-3 rounded-md px-3 py-2 text-xs ${status.tone === 'ok' ? 'bg-emerald-50 text-emerald-800' : 'bg-rose-50 text-rose-800'}`}>{status.text}</p>
       )}
-      <input data-autofocus className="field mb-3" placeholder={`Search ${total.toLocaleString()} saved prescriptions by patient name or phone…`} value={q} onChange={(e) => setQ(e.target.value)} />
+      <input data-autofocus className="field mb-3" placeholder={`Search ${total.toLocaleString()} saved prescriptions by patient name, phone or ID…`} value={q} onChange={(e) => setQ(e.target.value)} />
       {filtered.length === 0 ? (
         <p className="py-6 text-center text-sm text-slate-400">{needle ? `No saved prescription matches “${q.trim()}”.` : 'No saved prescriptions yet. Press Ctrl+S to save the current one.'}</p>
       ) : (
@@ -72,6 +72,7 @@ export default function HistoryModal({ open, onClose }: { open: boolean; onClose
             <li key={r.id} className="flex items-center gap-3 px-3 py-2 text-sm">
               <button className="min-w-0 flex-1 text-left" onClick={() => openRecord(r, false)} title="Open this prescription to view, edit or reprint it">
                 <span className="font-semibold">{r.patientName}</span>
+                {r.patient?.pid && <span className="ml-2 rounded bg-slate-100 px-1.5 text-[11px] text-slate-500">ID {r.patient.pid}</span>}
                 <span className="ml-2 text-xs text-slate-500">{r.patient?.age && `${r.patient.age}${(r.patient.ageUnit ?? 'Y').toLowerCase()}`} {r.patient?.gender}</span>
                 <span className="block truncate text-xs text-slate-500">
                   {(r.diagnoses ?? []).map((d) => d.name).join(', ') || 'No diagnosis'} · {r.items?.length ?? 0} medicines

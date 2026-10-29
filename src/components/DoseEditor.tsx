@@ -19,7 +19,7 @@ export default function DoseEditor({ item }: { item: RxItem }) {
   );
 
   return (
-    <div className="grid grid-cols-[5.5rem_4.5rem_6rem_1fr] items-center gap-1.5">
+    <div className="grid grid-cols-3 items-center gap-1.5 sm:grid-cols-[5.5rem_4.5rem_6rem_1fr]">
       <input
         className="field py-1 font-mono text-xs"
         list="freq-presets"
@@ -47,7 +47,7 @@ export default function DoseEditor({ item }: { item: RxItem }) {
         onFocus={(e) => e.target.select()}
         aria-label={`Duration for ${item.brand}`}
       />
-      <div className="flex min-w-0 items-center gap-1">
+      <div className="col-span-3 flex min-w-0 items-center gap-1 sm:col-span-1">
         <input
           className="field min-w-0 py-1 font-bn text-xs"
           list="instruction-presets"

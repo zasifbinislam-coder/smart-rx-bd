@@ -1,4 +1,8 @@
 import Modal from './Modal';
+import FeeFields from './FeeFields';
+import DegreesInput from './DegreesInput';
+import BanglishInput from './BanglishInput';
+import VisitingHoursInput from './VisitingHoursInput';
 import { useRx } from '../store/useRx';
 import type { DoctorProfile } from '../types';
 
@@ -16,14 +20,28 @@ export default function DoctorSettingsModal({ open, onClose }: { open: boolean; 
     <Modal open={open} onClose={onClose} title="Prescription pad settings">
       <div className="grid grid-cols-2 gap-3">
         {f('name', 'Doctor name (English)')}
-        {f('nameBn', 'নাম (বাংলা)', undefined, 'font-bn')}
-        {f('degrees', 'Degrees', 'col-span-2')}
+        <div className="col-span-2 sm:col-span-1">
+          <label className="label" htmlFor="doc-nameBn">নাম (বাংলা)</label>
+          <BanglishInput id="doc-nameBn" value={doctor.nameBn} onChange={(v) => setDoctor({ nameBn: v })} />
+        </div>
+        <div className="col-span-2">
+          <label className="label" htmlFor="doc-degrees">Degrees</label>
+          <DegreesInput id="doc-degrees" value={doctor.degrees} onChange={(v) => setDoctor({ degrees: v })} />
+        </div>
         {f('specialty', 'Specialty / Designation')}
         {f('bmdc', 'BMDC Reg. No *', undefined, '', 'A-12345')}
         {f('chamber', 'Chamber name')}
         {f('phone', 'Phone (serial)')}
         {f('address', 'Chamber address', 'col-span-2')}
-        {f('visitingHours', 'Visiting hours', 'col-span-2', 'font-bn')}
+        <div className="col-span-2">
+          <label className="label" htmlFor="doc-visitingHours">Visiting hours · সময় (from – to, days you sit)</label>
+          <VisitingHoursInput id="doc-visitingHours" value={doctor.visitingHours} onChange={(v) => setDoctor({ visitingHours: v })} />
+        </div>
+
+        <fieldset className="col-span-2 mt-2 rounded-lg border border-slate-200 p-3 text-sm">
+          <legend className="px-1 text-xs font-semibold text-slate-500 uppercase">Visit fee (for your accounts, not printed)</legend>
+          <FeeFields fees={doctor.fees} onChange={(fees) => setDoctor({ fees })} />
+        </fieldset>
 
         <fieldset className="col-span-2 mt-2 grid gap-2 rounded-lg border border-slate-200 p-3 text-sm">
           <legend className="px-1 text-xs font-semibold text-slate-500 uppercase">Printing</legend>
@@ -43,7 +61,7 @@ export default function DoctorSettingsModal({ open, onClose }: { open: boolean; 
           </label>
           <label className="flex items-center gap-2">
             Dose / duration language
-            <select className="field w-36" value={doctor.rxLang} onChange={(e) => setDoctor({ rxLang: e.target.value as 'bn' | 'en' })}>
+            <select className="field w-auto min-w-52" value={doctor.rxLang} onChange={(e) => setDoctor({ rxLang: e.target.value as 'bn' | 'en' })}>
               <option value="bn">বাংলা (১+০+১, ৭ দিন)</option>
               <option value="en">English (1+0+1, 7 days)</option>
             </select>

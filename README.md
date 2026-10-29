@@ -20,6 +20,7 @@ Requires Node.js 18+ (20 or 24 LTS recommended — install from https://nodejs.o
 npm install
 npm run dev          # http://localhost:5173
 npm run build        # production build + service worker in dist/
+npm test             # CDS rule unit tests (vitest)
 npm run preview      # serve dist/ (test offline mode here: DevTools → Network → Offline)
 ```
 
