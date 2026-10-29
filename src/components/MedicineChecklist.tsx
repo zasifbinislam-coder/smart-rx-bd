@@ -1,6 +1,7 @@
 import { FlaskConical, Siren, X } from 'lucide-react';
 import { useRx } from '../store/useRx';
 import type { Condition, ConditionMedicine, Priority } from '../types';
+import { orderByUse, useMedicineUsage } from '../lib/usage';
 import DoseEditor from './DoseEditor';
 import IndicationCard, { MedexAlternatives } from './IndicationCard';
 
@@ -29,6 +30,8 @@ export default function MedicineChecklist() {
 function ConditionCard({ condition }: { condition: Condition }) {
   const { mapByCondition, investigations, toggleInvestigation, removeDiagnosis, diagnoses } = useRx();
   const rows = mapByCondition.get(condition.id) ?? [];
+  const sortByUse = useRx((s) => s.doctor.sortByUse);
+  const usage = useMedicineUsage();
 
   return (
     <section className="card overflow-hidden" aria-label={`${condition.name} medicines`}>
@@ -50,13 +53,14 @@ function ConditionCard({ condition }: { condition: Condition }) {
       )}
       <div className="divide-y divide-slate-100">
         {GROUPS.map((g) => {
-          const list = rows.filter((r) => r.priority === g.key);
+          const inGroup = rows.filter((r) => r.priority === g.key);
+          const list = sortByUse ? orderByUse(inGroup, usage) : inGroup;
           if (!list.length) return null;
           return (
             <div key={g.key} className="px-4 py-2">
               <span className={`mb-1 inline-block rounded px-1.5 py-0.5 text-[10px] font-semibold tracking-wide uppercase ${g.tone}`}>{g.label}</span>
               <ul className="space-y-1">
-                {list.map((r) => <Row key={r.medicine_id} conditionId={condition.id} row={r} />)}
+                {list.map((r) => <Row key={r.medicine_id} conditionId={condition.id} row={r} used={sortByUse ? usage.get(r.medicine_id) ?? 0 : 0} />)}
               </ul>
             </div>
           );
@@ -81,7 +85,7 @@ function ConditionCard({ condition }: { condition: Condition }) {
   );
 }
 
-function Row({ conditionId, row }: { conditionId: string; row: ConditionMedicine }) {
+function Row({ conditionId, row, used }: { conditionId: string; row: ConditionMedicine; used: number }) {
   const m = useRx((s) => s.medicineById.get(row.medicine_id));
   const items = useRx((s) => s.items);
   const toggleMedicine = useRx((s) => s.toggleMedicine);
@@ -107,6 +111,7 @@ function Row({ conditionId, row }: { conditionId: string; row: ConditionMedicine
             <span className="text-sm font-semibold text-slate-800">{m.brand_name}</span>
             <span className="text-xs text-slate-500">{m.dosage_form} · {m.strength}</span>
             <span className="text-[11px] text-slate-400">{m.company}</span>
+            {used > 0 && <span className="rounded bg-slate-100 px-1 text-[10px] text-slate-500" title="Prescribed by you before — listed first within its group">you: {used}×</span>}
           </span>
           <span className="block truncate text-xs text-slate-500">
             {m.generic_name} <span className="text-slate-400">· {m.drug_class}</span>

@@ -40,6 +40,7 @@ export const defaultDoctor: DoctorProfile = {
   rxLang: 'bn',
   doseStyle: 'pattern',
   showGeneric: true,
+  sortByUse: true,
   padStyle: 'classic',
   padColor: '#0f766e',
   padSize: 'a4',

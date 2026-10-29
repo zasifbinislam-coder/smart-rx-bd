@@ -173,6 +173,10 @@ export default function DoctorSettingsModal({ open, onClose }: { open: boolean; 
             Print generic name under each brand
           </label>
           <label className="flex items-center gap-2">
+            <input type="checkbox" className="size-4 accent-teal-700" checked={doctor.sortByUse} onChange={(e) => setDoctor({ sortByUse: e.target.checked })} />
+            List the medicines I prescribe most first (within Primary / Secondary / Supportive)
+          </label>
+          <label className="flex items-center gap-2">
             Dose / duration language
             <select className="field w-auto min-w-52" value={doctor.rxLang} onChange={(e) => setDoctor({ rxLang: e.target.value as 'bn' | 'en' })}>
               <option value="bn">বাংলা (১+০+১, ৭ দিন)</option>
