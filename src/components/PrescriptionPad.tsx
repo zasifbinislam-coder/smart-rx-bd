@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import { AlertTriangle, Pencil } from 'lucide-react';
 import { isSampleDoctor, useRx } from '../store/useRx';
+import { padVars } from '../lib/padTheme';
 import { AGE_UNIT_LABEL, doseLine, fmtDate, formAbbr, shortGeneric, toBnDigits } from '../lib/format';
 import type { RxItem } from '../types';
 
@@ -19,7 +20,7 @@ function brandWithStrength({ brand, strength: s }: RxItem) {
 }
 
 export default function PrescriptionPad({ onEditPad }: { onEditPad: () => void }) {
-  const { doctor, patient, diagnoses, items, investigations, advice, followUp, access } = useRx();
+  const { doctor, patient, diagnoses, items, investigations, advice, followUp } = useRx();
   const wrapRef = useRef<HTMLDivElement>(null);
   const pageRef = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(1);
@@ -48,6 +49,8 @@ export default function PrescriptionPad({ onEditPad }: { onEditPad: () => void }
   const history = patient.history.split('\n').map((s) => s.trim()).filter(Boolean);
   const sex = patient.gender === 'Female' && patient.pregnant ? 'Female (Pregnant)' : patient.gender;
 
+  const filled = doctor.padStyle === 'filled';
+  const centered = doctor.padStyle === 'centered';
   return (
     <>
       {isSampleDoctor(doctor) && !doctor.prePrintedPad && (
@@ -60,22 +63,22 @@ export default function PrescriptionPad({ onEditPad }: { onEditPad: () => void }
       <div ref={wrapRef} className="print-flat w-full">
         <div className="rx-scale origin-top-left" style={{ transform: `scale(${scale})`, height: pageH * scale }}>
           <div id="print-root">
-            <div ref={pageRef} className="rx-page relative flex flex-col shadow-lg ring-1 ring-slate-200">
-              {access === 'demo' && <div aria-hidden className="demo-mark" />}
+            <div ref={pageRef} className="rx-page relative flex flex-col shadow-lg ring-1 ring-slate-200" style={padVars(doctor)}>
               {doctor.prePrintedPad ? (
                 <div style={{ height: `${doctor.prePrintedTopMm}mm` }} />
               ) : (
-                <header className="group relative flex items-start justify-between gap-6 border-b-[3px] border-teal-700 px-[14mm] pt-[10mm] pb-[4mm]">
+                <header className={`group relative flex gap-6 border-b-[3px] border-(--rx-accent) px-[14mm] pt-[10mm] pb-[4mm] ${
+                  centered ? 'flex-col items-center text-center' : 'items-start justify-between'} ${filled ? 'rx-header-filled bg-(--rx-accent)' : ''}`}>
                   <div>
-                    <h1 className="font-sans text-[22px] leading-tight font-bold text-teal-800">{doctor.name}</h1>
+                    <h1 className="font-sans text-[22px] leading-tight font-bold text-(--rx-ink)">{doctor.name}</h1>
                     <p className="font-sans text-[12.5px] font-medium text-slate-700">{doctor.degrees}</p>
                     <p className="font-sans text-[12.5px] text-slate-600">{doctor.specialty}</p>
                     <p className="mt-0.5 font-sans text-[11.5px] font-semibold text-slate-700">BMDC Reg. No: {doctor.bmdc}</p>
                   </div>
-                  <div className="text-right">
-                    <h2 className="text-[19px] leading-tight font-bold text-teal-800">{doctor.nameBn}</h2>
+                  <div className={centered ? '' : 'text-right'}>
+                    <h2 className="text-[19px] leading-tight font-bold text-(--rx-ink)">{doctor.nameBn}</h2>
                     <p className="text-[12.5px] font-semibold text-slate-700">{doctor.chamber}</p>
-                    <p className="max-w-[80mm] text-[11.5px] text-slate-600">{doctor.address}</p>
+                    <p className={`text-[11.5px] text-slate-600 ${centered ? '' : 'max-w-[80mm]'}`}>{doctor.address}</p>
                     {doctor.phone && <p className="text-[11.5px] text-slate-600">মোবাইল: {doctor.phone}</p>}
                   </div>
                   <button onClick={onEditPad} className="no-print absolute top-2 right-2 hidden items-center gap-1 rounded bg-white/90 px-2 py-1 font-sans text-xs text-slate-600 shadow ring-1 ring-slate-200 group-hover:flex">
@@ -100,7 +103,7 @@ export default function PrescriptionPad({ onEditPad }: { onEditPad: () => void }
                   <Block title="H/O" lines={history} />
                   {(vitals.length > 0 || exam.length > 0) && (
                     <div>
-                      <h4 className="font-sans text-[12px] font-bold text-teal-800">O/E</h4>
+                      <h4 className="font-sans text-[12px] font-bold text-(--rx-ink)">O/E</h4>
                       <ul className="mt-0.5 space-y-px">
                         {vitals.map(([k, v]) => <li key={k}><span className="font-sans text-slate-500">{k}:</span> <span className="font-sans">{v}</span></li>)}
                         {exam.map((l, i) => <li key={i}>{l}</li>)}
@@ -113,7 +116,7 @@ export default function PrescriptionPad({ onEditPad }: { onEditPad: () => void }
                 </aside>
 
                 <main className="flex flex-col py-[4mm] pl-[6mm]">
-                  <div className="font-serif text-[34px] leading-none font-bold text-teal-800">℞</div>
+                  <div className="font-serif text-[34px] leading-none font-bold text-(--rx-ink)">℞</div>
                   <ol className="mt-[3mm] space-y-[3.2mm]">
                     {items.map((i, idx) => (
                       <li key={i.uid} className="grid grid-cols-[7mm_1fr] break-inside-avoid">
@@ -134,7 +137,7 @@ export default function PrescriptionPad({ onEditPad }: { onEditPad: () => void }
 
                   {advice.length > 0 && (
                     <section className="mt-[7mm] break-inside-avoid">
-                      <h4 className="text-[13.5px] font-bold text-teal-800 underline underline-offset-4">{bn ? 'উপদেশ' : 'Advice'}</h4>
+                      <h4 className="text-[13.5px] font-bold text-(--rx-ink) underline underline-offset-4">{bn ? 'উপদেশ' : 'Advice'}</h4>
                       <ul className="mt-[1.5mm] list-disc space-y-0.5 pl-5 text-[12.5px]">
                         {advice.map((a) => <li key={a}>{a}</li>)}
                       </ul>
@@ -143,7 +146,7 @@ export default function PrescriptionPad({ onEditPad }: { onEditPad: () => void }
 
                   <div className="mt-auto flex items-end justify-between pt-[10mm]">
                     <p className="text-[13px]">
-                      {followUp && (<><span className="font-bold text-teal-800">{bn ? 'পরবর্তী সাক্ষাৎ:' : 'Follow-up:'}</span> {followUp}</>)}
+                      {followUp && (<><span className="font-bold text-(--rx-ink)">{bn ? 'পরবর্তী সাক্ষাৎ:' : 'Follow-up:'}</span> {followUp}</>)}
                     </p>
                     <div className="w-[55mm] border-t border-slate-500 pt-1 text-center font-sans text-[11px] text-slate-600">Signature</div>
                   </div>
@@ -151,7 +154,8 @@ export default function PrescriptionPad({ onEditPad }: { onEditPad: () => void }
               </div>
 
               {!doctor.prePrintedPad && (
-                <footer className="mt-[4mm] flex items-center justify-between bg-teal-700 px-[14mm] py-[2.5mm] text-[11px] text-white">
+                <footer className={`mt-[4mm] flex items-center justify-between px-[14mm] py-[2.5mm] text-[11px] ${
+                  centered ? 'border-t-2 border-(--rx-accent) text-slate-700' : 'rx-footer-bar bg-(--rx-accent)'}`}>
                   <span>চেম্বার: {doctor.chamber}</span>
                   <span>সময়: {doctor.visitingHours}</span>
                 </footer>
@@ -176,7 +180,7 @@ function Block({ title, lines, bold, danger }: { title: string; lines: string[];
   if (!lines.length) return null;
   return (
     <div>
-      <h4 className={`font-sans text-[12px] font-bold ${danger ? 'text-rose-700' : 'text-teal-800'}`}>{title}</h4>
+      <h4 className={`font-sans text-[12px] font-bold ${danger ? 'text-rose-700' : 'text-(--rx-ink)'}`}>{title}</h4>
       <ul className={`mt-0.5 space-y-px ${bold ? 'font-semibold' : ''}`}>
         {lines.map((l, i) => <li key={i}>• {l}</li>)}
       </ul>

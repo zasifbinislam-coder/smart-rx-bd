@@ -110,6 +110,9 @@ export interface DoctorProfile {
   prePrintedTopMm: number;
   rxLang: 'bn' | 'en';
   showGeneric: boolean;
+  /** Pad look: header layout and the accent colour (#rrggbb) used for rules, headings and bands */
+  padStyle: 'classic' | 'filled' | 'centered';
+  padColor: string;
   /** Visit fee (taka) per visit type, filled in when the type is picked; 0 = none */
   fees: Record<VisitType, number>;
 }

@@ -4,6 +4,7 @@ import DegreesInput from './DegreesInput';
 import BanglishInput from './BanglishInput';
 import VisitingHoursInput from './VisitingHoursInput';
 import { useRx } from '../store/useRx';
+import { PAD_COLORS, PAD_STYLES, onColor, safeColor } from '../lib/padTheme';
 import type { DoctorProfile } from '../types';
 
 export default function DoctorSettingsModal({ open, onClose }: { open: boolean; onClose: () => void }) {
@@ -15,6 +16,8 @@ export default function DoctorSettingsModal({ open, onClose }: { open: boolean; 
       <input id={`doc-${key}`} className={`field ${cls}`} value={doctor[key] as string} placeholder={placeholder} onChange={(e) => setDoctor({ [key]: e.target.value })} />
     </div>
   );
+
+  const color = safeColor(doctor.padColor);
 
   return (
     <Modal open={open} onClose={onClose} title="Prescription pad settings">
@@ -41,6 +44,38 @@ export default function DoctorSettingsModal({ open, onClose }: { open: boolean; 
         <fieldset className="col-span-2 mt-2 rounded-lg border border-slate-200 p-3 text-sm">
           <legend className="px-1 text-xs font-semibold text-slate-500 uppercase">Visit fee (for your accounts, not printed)</legend>
           <FeeFields fees={doctor.fees} onChange={(fees) => setDoctor({ fees })} />
+        </fieldset>
+
+        <fieldset className="col-span-2 mt-2 rounded-lg border border-slate-200 p-3 text-sm">
+          <legend className="px-1 text-xs font-semibold text-slate-500 uppercase">Pad design · প্যাড ডিজাইন</legend>
+          <div role="radiogroup" aria-label="Header style" className="grid grid-cols-3 gap-2">
+            {PAD_STYLES.map((st) => (
+              <button key={st.id} type="button" role="radio" aria-checked={doctor.padStyle === st.id} onClick={() => setDoctor({ padStyle: st.id })} title={st.hint}
+                className={`rounded-lg border-2 p-2 text-left text-xs ${doctor.padStyle === st.id ? 'border-teal-700 bg-teal-50' : 'border-slate-200 hover:bg-slate-50'}`}>
+                <span aria-hidden className="mb-1.5 block h-12 overflow-hidden rounded border border-slate-200 bg-white">
+                  <span className="block px-1.5 pt-1.5 pb-1" style={st.id === 'filled' ? { background: color } : { borderBottom: `2px solid ${color}` }}>
+                    <span className={`flex flex-col gap-0.5 ${st.id === 'centered' ? 'items-center' : ''}`}>
+                      <span className="h-1.5 w-8 rounded-sm" style={{ background: st.id === 'filled' ? onColor(color) : color }} />
+                      <span className="h-1 w-12 rounded-sm bg-slate-300" />
+                    </span>
+                  </span>
+                </span>
+                <span className="block font-semibold text-slate-800">{st.label}</span>
+                <span className="font-bn text-slate-500">{st.labelBn}</span>
+              </button>
+            ))}
+          </div>
+          <div className="mt-3 flex flex-wrap items-center gap-2" role="radiogroup" aria-label="Pad colour">
+            {PAD_COLORS.map((c) => (
+              <button key={c.hex} type="button" role="radio" aria-checked={color === c.hex} aria-label={c.name} title={c.name} onClick={() => setDoctor({ padColor: c.hex })}
+                className={`size-7 rounded-full ring-offset-2 ${color === c.hex ? 'ring-2 ring-slate-800' : 'ring-1 ring-slate-300'}`} style={{ background: c.hex }} />
+            ))}
+            <label className="ml-1 flex items-center gap-1.5 text-xs text-slate-600">
+              Custom
+              <input type="color" value={color} onChange={(e) => setDoctor({ padColor: e.target.value })} className="h-7 w-9 cursor-pointer rounded border border-slate-300 bg-white p-0.5" />
+            </label>
+          </div>
+          <p className="mt-2 text-[11px] text-slate-400">Colours headings, the header rule and the footer. Doctor name and details stay as above.</p>
         </fieldset>
 
         <fieldset className="col-span-2 mt-2 grid gap-2 rounded-lg border border-slate-200 p-3 text-sm">

@@ -178,7 +178,7 @@ export default function App() {
           {demo && (
             <div role="status" className="flex items-center gap-2 rounded-lg border border-sky-300 bg-sky-50 px-3 py-2 text-xs text-sky-900">
               <Eye size={14} className="shrink-0" />
-              <span className="flex-1">Demo mode — try everything with the sample doctor. Prints carry a DEMO watermark ({demoPrintsLeft} left). <span className="font-bn">ডেমো মোড — প্রিন্টে ডেমো ওয়াটারমার্ক থাকবে।</span></span>
+              <span className="flex-1">Demo mode — try everything with the sample doctor. You can print {demoPrintsLeft} more time{demoPrintsLeft === 1 ? '' : 's'}. <span className="font-bn">ডেমো মোড — আর {demoPrintsLeft}বার প্রিন্ট করা যাবে।</span></span>
               <button className="btn-outline py-1 text-xs" onClick={exitDemo}>Register</button>
             </div>
           )}
