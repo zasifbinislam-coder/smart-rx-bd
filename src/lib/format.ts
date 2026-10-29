@@ -58,14 +58,51 @@ function frequencyBn(f: string) {
   );
 }
 
-/** Dose line as printed under each Rx item. */
-export function doseLine(item: RxItem, lang: 'bn' | 'en') {
+const SLOTS = {
+  bn: { 3: ['সকাল', 'দুপুর', 'রাত'], 4: ['সকাল', 'দুপুর', 'বিকাল', 'রাত'] },
+  en: { 3: ['Morning', 'Noon', 'Night'], 4: ['Morning', 'Noon', 'Evening', 'Night'] },
+} as const;
+
+/** "1+0+1" → "সকাল-রাতে ১টি করে" / "Morning, Night — 1 each"; null when it is not a plain 3- or 4-slot pattern */
+export function doseWords(freq: string, unit: string | undefined, lang: 'bn' | 'en'): string | null {
+  if (!/^[\d½¼.]+(\+[\d½¼.]+){2,3}$/.test(freq.trim())) return null;
+  const qty = freq.trim().split('+');
+  const names: readonly string[] = SLOTS[lang][qty.length as 3 | 4];
+  const taken = qty.map((q, i) => ({ q, name: names[i] })).filter(({ q }) => parseFloat(q) > 0 || q === '½' || q === '¼');
+  if (!taken.length) return null;
+  const bn = lang === 'bn';
+  const u = unit ?? (bn ? 'টি' : '');
+  const amount = (q: string) => (bn ? `${toBnDigits(q)}${u.startsWith('টি') ? u : ` ${u}`}` : `${q}${u ? ` ${u}` : ''}`);
+  const same = taken.every((t) => t.q === taken[0].q);
+  if (same) {
+    const when = bn ? `${taken.map((t) => t.name).join('-')}ে` : taken.map((t) => t.name).join(', ');
+    return bn ? `${when} ${amount(taken[0].q)} করে` : `${when} — ${amount(taken[0].q)} each`;
+  }
+  return taken.map((t) => (bn ? `${t.name}ে ${amount(t.q)}` : `${t.name} ${amount(t.q)}`)).join(', ');
+}
+
+const INSTRUCTION_EN: Record<string, string> = {
+  'খাবারের পর': 'After meals', 'রাতে ঘুমানোর আগে': 'At bedtime', 'খাবারের ৩০ মিনিট আগে': '30 min before meals',
+  'খাবারের ১ ঘণ্টা আগে বা ২ ঘণ্টা পরে': '1 h before or 2 h after meals', 'খাবারের ১ ঘণ্টা পর': '1 h after meals',
+  'সকালে খাবারের পর': 'After breakfast', 'দুপুরে খাবারের পর': 'After lunch', 'রাতে খাবারের পর': 'After dinner',
+  'শ্বাসকষ্ট হলে': 'If breathless', 'ব্যথা হলে, খাবারের পর': 'If pain, after meals', 'সকালের নাস্তার আগে': 'Before breakfast',
+  'খাবারের সাথে/পরপরই': 'With or just after meals', 'আক্রান্ত স্থানে পাতলা করে লাগাবেন': 'Apply a thin layer to the affected area',
+  'চুলকানির স্থানে লাগাবেন': 'Apply to the itchy area', 'ব্যবহারের পর কুলি করবেন': 'Rinse mouth after use',
+  'প্রতি চোখে ১ ফোঁটা করে': '1 drop in each eye', 'রাতে খাবারের পর চিবিয়ে': 'Chew after dinner',
+  'সকালে খালি পেটে, নাস্তার ৩০ মিনিট আগে': 'Empty stomach in the morning, 30 min before breakfast',
+};
+/** The stock instruction in English; anything the doctor typed themselves is left as written */
+const instructionFor = (s: string, lang: 'bn' | 'en') => (lang === 'en' ? INSTRUCTION_EN[s.trim()] ?? s : s);
+
+/** Dose line as printed under each Rx item. `style` words spells the pattern out ("সকাল-রাতে ১টি করে"). */
+export function doseLine(item: RxItem, lang: 'bn' | 'en', style: 'pattern' | 'words' = 'pattern') {
   const unit = item.unit && UNIT_LABEL[item.unit];
   const isPattern = /^[\d½¼.]+(\+[\d½¼.]+)+$/.test(item.frequency.trim());
   const freq = lang === 'bn' ? frequencyBn(item.frequency) : item.frequency;
   const unitTxt = unit && isPattern ? ` ${lang === 'bn' ? unit.bn : unit.en}` : '';
   const dur = item.duration ? (lang === 'bn' ? durationBn(item.duration) : item.duration) : '';
-  return [freq + unitTxt, item.instruction, dur].filter(Boolean).join('  —  ');
+  const spelled = style === 'words' ? doseWords(item.frequency, unit ? unit[lang] : undefined, lang) : null;
+  return [spelled ?? freq + unitTxt, instructionFor(item.instruction, lang), dur].filter(Boolean).join('  —  ');
 }
 
 /** Long multi-ingredient strengths / generics (registry multivitamins list every component) shortened for display */

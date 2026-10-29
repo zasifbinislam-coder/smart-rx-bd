@@ -135,7 +135,7 @@ export default function PrescriptionPad({ onEditPad }: { onEditPad: () => void }
                             <span className="text-slate-600">{formAbbr(i.form)}</span> <span className="font-bold">{brandWithStrength(i)}</span>
                             {doctor.showGeneric && i.generic && <span className="ml-1.5 text-[10.5px] text-slate-500 italic">({shortGeneric(i.generic)})</span>}
                           </p>
-                          <p className="mt-0.5 text-[13px] text-slate-800">{doseLine(i, doctor.rxLang)}</p>
+                          <p className="mt-0.5 text-[13px] text-slate-800">{doseLine(i, doctor.rxLang, doctor.doseStyle)}</p>
                         </div>
                       </li>
                     ))}

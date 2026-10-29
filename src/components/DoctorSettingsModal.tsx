@@ -155,6 +155,13 @@ export default function DoctorSettingsModal({ open, onClose }: { open: boolean; 
               <option value="en">English (1+0+1, 7 days)</option>
             </select>
           </label>
+          <label className="flex items-center gap-2">
+            Dose style
+            <select className="field w-auto min-w-52" value={doctor.doseStyle} onChange={(e) => setDoctor({ doseStyle: e.target.value as 'pattern' | 'words' })}>
+              <option value="pattern">1+0+1 (compact)</option>
+              <option value="words">সকাল-রাতে ১টি করে (spelled out)</option>
+            </select>
+          </label>
         </fieldset>
       </div>
       <p className="mt-3 text-xs text-slate-400">Saved automatically to this device.</p>

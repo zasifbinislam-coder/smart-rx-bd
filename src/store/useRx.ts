@@ -36,6 +36,7 @@ export const defaultDoctor: DoctorProfile = {
   prePrintedPad: false,
   prePrintedTopMm: 45,
   rxLang: 'bn',
+  doseStyle: 'pattern',
   showGeneric: true,
   padStyle: 'classic',
   padColor: '#0f766e',

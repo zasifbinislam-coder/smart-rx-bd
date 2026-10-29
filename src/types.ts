@@ -109,6 +109,8 @@ export interface DoctorProfile {
   prePrintedPad: boolean;
   prePrintedTopMm: number;
   rxLang: 'bn' | 'en';
+  /** pattern = 1+0+1, words = সকাল-রাতে ১টি করে */
+  doseStyle: 'pattern' | 'words';
   showGeneric: boolean;
   /** Pad look: header layout and the accent colour (#rrggbb) used for rules, headings and bands */
   padStyle: 'classic' | 'filled' | 'centered' | 'boxed' | 'stripe' | 'minimal' | 'elegant';
