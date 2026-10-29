@@ -12,3 +12,4 @@ data/sample/medex-index.sample.json
 .env
 .env.*
 !.env.example
+supabase/.temp/
