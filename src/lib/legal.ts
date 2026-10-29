@@ -6,7 +6,7 @@
 export const LEGAL_VERSION = '2026-10-27';
 
 /** Shown at the bottom of the legal pages when not empty */
-export const SUPPORT_CONTACT = '';
+export const SUPPORT_CONTACT = '01805625151 / rxmedical48@gmail.com';
 
 export interface LegalSection {
   heading: string;
