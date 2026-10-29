@@ -1,3 +1,4 @@
+import { followUpDate } from '../lib/followUps';
 import { useState } from 'react';
 import { CalendarClock, ClipboardList, FlaskConical, Plus } from 'lucide-react';
 import { useRx } from '../store/useRx';
@@ -20,11 +21,11 @@ function AddInput({ id, placeholder, onAdd }: { id: string; placeholder: string;
 }
 
 export default function InvestigationsAdvice({ onMoreTests }: { onMoreTests?: () => void }) {
-  const { diagnoses, conditionById, patient, autoIx, investigations, advice, followUp, toggleInvestigation, toggleAdvice, setFollowUp, doctor } = useRx();
+  const { diagnoses, conditionById, patient, autoIx, investigations, advice, followUp, followUpOn, toggleInvestigation, toggleAdvice, setFollowUp, doctor } = useRx();
   const onDate = (iso: string) => {
     if (!iso) return;
     const d = fmtDate(iso);
-    setFollowUp(doctor.rxLang === 'bn' ? `${toBnDigits(d)} তারিখে` : `on ${d}`);
+    setFollowUp(doctor.rxLang === 'bn' ? `${toBnDigits(d)} তারিখে` : `on ${d}`, iso);
   };
   const why = new Map(wantedTests(diagnoses, patient).map((w) => [w.test, w.reason]));
   const conditionAdvice = diagnoses.flatMap((d) => (d.id ? conditionById.get(d.id)?.advice ?? [] : []));
@@ -73,12 +74,13 @@ export default function InvestigationsAdvice({ onMoreTests }: { onMoreTests?: ()
         </h2>
         <div className="flex flex-wrap items-center gap-1.5">
           {FOLLOW_UPS.map((f) => (
-            <button key={f} onClick={() => setFollowUp(followUp === f ? '' : f)} aria-pressed={followUp === f}
+            <button key={f} onClick={() => setFollowUp(followUp === f ? '' : f, followUp === f ? '' : followUpDate(f, patient.date) ?? '')} aria-pressed={followUp === f}
               className={`rounded-full px-2.5 py-0.5 font-bn text-xs ring-1 ${followUp === f ? 'bg-teal-700 text-white ring-teal-700' : 'bg-white text-slate-600 ring-slate-300 hover:bg-teal-50'}`}>
               {f}
             </button>
           ))}
           <input id="followup" className="field w-48 py-1 font-bn text-xs" placeholder="অথবা লিখুন" value={followUp} onChange={(e) => setFollowUp(e.target.value)} />
+          {followUpOn && <span className="text-xs text-slate-500">{fmtDate(followUpOn)}</span>}
           <input type="date" className="field w-auto py-1 text-xs" aria-label="Follow-up date" title="Pick a follow-up date" value=""
             min={todayISO()} onChange={(e) => onDate(e.target.value)} />
         </div>

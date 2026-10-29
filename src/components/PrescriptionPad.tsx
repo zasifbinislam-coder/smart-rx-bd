@@ -20,7 +20,7 @@ function brandWithStrength({ brand, strength: s }: RxItem) {
 }
 
 export default function PrescriptionPad({ onEditPad }: { onEditPad: () => void }) {
-  const { doctor, patient, diagnoses, items, investigations, advice, followUp } = useRx();
+  const { doctor, patient, diagnoses, items, investigations, advice, followUp, followUpOn } = useRx();
   const wrapRef = useRef<HTMLDivElement>(null);
   const pageRef = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(1);
@@ -155,7 +155,7 @@ export default function PrescriptionPad({ onEditPad }: { onEditPad: () => void }
 
                   <div className="mt-auto flex items-end justify-between pt-[10mm]">
                     <p className="text-[13px]">
-                      {followUp && (<><span className="font-bold text-(--rx-ink)">{bn ? 'পরবর্তী সাক্ষাৎ:' : 'Follow-up:'}</span> {followUp}</>)}
+                      {followUp && (<><span className="font-bold text-(--rx-ink)">{bn ? 'পরবর্তী সাক্ষাৎ:' : 'Follow-up:'}</span> {followUp}{followUpOn && !followUp.includes('/') && ` (${bn ? toBnDigits(fmtDate(followUpOn)) : fmtDate(followUpOn)})`}</>)}
                     </p>
                     <div className="w-[55mm] border-t border-slate-500 pt-1 text-center font-sans text-[11px] text-slate-600">Signature</div>
                   </div>

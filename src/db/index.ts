@@ -45,6 +45,7 @@ class RxDB extends Dexie {
       await tx.table('settings').put({ key: 'nextPid', value: next });
     });
     this.version(4).stores({ templates: '++id, name' });
+    this.version(5).stores({ prescriptions: '++id, createdAt, patientName, patient.pid, followUpOn' });
   }
 }
 

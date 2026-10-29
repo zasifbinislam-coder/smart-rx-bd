@@ -146,6 +146,8 @@ export interface SavedPrescription {
   investigations: string[];
   advice: string[];
   followUp: string;
+  /** ISO date the patient was asked to return, when the follow-up has one */
+  followUpOn?: string;
 }
 
 // ---------- Medex reverse index (public/medex-index.json, built by scripts/build_medex_index.js) ----------

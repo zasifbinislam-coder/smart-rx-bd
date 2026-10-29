@@ -83,6 +83,8 @@ interface Draft {
   autoIx: string[];
   advice: string[];
   followUp: string;
+  /** ISO date behind the follow-up text, when it has one */
+  followUpOn: string;
   loadedId?: number;
 }
 
@@ -125,7 +127,7 @@ interface Actions {
   /** Tick / untick the tests the red flags call for, from the diagnoses and the patient's details */
   syncAutoIx: () => void;
   toggleAdvice: (text: string) => void;
-  setFollowUp: (f: string) => void;
+  setFollowUp: (f: string, on?: string) => void;
   /** Adds a saved template onto the current draft (patient untouched, duplicates skipped) */
   applyTemplate: (t: RxTemplate) => void;
   saveCustomMedicine: (m: Omit<Medicine, 'id' | 'source'>) => Promise<Medicine>;
@@ -144,7 +146,7 @@ interface Actions {
 
 export type RxState = Draft & KB & Actions;
 
-const emptyDraft = (): Draft => ({ patient: emptyPatient(), diagnoses: [], items: [], investigations: [], autoIx: [], advice: [], followUp: '' });
+const emptyDraft = (): Draft => ({ patient: emptyPatient(), diagnoses: [], items: [], investigations: [], autoIx: [], advice: [], followUp: '', followUpOn: '' });
 
 export const toRxItem = (m: Medicine, o: Partial<Pick<RxItem, 'frequency' | 'duration' | 'instruction'>> = {}): RxItem => ({
   uid: uid(),
@@ -313,7 +315,7 @@ export const useRx = create<RxState>()(
 
       toggleInvestigation: (name) => set((s) => ({ investigations: toggleIn(s.investigations, name) })),
       toggleAdvice: (text) => set((s) => ({ advice: toggleIn(s.advice, text) })),
-      setFollowUp: (followUp) => set({ followUp }),
+      setFollowUp: (followUp, on = '') => set({ followUp, followUpOn: on }),
 
       applyTemplate: (t) => set((s) => applyTemplateTo(s, t, uid)),
 
@@ -387,6 +389,7 @@ export const useRx = create<RxState>()(
           investigations: s.investigations,
           advice: s.advice,
           followUp: s.followUp,
+          followUpOn: s.followUp ? s.followUpOn || undefined : undefined,
         };
         const id = previous ? (await db.prescriptions.put({ ...record, id: previous.id }), previous.id!) : await db.prescriptions.add(record);
         set({ loadedId: id });
@@ -411,6 +414,7 @@ export const useRx = create<RxState>()(
           autoIx: skipped,
           advice: p.advice ?? [],
           followUp: asNewVisit ? '' : p.followUp ?? '',
+          followUpOn: asNewVisit ? '' : p.followUpOn ?? '',
           loadedId: asNewVisit ? undefined : p.id,
         });
       },
@@ -424,7 +428,7 @@ export const useRx = create<RxState>()(
         return { ...current, ...p, patient: normalizePatient(p.patient) };
       },
       // Only the in-progress prescription survives a reload; the knowledge base lives in IndexedDB.
-      partialize: (s) => ({ patient: s.patient, diagnoses: s.diagnoses, items: s.items, investigations: s.investigations, autoIx: s.autoIx, advice: s.advice, followUp: s.followUp, loadedId: s.loadedId }),
+      partialize: (s) => ({ patient: s.patient, diagnoses: s.diagnoses, items: s.items, investigations: s.investigations, autoIx: s.autoIx, advice: s.advice, followUp: s.followUp, followUpOn: s.followUpOn, loadedId: s.loadedId }),
     },
   ),
 );
