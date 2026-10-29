@@ -19,7 +19,7 @@ function PayOptions({ paying, error, renew, onPortal }: { paying: boolean; error
       </div>
       {qr && (
         <div className="space-y-2 rounded border border-slate-200 p-3 text-center">
-          <img src="/bkash-qr.png" alt={`bKash Bangla QR, ${BKASH_NUMBER}`} className="mx-auto w-48" />
+          <img src="/bkash-qr.png" alt={`bKash Bangla QR, ${BKASH_NUMBER}`} className="mx-auto w-full max-w-xs" />
           <p className="text-xs text-slate-600">Scan with the bKash app and pay <b>৳2,000</b> to {BKASH_NUMBER}.</p>
           <p className="text-xs text-slate-600">QR payments are not confirmed automatically. After paying, send your account email and the bKash TrxID{SUPPORT_CONTACT ? ` to ${SUPPORT_CONTACT}` : ' to support'}; we will activate your month, then press “Check again”.</p>
         </div>

@@ -1,4 +1,4 @@
-import { Component, StrictMode, type ReactNode } from 'react';
+import { Component, lazy, StrictMode, Suspense, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { registerSW } from 'virtual:pwa-register';
 import '@fontsource-variable/inter';
@@ -8,6 +8,9 @@ import '@fontsource/hind-siliguri/600.css';
 import '@fontsource/hind-siliguri/700.css';
 import './index.css';
 import App from './App';
+
+const AdminPage = lazy(() => import('./components/AdminPage'));
+const isAdminRoute = new URLSearchParams(location.search).has('admin');
 
 registerSW({ immediate: true });
 
@@ -35,7 +38,7 @@ class ErrorBoundary extends Component<{ children: ReactNode }, { error: Error | 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <ErrorBoundary>
-      <App />
+      {isAdminRoute ? <Suspense fallback={null}><AdminPage /></Suspense> : <App />}
     </ErrorBoundary>
   </StrictMode>,
 );
