@@ -34,6 +34,7 @@ export const defaultDoctor: DoctorProfile = {
   address: 'House 16, Road 2, Dhanmondi, Dhaka-1205',
   phone: '01XXX-XXXXXX',
   visitingHours: 'সন্ধ্যা ৬টা – রাত ৯টা (শুক্রবার বন্ধ)',
+  extraChambers: [],
   prePrintedPad: false,
   prePrintedTopMm: 45,
   rxLang: 'bn',
@@ -85,6 +86,8 @@ interface Draft {
   followUp: string;
   /** ISO date behind the follow-up text, when it has one */
   followUpOn: string;
+  /** Chamber printed on this prescription: '' = main, else an id from doctor.extraChambers */
+  chamberId: string;
   loadedId?: number;
 }
 
@@ -128,6 +131,7 @@ interface Actions {
   syncAutoIx: () => void;
   toggleAdvice: (text: string) => void;
   setFollowUp: (f: string, on?: string) => void;
+  setChamber: (id: string) => void;
   /** Adds a saved template onto the current draft (patient untouched, duplicates skipped) */
   applyTemplate: (t: RxTemplate) => void;
   saveCustomMedicine: (m: Omit<Medicine, 'id' | 'source'>) => Promise<Medicine>;
@@ -146,7 +150,7 @@ interface Actions {
 
 export type RxState = Draft & KB & Actions;
 
-const emptyDraft = (): Draft => ({ patient: emptyPatient(), diagnoses: [], items: [], investigations: [], autoIx: [], advice: [], followUp: '', followUpOn: '' });
+const emptyDraft = (): Draft => ({ patient: emptyPatient(), diagnoses: [], items: [], investigations: [], autoIx: [], advice: [], followUp: '', followUpOn: '', chamberId: '' });
 
 export const toRxItem = (m: Medicine, o: Partial<Pick<RxItem, 'frequency' | 'duration' | 'instruction'>> = {}): RxItem => ({
   uid: uid(),
@@ -317,6 +321,8 @@ export const useRx = create<RxState>()(
       toggleAdvice: (text) => set((s) => ({ advice: toggleIn(s.advice, text) })),
       setFollowUp: (followUp, on = '') => set({ followUp, followUpOn: on }),
 
+      setChamber: (chamberId) => set({ chamberId }),
+
       applyTemplate: (t) => set((s) => applyTemplateTo(s, t, uid)),
 
       saveCustomMedicine: async (data) => {
@@ -367,7 +373,8 @@ export const useRx = create<RxState>()(
 
       newPatient: () => {
         const draft = emptyDraft();
-        set({ ...draft, patient: { ...draft.patient, fee: feeFor(get().doctor.fees, 'new') }, loadedId: undefined });
+        // the chamber the doctor is sitting in stays selected for the next patient
+        set({ ...draft, chamberId: get().chamberId, patient: { ...draft.patient, fee: feeFor(get().doctor.fees, 'new') }, loadedId: undefined });
       },
 
       ensurePid: async () => {
@@ -390,6 +397,7 @@ export const useRx = create<RxState>()(
           advice: s.advice,
           followUp: s.followUp,
           followUpOn: s.followUp ? s.followUpOn || undefined : undefined,
+          chamberId: s.chamberId || undefined,
         };
         const id = previous ? (await db.prescriptions.put({ ...record, id: previous.id }), previous.id!) : await db.prescriptions.add(record);
         set({ loadedId: id });
@@ -415,6 +423,7 @@ export const useRx = create<RxState>()(
           advice: p.advice ?? [],
           followUp: asNewVisit ? '' : p.followUp ?? '',
           followUpOn: asNewVisit ? '' : p.followUpOn ?? '',
+          chamberId: p.chamberId ?? '',
           loadedId: asNewVisit ? undefined : p.id,
         });
       },
@@ -428,7 +437,7 @@ export const useRx = create<RxState>()(
         return { ...current, ...p, patient: normalizePatient(p.patient) };
       },
       // Only the in-progress prescription survives a reload; the knowledge base lives in IndexedDB.
-      partialize: (s) => ({ patient: s.patient, diagnoses: s.diagnoses, items: s.items, investigations: s.investigations, autoIx: s.autoIx, advice: s.advice, followUp: s.followUp, followUpOn: s.followUpOn, loadedId: s.loadedId }),
+      partialize: (s) => ({ patient: s.patient, diagnoses: s.diagnoses, items: s.items, investigations: s.investigations, autoIx: s.autoIx, advice: s.advice, followUp: s.followUp, followUpOn: s.followUpOn, chamberId: s.chamberId, loadedId: s.loadedId }),
     },
   ),
 );

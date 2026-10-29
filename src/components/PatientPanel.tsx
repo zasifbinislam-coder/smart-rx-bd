@@ -45,6 +45,8 @@ export default function PatientPanel() {
   const patient = useRx((s) => s.patient);
   const setPatient = useRx((s) => s.setPatient);
   const doctor = useRx((s) => s.doctor);
+  const chamberId = useRx((s) => s.chamberId);
+  const setChamber = useRx((s) => s.setChamber);
   const input = (key: keyof Patient, label: string, wrap: string, props: React.InputHTMLAttributes<HTMLInputElement> = {}) => (
     <div className={wrap}>
       <label className="label" htmlFor={`p-${key}`}>{label}</label>
@@ -106,6 +108,15 @@ export default function PatientPanel() {
           <textarea id="p-examination" rows={2} className="field resize-y font-bn" placeholder="Anaemia –, Jaundice –, Chest: clear"
             value={patient.examination} onChange={(e) => setPatient({ examination: e.target.value })} />
         </div>
+        {(doctor.extraChambers ?? []).length > 0 && (
+          <div className="col-span-6">
+            <label className="label" htmlFor="p-chamber">Chamber · চেম্বার</label>
+            <select id="p-chamber" className="field" value={chamberId} onChange={(e) => setChamber(e.target.value)}>
+              <option value="">{doctor.chamber || 'Main chamber'}</option>
+              {doctor.extraChambers.map((c) => <option key={c.id} value={c.id}>{c.name || 'Unnamed chamber'}</option>)}
+            </select>
+          </div>
+        )}
         <div className="col-span-6 sm:col-span-4">
           <span className="label" id="p-visitType">Visit</span>
           <div role="radiogroup" aria-labelledby="p-visitType" className="grid grid-cols-3 gap-1">

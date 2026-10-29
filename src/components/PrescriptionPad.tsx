@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { AlertTriangle, Pencil } from 'lucide-react';
 import { isSampleDoctor, useRx } from '../store/useRx';
+import { chamberOf } from '../lib/chambers';
 import { layoutFor, padVars, sizeFor } from '../lib/padTheme';
 import { AGE_UNIT_LABEL, doseLine, fmtDate, formAbbr, shortGeneric, toBnDigits } from '../lib/format';
 import type { RxItem } from '../types';
@@ -20,7 +21,8 @@ function brandWithStrength({ brand, strength: s }: RxItem) {
 }
 
 export default function PrescriptionPad({ onEditPad }: { onEditPad: () => void }) {
-  const { doctor, patient, diagnoses, items, investigations, advice, followUp, followUpOn } = useRx();
+  const { doctor, patient, diagnoses, items, investigations, advice, followUp, followUpOn, chamberId } = useRx();
+  const ch = chamberOf(doctor, chamberId);
   const wrapRef = useRef<HTMLDivElement>(null);
   const pageRef = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(1);
@@ -86,9 +88,9 @@ export default function PrescriptionPad({ onEditPad }: { onEditPad: () => void }
                   </div>
                   <div className={layout.right}>
                     <h2 className="text-[19px] leading-tight font-bold text-(--rx-ink)">{doctor.nameBn}</h2>
-                    <p className="text-[12.5px] font-semibold text-slate-700">{doctor.chamber}</p>
-                    <p className={`text-[11.5px] text-slate-600 ${layout.right ? 'max-w-[80mm]' : ''}`}>{doctor.address}</p>
-                    {doctor.phone && <p className="text-[11.5px] text-slate-600">মোবাইল: {doctor.phone}</p>}
+                    <p className="text-[12.5px] font-semibold text-slate-700">{ch.name}</p>
+                    <p className={`text-[11.5px] text-slate-600 ${layout.right ? 'max-w-[80mm]' : ''}`}>{ch.address}</p>
+                    {ch.phone && <p className="text-[11.5px] text-slate-600">মোবাইল: {ch.phone}</p>}
                   </div>
                   <button onClick={onEditPad} className="no-print absolute top-2 right-2 hidden items-center gap-1 rounded bg-white/90 px-2 py-1 font-sans text-xs text-slate-600 shadow ring-1 ring-slate-200 group-hover:flex">
                     <Pencil size={12} /> Edit pad
@@ -164,8 +166,8 @@ export default function PrescriptionPad({ onEditPad }: { onEditPad: () => void }
 
               {!doctor.prePrintedPad && (
                 <footer className={`mt-[4mm] flex items-center justify-between px-(--rx-mx) py-[2.5mm] text-[11px] ${layout.footer}`}>
-                  <span>চেম্বার: {doctor.chamber}</span>
-                  <span>সময়: {doctor.visitingHours}</span>
+                  <span>চেম্বার: {ch.name}</span>
+                  <span>সময়: {ch.visitingHours}</span>
                 </footer>
               )}
             </div>

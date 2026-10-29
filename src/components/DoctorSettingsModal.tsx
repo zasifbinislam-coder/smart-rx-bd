@@ -5,6 +5,8 @@ import DegreesInput from './DegreesInput';
 import BanglishInput from './BanglishInput';
 import VisitingHoursInput from './VisitingHoursInput';
 import { useRx } from '../store/useRx';
+import { newChamber } from '../lib/chambers';
+import { uid } from '../lib/format';
 import { fileToLogo } from '../lib/logo';
 import { PAD_COLORS, PAD_SIZES, PAD_STYLES, onColor, safeColor } from '../lib/padTheme';
 import type { DoctorProfile } from '../types';
@@ -54,6 +56,28 @@ export default function DoctorSettingsModal({ open, onClose }: { open: boolean; 
           <label className="label" htmlFor="doc-visitingHours">Visiting hours · সময় (from – to, days you sit)</label>
           <VisitingHoursInput id="doc-visitingHours" value={doctor.visitingHours} onChange={(v) => setDoctor({ visitingHours: v })} />
         </div>
+
+        <fieldset className="col-span-2 mt-2 rounded-lg border border-slate-200 p-3 text-sm">
+          <legend className="px-1 text-xs font-semibold text-slate-500 uppercase">Other chambers · অন্য চেম্বার</legend>
+          <p className="mb-2 text-[11px] text-slate-400">The chamber above is your main one. Add more here, then pick the chamber for each prescription; its name, address, phone and hours go on the pad.</p>
+          {doctor.extraChambers.map((c, i) => {
+            const patch = (p: Partial<typeof c>) => setDoctor({ extraChambers: doctor.extraChambers.map((x) => (x.id === c.id ? { ...x, ...p } : x)) });
+            return (
+              <div key={c.id} className="mb-2 grid grid-cols-2 gap-2 rounded-lg bg-slate-50 p-2">
+                <div className="col-span-2 flex items-center justify-between">
+                  <span className="text-xs font-semibold text-slate-600">Chamber {i + 2}</span>
+                  <button type="button" className="text-xs text-rose-700 hover:underline"
+                    onClick={() => { if (confirm(`Remove "${c.name || 'this chamber'}"? Old prescriptions that used it will show the main chamber.`)) setDoctor({ extraChambers: doctor.extraChambers.filter((x) => x.id !== c.id) }); }}>Remove</button>
+                </div>
+                <input className="field" aria-label="Chamber name" placeholder="Chamber name" value={c.name} onChange={(e) => patch({ name: e.target.value })} />
+                <input className="field" aria-label="Chamber phone" placeholder="Phone (serial)" value={c.phone} onChange={(e) => patch({ phone: e.target.value })} />
+                <input className="field col-span-2" aria-label="Chamber address" placeholder="Address" value={c.address} onChange={(e) => patch({ address: e.target.value })} />
+                <div className="col-span-2"><VisitingHoursInput value={c.visitingHours} onChange={(v) => patch({ visitingHours: v })} /></div>
+              </div>
+            );
+          })}
+          <button type="button" className="btn-outline text-xs" onClick={() => setDoctor({ extraChambers: [...doctor.extraChambers, newChamber(uid())] })}>+ Add a chamber</button>
+        </fieldset>
 
         <fieldset className="col-span-2 mt-2 rounded-lg border border-slate-200 p-3 text-sm">
           <legend className="px-1 text-xs font-semibold text-slate-500 uppercase">Visit fee (for your accounts, not printed)</legend>

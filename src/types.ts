@@ -95,6 +95,15 @@ export interface Patient {
 
 export type VisitType = 'new' | 'followup' | 'report';
 
+/** A further place the doctor sits; the main chamber is the pad's own chamber/address/phone/visiting hours */
+export interface Chamber {
+  id: string;
+  name: string;
+  address: string;
+  phone: string;
+  visitingHours: string;
+}
+
 export interface DoctorProfile {
   name: string;
   nameBn: string;
@@ -105,6 +114,7 @@ export interface DoctorProfile {
   address: string;
   phone: string;
   visitingHours: string;
+  extraChambers: Chamber[];
   /** Hide header/footer for pre-printed pads */
   prePrintedPad: boolean;
   prePrintedTopMm: number;
@@ -148,6 +158,8 @@ export interface SavedPrescription {
   followUp: string;
   /** ISO date the patient was asked to return, when the follow-up has one */
   followUpOn?: string;
+  /** Which chamber the pad showed: '' / absent = the main chamber */
+  chamberId?: string;
 }
 
 // ---------- Medex reverse index (public/medex-index.json, built by scripts/build_medex_index.js) ----------
