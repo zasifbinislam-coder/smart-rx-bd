@@ -1,0 +1,3 @@
+# bKash redirects the doctor's browser here, so it carries no Supabase login; the function verifies the payment with bKash itself
+[functions.bkash-callback]
+verify_jwt = false

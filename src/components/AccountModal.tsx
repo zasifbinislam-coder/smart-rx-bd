@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import Modal from './Modal';
 import OtpLogin from './OtpLogin';
 import { useRx } from '../store/useRx';
-import { hasSession, signOut } from '../lib/auth';
+import { hasSession, signOut, startPayment } from '../lib/auth';
 import { SUPPORT_CONTACT } from '../lib/legal';
 import { getSetting } from '../db';
 
@@ -11,6 +11,8 @@ export default function AccountModal({ open, onClose }: { open: boolean; onClose
   const { access, refreshSubscription } = useRx();
   const [signedIn, setSignedIn] = useState<boolean | null>(null);
   const [paidUntil, setPaidUntil] = useState(0);
+  const [paying, setPaying] = useState(false);
+  const [error, setError] = useState('');
 
   useEffect(() => {
     if (!open) return;
@@ -21,7 +23,10 @@ export default function AccountModal({ open, onClose }: { open: boolean; onClose
   return (
     <Modal open={open} onClose={onClose} title="Account & subscription" width="max-w-md">
       {access === 'registered' ? (
-        <p className="text-sm text-slate-700">Subscription active{paidUntil ? ` until ${new Date(paidUntil).toLocaleDateString('en-GB')}` : ''}.</p>
+        <div className="space-y-3 text-sm text-slate-700">
+          <p>Subscription active{paidUntil ? ` until ${new Date(paidUntil).toLocaleDateString('en-GB')}` : ''}.</p>
+          {signedIn && <button className="btn-outline" disabled={paying} onClick={() => { setPaying(true); startPayment().catch(() => setPaying(false)); }}>Renew now · ৳2,000</button>}
+        </div>
       ) : signedIn === false ? (
         <div className="space-y-3">
           <p className="text-sm text-slate-700">Sign in to check your subscription.</p>
@@ -30,7 +35,12 @@ export default function AccountModal({ open, onClose }: { open: boolean; onClose
       ) : (
         <div className="space-y-3 text-sm text-slate-700">
           <p>{paidUntil ? `Your subscription ended on ${new Date(paidUntil).toLocaleDateString('en-GB')}.` : 'No active subscription yet.'} Printing is off; your saved prescriptions stay available.</p>
-          <p className="text-xs text-slate-500">Online payment (bKash) is coming soon.{SUPPORT_CONTACT && ` Until then contact ${SUPPORT_CONTACT}.`}</p>
+          <button className="btn-primary" disabled={paying} onClick={() => {
+            setPaying(true); setError('');
+            startPayment().catch((e) => { setError(e instanceof Error ? e.message : 'Could not start the payment'); setPaying(false); });
+          }}>{paying ? 'Opening bKash…' : 'Pay ৳2,000 with bKash · ১ মাস'}</button>
+          {error && <p role="alert" className="text-xs text-rose-700">{error}</p>}
+          {SUPPORT_CONTACT && <p className="text-xs text-slate-500">Payment problem? Contact {SUPPORT_CONTACT}.</p>}
           <div className="flex gap-2">
             <button className="btn-outline" onClick={() => void refreshSubscription()}>Check again</button>
             <button className="btn-ghost" onClick={() => void signOut()?.then(() => setSignedIn(false))}>Sign out</button>

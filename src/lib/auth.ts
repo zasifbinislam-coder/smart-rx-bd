@@ -25,6 +25,13 @@ export async function verifyCode(email: string, token: string) {
   return data.user;
 }
 
+/** Sends the doctor to bKash to pay; they come back to the app with ?bkash=success|failed|cancel */
+export async function startPayment() {
+  const { data, error } = await need().functions.invoke('bkash-create');
+  if (error || !data?.bkashURL) throw new Error(data?.error ?? 'Could not start the payment');
+  window.location.assign(data.bkashURL);
+}
+
 export const signOut = () => supabase?.auth.signOut();
 
 export async function currentUser() {

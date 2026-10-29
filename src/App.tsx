@@ -97,6 +97,15 @@ export default function App() {
     return () => { removeEventListener('beforeprint', before); removeEventListener('afterprint', after); };
   }, [patient.name, patient.date]);
   const exitDemo = useCallback(() => useRx.setState({ access: 'pending' }), []);
+  // back from bKash: ?bkash=success|failed|cancel
+  useEffect(() => {
+    const q = new URLSearchParams(location.search);
+    const result = q.get('bkash');
+    if (!result) return;
+    history.replaceState(null, '', location.pathname);
+    if (result === 'success') void useRx.getState().refreshSubscription().then(() => flash('Payment received — subscription active', 5000));
+    else flash(result === 'cancel' ? 'Payment cancelled' : 'Payment failed — you have not been charged', 5000);
+  }, [flash]);
   const reset = useCallback(() => {
     if (!items.length || confirm('Start a new prescription? Unsaved changes will be lost.')) { newPatient(); setTimeout(() => focus('p-name')); }
   }, [items.length, newPatient]);
