@@ -1,5 +1,5 @@
 import { db, getSetting, noteUsedPid, putSetting } from '../db';
-import type { DoctorProfile, Medicine, SavedPrescription } from '../types';
+import type { DoctorProfile, Medicine, RxTemplate, SavedPrescription } from '../types';
 
 /**
  * Everything the doctor would lose with the computer: saved prescriptions, custom medicines and the pad settings.
@@ -12,17 +12,19 @@ export interface BackupFile {
   doctor?: DoctorProfile;
   prescriptions: SavedPrescription[];
   customMedicines: Medicine[];
+  templates?: RxTemplate[];
 }
 
 export const BACKUP_DUE_DAYS = 7;
 
 export async function downloadBackup() {
-  const [prescriptions, customMedicines, doctor] = await Promise.all([
+  const [prescriptions, customMedicines, doctor, templates] = await Promise.all([
     db.prescriptions.orderBy('createdAt').toArray(),
     db.medicines.where('source').equals('custom').toArray(),
     getSetting<DoctorProfile>('doctor'),
+    db.templates.toArray(),
   ]);
-  const file: BackupFile = { app: 'smart-rx-bd', format: 1, createdAt: new Date().toISOString(), doctor, prescriptions, customMedicines };
+  const file: BackupFile = { app: 'smart-rx-bd', format: 1, createdAt: new Date().toISOString(), doctor, prescriptions, customMedicines, templates };
   const url = URL.createObjectURL(new Blob([JSON.stringify(file)], { type: 'application/json' }));
   const a = Object.assign(document.createElement('a'), { href: url, download: `smart-rx-backup-${file.createdAt.slice(0, 10)}.json` });
   a.click();
@@ -50,7 +52,10 @@ export async function restoreBackup(file: File) {
     .filter((p) => p && typeof p.createdAt === 'number' && Array.isArray(p.items) && p.patient && typeof p.patient === 'object' && !existing.has(`${p.createdAt}|${p.patientName}`))
     .map(({ id: _id, ...p }) => p);
   const custom = (data.customMedicines ?? []).filter((m) => m?.source === 'custom' && typeof m.id === 'string');
-  await db.transaction('rw', [db.prescriptions, db.medicines, db.settings], async () => {
+  const haveNames = new Set((await db.templates.toArray()).map((t) => t.name.toLowerCase()));
+  const tpls = (data.templates ?? []).filter((t) => t && typeof t.name === 'string' && Array.isArray(t.items) && !haveNames.has(t.name.toLowerCase())).map(({ id: _id, ...t }) => t);
+  await db.transaction('rw', [db.prescriptions, db.medicines, db.settings, db.templates], async () => {
+    await db.templates.bulkAdd(tpls as RxTemplate[]);
     await db.prescriptions.bulkAdd(fresh as SavedPrescription[]);
     await db.medicines.bulkPut(custom);
     if (data.doctor) await db.settings.put({ key: 'doctor', value: data.doctor });

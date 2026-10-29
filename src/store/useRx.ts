@@ -9,7 +9,8 @@ import { MedexCatalog } from '../lib/medex';
 import { Icd11Search, loadIcd11 } from '../lib/icd11';
 import { wantedTests } from '../lib/autoTests';
 import { feeFor, todayISO, uid } from '../lib/format';
-import type { Condition, ConditionMedicine, Diagnosis, DoctorProfile, Indication, Medicine, Patient, RxItem, SavedPrescription } from '../types';
+import type { Condition, ConditionMedicine, Diagnosis, DoctorProfile, Indication, Medicine, Patient, RxItem, RxTemplate, SavedPrescription } from '../types';
+import { applyTemplateTo } from '../lib/template';
 
 export const emptyPatient = (): Patient => ({
   pid: '', name: '', age: '', ageUnit: 'Y', gender: '', pregnant: false, date: todayISO(), phone: '',
@@ -125,6 +126,8 @@ interface Actions {
   syncAutoIx: () => void;
   toggleAdvice: (text: string) => void;
   setFollowUp: (f: string) => void;
+  /** Adds a saved template onto the current draft (patient untouched, duplicates skipped) */
+  applyTemplate: (t: RxTemplate) => void;
   saveCustomMedicine: (m: Omit<Medicine, 'id' | 'source'>) => Promise<Medicine>;
   setDoctor: (d: Partial<DoctorProfile>) => void;
   register: (doctor: Partial<DoctorProfile>, reg: Omit<Registration, 'registeredAt'>) => Promise<void>;
@@ -311,6 +314,8 @@ export const useRx = create<RxState>()(
       toggleInvestigation: (name) => set((s) => ({ investigations: toggleIn(s.investigations, name) })),
       toggleAdvice: (text) => set((s) => ({ advice: toggleIn(s.advice, text) })),
       setFollowUp: (followUp) => set({ followUp }),
+
+      applyTemplate: (t) => set((s) => applyTemplateTo(s, t, uid)),
 
       saveCustomMedicine: async (data) => {
         const m: Medicine = { ...data, id: `custom-${uid()}`, source: 'custom' };

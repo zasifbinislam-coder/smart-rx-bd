@@ -124,6 +124,18 @@ export interface DoctorProfile {
   fees: Record<VisitType, number>;
 }
 
+/** A saved starting point ("Fever", "Hypertension follow-up"): medicines, tests and advice the doctor reuses */
+export interface RxTemplate {
+  id?: number;
+  name: string;
+  createdAt: number;
+  diagnoses: Diagnosis[];
+  items: Omit<RxItem, 'uid'>[];
+  investigations: string[];
+  advice: string[];
+  followUp: string;
+}
+
 export interface SavedPrescription {
   id?: number;
   createdAt: number;

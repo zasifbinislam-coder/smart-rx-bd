@@ -1,6 +1,6 @@
 import Dexie, { type Table } from 'dexie';
 import seed from '../../seeds/bd_medicines.json';
-import type { Condition, ConditionMedicine, Indication, MedexBrand, MedexGeneric, MedexIndexFile, Medicine, SavedPrescription } from '../types';
+import type { RxTemplate, Condition, ConditionMedicine, Indication, MedexBrand, MedexGeneric, MedexIndexFile, Medicine, SavedPrescription } from '../types';
 
 const FIRST_PID = 1001;
 
@@ -13,6 +13,7 @@ class RxDB extends Dexie {
   medexGenerics!: Table<MedexGeneric, string>;
   medexBrands!: Table<MedexBrand, string>;
   indications!: Table<Indication, string>;
+  templates!: Table<RxTemplate, number>;
 
   constructor() {
     super('smart-rx-bd');
@@ -43,6 +44,7 @@ class RxDB extends Dexie {
       });
       await tx.table('settings').put({ key: 'nextPid', value: next });
     });
+    this.version(4).stores({ templates: '++id, name' });
   }
 }
 

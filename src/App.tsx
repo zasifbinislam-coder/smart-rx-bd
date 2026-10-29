@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { AlertTriangle, Eye, FilePlus2, FlaskConical, History, Wallet, Printer, Save, Settings, Wifi, WifiOff } from 'lucide-react';
+import { AlertTriangle, BookmarkPlus, Eye, FilePlus2, FlaskConical, History, Wallet, Printer, Save, Settings, Wifi, WifiOff } from 'lucide-react';
 import { isSampleDoctor, useRx } from './store/useRx';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db, getSetting } from './db';
@@ -14,6 +14,7 @@ import InvestigationsAdvice from './components/InvestigationsAdvice';
 import PrescriptionPad from './components/PrescriptionPad';
 import AddMedicineModal from './components/AddMedicineModal';
 import DoctorSettingsModal from './components/DoctorSettingsModal';
+import TemplatesModal from './components/TemplatesModal';
 import HistoryModal from './components/HistoryModal';
 import LegalModal from './components/LegalModal';
 import { sizeFor } from './lib/padTheme';
@@ -22,7 +23,7 @@ import AccountsModal from './components/AccountsModal';
 import InvestigationsModal from './components/InvestigationsModal';
 import WelcomeGate from './components/WelcomeGate';
 
-type ModalName = 'add' | 'settings' | 'history' | 'legal' | 'accounts' | 'account' | 'tests' | null;
+type ModalName = 'add' | 'settings' | 'history' | 'legal' | 'accounts' | 'account' | 'tests' | 'templates' | null;
 
 const focus = (id: string) => document.getElementById(id)?.focus();
 const isTyping = (t: EventTarget | null) => t instanceof HTMLElement && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));
@@ -125,7 +126,7 @@ export default function App() {
       else if (e.altKey && !mod) {
         // e.code, because Option+letter on macOS produces a different e.key
         const map: Record<string, () => void> = {
-          KeyM: () => setModal('add'), KeyN: reset, KeyP: () => focus('p-name'), KeyH: () => setModal('history'),
+          KeyM: () => setModal('add'), KeyN: reset, KeyP: () => focus('p-name'), KeyH: () => setModal('history'), KeyT: () => setModal('templates'),
           KeyI: () => focus('ix-add'), KeyA: () => focus('advice-add'), KeyF: () => focus('followup'), KeyD: () => focus('dx-search'),
         };
         const fn = map[e.code];
@@ -161,6 +162,7 @@ export default function App() {
             <History size={16} /><span className="hidden md:inline">History</span>
             {backupDue && <span className="absolute top-1 right-1 size-2 rounded-full bg-amber-500" aria-label="Backup due" />}
           </button>
+          <button className="btn-ghost" onClick={() => setModal('templates')} title="Templates (Alt+T) — reuse a saved set of medicines"><BookmarkPlus size={16} /><span className="hidden md:inline">Templates</span></button>
           <button className="btn-ghost" onClick={() => setModal('accounts')} title="Accounts — patients and fees"><Wallet size={16} /><span className="hidden md:inline">হিসাব</span></button>
           <button className="btn-ghost" onClick={() => setModal('settings')} title="Pad settings"><Settings size={16} /><span className="hidden md:inline">Pad</span></button>
           <button className="btn-outline" onClick={() => void save()} title="Save (Ctrl+S)"><Save size={16} /><span className="hidden sm:inline">Save</span></button>
@@ -232,6 +234,7 @@ export default function App() {
       <DoctorSettingsModal open={modal === 'settings'} onClose={() => setModal(null)} />
       <HistoryModal open={modal === 'history'} onClose={() => setModal(null)} />
       <LegalModal open={modal === 'legal'} onClose={() => setModal(null)} />
+      <TemplatesModal open={modal === 'templates'} onClose={() => setModal(null)} />
       <AccountModal open={modal === 'account'} onClose={() => setModal(null)} />
       <AccountsModal open={modal === 'accounts'} onClose={() => setModal(null)} />
       <WelcomeGate onOpenLegal={() => setModal('legal')} />
