@@ -1,11 +1,11 @@
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { AlertTriangle, Pencil } from 'lucide-react';
 import { isSampleDoctor, useRx } from '../store/useRx';
-import { layoutFor, padVars } from '../lib/padTheme';
+import { layoutFor, padVars, sizeFor } from '../lib/padTheme';
 import { AGE_UNIT_LABEL, doseLine, fmtDate, formAbbr, shortGeneric, toBnDigits } from '../lib/format';
 import type { RxItem } from '../types';
 
-const A4_PX = 794; // 210mm at 96dpi
+const mmToPx = (mm: number) => (mm * 96) / 25.4;
 
 /** "Seclo 20" + "20 mg" → "Seclo 20 mg"; "Napa Extend" + "665 mg" → "Napa Extend 665 mg" */
 function brandWithStrength({ brand, strength: s }: RxItem) {
@@ -25,6 +25,7 @@ export default function PrescriptionPad({ onEditPad }: { onEditPad: () => void }
   const pageRef = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(1);
   const [pageH, setPageH] = useState(1123);
+  const size = sizeFor(doctor.padSize);
   const bn = doctor.rxLang === 'bn';
   const num = (n: number) => (bn ? toBnDigits(String(n)) : String(n));
 
@@ -32,13 +33,20 @@ export default function PrescriptionPad({ onEditPad }: { onEditPad: () => void }
     const wrap = wrapRef.current, page = pageRef.current;
     if (!wrap || !page) return;
     const ro = new ResizeObserver(() => {
-      setScale(Math.min(1, (wrap.clientWidth - 2) / A4_PX));
+      setScale(Math.min(1, (wrap.clientWidth - 2) / mmToPx(size.w)));
       setPageH(page.offsetHeight);
     });
     ro.observe(wrap);
     ro.observe(page);
     return () => ro.disconnect();
-  }, []);
+  }, [size.w]);
+
+  // the browser's paper size for printing follows the pad size
+  useEffect(() => {
+    const el = document.getElementById('rx-page-size') ?? Object.assign(document.createElement('style'), { id: 'rx-page-size' });
+    el.textContent = `@page { size: ${doctor.padSize === 'a5' ? 'A5' : 'A4'}; margin: 10mm 0; } @page :first { margin-top: 0; }`;
+    document.head.appendChild(el);
+  }, [doctor.padSize]);
 
   const vitals = [
     ['BP', patient.bp && `${patient.bp} mmHg`], ['Pulse', patient.pulse && `${patient.pulse}/min`],
@@ -67,11 +75,14 @@ export default function PrescriptionPad({ onEditPad }: { onEditPad: () => void }
                 <div style={{ height: `${doctor.prePrintedTopMm}mm` }} />
               ) : (
                 <header className={`group relative flex gap-6 ${layout.header} ${layout.filled ? 'rx-header-filled' : ''}`}>
-                  <div className={layout.left}>
-                    <h1 className={`${layout.names || 'font-sans'} text-[22px] leading-tight font-bold text-(--rx-ink)`}>{doctor.name}</h1>
-                    <p className="font-sans text-[12.5px] font-medium text-slate-700">{doctor.degrees}</p>
-                    <p className="font-sans text-[12.5px] text-slate-600">{doctor.specialty}</p>
-                    <p className="mt-0.5 font-sans text-[11.5px] font-semibold text-slate-700">BMDC Reg. No: {doctor.bmdc}</p>
+                  <div className={`${layout.left} ${doctor.logo && doctor.padStyle !== 'centered' ? 'flex items-center gap-3' : ''}`}>
+                    {doctor.logo && <img src={doctor.logo} alt="" className="mx-auto mb-1 w-auto max-w-[45mm] shrink-0 object-contain" style={{ height: `${doctor.logoMm}mm` }} />}
+                    <div>
+                      <h1 className={`${layout.names || 'font-sans'} text-[22px] leading-tight font-bold text-(--rx-ink)`}>{doctor.name}</h1>
+                      <p className="font-sans text-[12.5px] font-medium text-slate-700">{doctor.degrees}</p>
+                      <p className="font-sans text-[12.5px] text-slate-600">{doctor.specialty}</p>
+                      <p className="mt-0.5 font-sans text-[11.5px] font-semibold text-slate-700">BMDC Reg. No: {doctor.bmdc}</p>
+                    </div>
                   </div>
                   <div className={layout.right}>
                     <h2 className="text-[19px] leading-tight font-bold text-(--rx-ink)">{doctor.nameBn}</h2>
@@ -86,7 +97,7 @@ export default function PrescriptionPad({ onEditPad }: { onEditPad: () => void }
               )}
 
               {/* Patient bar */}
-              <div className="mx-[14mm] mt-[3mm] grid grid-cols-[1fr_auto_auto_auto_auto] gap-x-6 border-b border-slate-300 pb-[2mm] font-sans text-[12.5px]">
+              <div className="mx-(--rx-mx) mt-[3mm] grid grid-cols-[1fr_auto_auto_auto_auto] gap-x-6 border-b border-slate-300 pb-[2mm] font-sans text-[12.5px]">
                 <Field label="Name" value={patient.name} />
                 <Field label="ID" value={patient.pid} />
                 <Field label="Age" value={patient.age && `${patient.age} ${AGE_UNIT_LABEL[patient.ageUnit].en}`} />
@@ -95,7 +106,7 @@ export default function PrescriptionPad({ onEditPad }: { onEditPad: () => void }
               </div>
 
               {/* Body */}
-              <div className="mx-[14mm] grid flex-1 grid-cols-[52mm_1fr]">
+              <div className="mx-(--rx-mx) grid flex-1 grid-cols-[var(--rx-side)_1fr]">
                 <aside className="space-y-[4mm] border-r border-slate-300 py-[4mm] pr-[4mm] text-[12px] leading-snug">
                   <Block title="C/C" lines={complaints} />
                   <Block title="H/O" lines={history} />
@@ -152,7 +163,7 @@ export default function PrescriptionPad({ onEditPad }: { onEditPad: () => void }
               </div>
 
               {!doctor.prePrintedPad && (
-                <footer className={`mt-[4mm] flex items-center justify-between px-[14mm] py-[2.5mm] text-[11px] ${layout.footer}`}>
+                <footer className={`mt-[4mm] flex items-center justify-between px-(--rx-mx) py-[2.5mm] text-[11px] ${layout.footer}`}>
                   <span>চেম্বার: {doctor.chamber}</span>
                   <span>সময়: {doctor.visitingHours}</span>
                 </footer>

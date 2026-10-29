@@ -1,10 +1,12 @@
+import { useState } from 'react';
 import Modal from './Modal';
 import FeeFields from './FeeFields';
 import DegreesInput from './DegreesInput';
 import BanglishInput from './BanglishInput';
 import VisitingHoursInput from './VisitingHoursInput';
 import { useRx } from '../store/useRx';
-import { PAD_COLORS, PAD_STYLES, onColor, safeColor } from '../lib/padTheme';
+import { fileToLogo } from '../lib/logo';
+import { PAD_COLORS, PAD_SIZES, PAD_STYLES, onColor, safeColor } from '../lib/padTheme';
 import type { DoctorProfile } from '../types';
 
 /** Tiny stand-in for each style's header, so the choice can be seen before picking */
@@ -29,6 +31,7 @@ export default function DoctorSettingsModal({ open, onClose }: { open: boolean; 
   );
 
   const color = safeColor(doctor.padColor);
+  const [logoError, setLogoError] = useState('');
 
   return (
     <Modal open={open} onClose={onClose} title="Prescription pad settings">
@@ -85,6 +88,46 @@ export default function DoctorSettingsModal({ open, onClose }: { open: boolean; 
               Custom
               <input type="color" value={color} onChange={(e) => setDoctor({ padColor: e.target.value })} className="h-7 w-9 cursor-pointer rounded border border-slate-300 bg-white p-0.5" />
             </label>
+          </div>
+          <div className="mt-3 grid gap-3 border-t border-slate-100 pt-3 sm:grid-cols-2">
+            <div>
+              <span className="label">Pad size · প্যাডের সাইজ</span>
+              <div role="radiogroup" aria-label="Pad size" className="flex gap-2">
+                {(Object.keys(PAD_SIZES) as (keyof typeof PAD_SIZES)[]).map((k) => (
+                  <button key={k} type="button" role="radio" aria-checked={doctor.padSize === k} onClick={() => setDoctor({ padSize: k })}
+                    className={`flex-1 rounded-lg border-2 px-2 py-1.5 text-left text-xs ${doctor.padSize === k ? 'border-teal-700 bg-teal-50' : 'border-slate-200 hover:bg-slate-50'}`}>
+                    <span className="block font-semibold text-slate-800">{PAD_SIZES[k].label}</span>
+                    <span className="font-bn text-slate-500">{PAD_SIZES[k].labelBn}</span>
+                  </button>
+                ))}
+              </div>
+              <p className="mt-1 text-[11px] text-slate-400">The print dialog's paper size follows this. Set the printer to the same size.</p>
+            </div>
+            <div>
+              <span className="label">Logo · লোগো</span>
+              <div className="flex items-center gap-2">
+                {doctor.logo && <img src={doctor.logo} alt="Logo" className="h-10 w-auto max-w-24 rounded border border-slate-200 bg-white object-contain p-0.5" />}
+                <label className="btn-outline cursor-pointer text-xs">
+                  {doctor.logo ? 'Change' : 'Upload'}
+                  <input type="file" accept="image/*" className="sr-only" onChange={(e) => {
+                    const file = e.target.files?.[0];
+                    e.target.value = '';
+                    if (!file) return;
+                    setLogoError('');
+                    fileToLogo(file).then((logo) => setDoctor({ logo })).catch((err) => setLogoError(err instanceof Error ? err.message : 'Could not use this image.'));
+                  }} />
+                </label>
+                {doctor.logo && <button type="button" className="btn-ghost text-xs" onClick={() => setDoctor({ logo: '' })}>Remove</button>}
+              </div>
+              {doctor.logo && (
+                <label className="mt-2 flex items-center gap-2 text-xs text-slate-600">
+                  Size
+                  <input type="range" min={8} max={30} value={doctor.logoMm} onChange={(e) => setDoctor({ logoMm: +e.target.value })} className="flex-1 accent-teal-700" />
+                  {doctor.logoMm} mm
+                </label>
+              )}
+              {logoError && <p role="alert" className="mt-1 text-xs text-rose-700">{logoError}</p>}
+            </div>
           </div>
           <p className="mt-2 text-[11px] text-slate-400">Colours headings, the header rule and the footer. Doctor name and details stay as above.</p>
         </fieldset>

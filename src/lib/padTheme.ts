@@ -15,13 +15,13 @@ export const PAD_STYLES: { id: PadStyle; label: string; labelBn: string; hint: s
 
 /** Tailwind classes per style — the pad reads these so adding a style is one entry here */
 export const PAD_LAYOUT: Record<PadStyle, { header: string; left: string; right: string; names: string; footer: string; filled?: boolean }> = {
-  classic: { header: 'items-start justify-between border-b-[3px] border-(--rx-accent) px-[14mm] pt-[10mm] pb-[4mm]', left: '', right: 'text-right', names: '', footer: 'rx-footer-bar bg-(--rx-accent)' },
-  filled: { header: 'items-start justify-between border-b-[3px] border-(--rx-accent) bg-(--rx-accent) px-[14mm] pt-[10mm] pb-[4mm]', left: '', right: 'text-right', names: '', footer: 'rx-footer-bar bg-(--rx-accent)', filled: true },
-  centered: { header: 'flex-col items-center border-b-[3px] border-(--rx-accent) px-[14mm] pt-[10mm] pb-[4mm] text-center', left: '', right: '', names: '', footer: 'border-t-2 border-(--rx-accent) text-slate-700' },
+  classic: { header: 'items-start justify-between border-b-[3px] border-(--rx-accent) px-(--rx-mx) pt-[10mm] pb-[4mm]', left: '', right: 'text-right', names: '', footer: 'rx-footer-bar bg-(--rx-accent)' },
+  filled: { header: 'items-start justify-between border-b-[3px] border-(--rx-accent) bg-(--rx-accent) px-(--rx-mx) pt-[10mm] pb-[4mm]', left: '', right: 'text-right', names: '', footer: 'rx-footer-bar bg-(--rx-accent)', filled: true },
+  centered: { header: 'flex-col items-center border-b-[3px] border-(--rx-accent) px-(--rx-mx) pt-[10mm] pb-[4mm] text-center', left: '', right: '', names: '', footer: 'border-t-2 border-(--rx-accent) text-slate-700' },
   boxed: { header: 'items-start justify-between mx-[10mm] mt-[8mm] rounded-lg border-2 border-(--rx-accent) px-[5mm] py-[3.5mm]', left: '', right: 'text-right', names: '', footer: 'border-t-2 border-(--rx-accent) text-slate-700' },
-  stripe: { header: 'items-start justify-between border-b border-slate-300 px-[14mm] pt-[10mm] pb-[4mm]', left: 'border-l-[5px] border-(--rx-accent) pl-3', right: 'text-right', names: '', footer: 'rx-footer-bar bg-(--rx-accent)' },
-  minimal: { header: 'items-start justify-between border-b border-slate-300 px-[14mm] pt-[10mm] pb-[4mm]', left: '', right: 'text-right', names: '', footer: 'border-t border-slate-300 text-slate-600' },
-  elegant: { header: 'items-start justify-between border-b-4 border-double border-(--rx-accent) px-[14mm] pt-[10mm] pb-[4mm]', left: '', right: 'text-right', names: 'font-serif', footer: 'border-t-4 border-double border-(--rx-accent) text-slate-700' },
+  stripe: { header: 'items-start justify-between border-b border-slate-300 px-(--rx-mx) pt-[10mm] pb-[4mm]', left: 'border-l-[5px] border-(--rx-accent) pl-3', right: 'text-right', names: '', footer: 'rx-footer-bar bg-(--rx-accent)' },
+  minimal: { header: 'items-start justify-between border-b border-slate-300 px-(--rx-mx) pt-[10mm] pb-[4mm]', left: '', right: 'text-right', names: '', footer: 'border-t border-slate-300 text-slate-600' },
+  elegant: { header: 'items-start justify-between border-b-4 border-double border-(--rx-accent) px-(--rx-mx) pt-[10mm] pb-[4mm]', left: '', right: 'text-right', names: 'font-serif', footer: 'border-t-4 border-double border-(--rx-accent) text-slate-700' },
 };
 
 export const PAD_COLORS = [
@@ -48,6 +48,16 @@ export const PAD_COLORS = [
   { name: 'Black', hex: '#171717' },
 ];
 
+export type PadSize = DoctorProfile['padSize'];
+
+/** Paper sizes in mm: page width/height, the printable height of one sheet (the @page margin is 10mm top+bottom), the side margin and the left column of the pad body */
+export const PAD_SIZES: Record<PadSize, { label: string; labelBn: string; w: number; h: number; hp: number; mx: number; side: number }> = {
+  a4: { label: 'A4 (full page)', labelBn: 'পুরো পাতা', w: 210, h: 297, hp: 287, mx: 14, side: 52 },
+  a5: { label: 'A5 (half page)', labelBn: 'আধা পাতা', w: 148, h: 210, hp: 200, mx: 9, side: 38 },
+};
+
+export const sizeFor = (s: string | undefined) => PAD_SIZES[(s as PadSize) in PAD_SIZES ? (s as PadSize) : 'a4'];
+
 export const DEFAULT_PAD_COLOR = PAD_COLORS[0].hex;
 
 /** A stored colour that is not a #rrggbb value (hand-edited backup, older version) falls back to the default */
@@ -63,9 +73,10 @@ export function onColor(hex: string): '#ffffff' | '#111111' {
 }
 
 /** CSS variables the pad reads: accent for rules and bands, ink for headings, on for text over the accent */
-export function padVars(d: Pick<DoctorProfile, 'padColor'>): CSSProperties {
+export function padVars(d: Pick<DoctorProfile, 'padColor' | 'padSize'>): CSSProperties {
   const accent = safeColor(d.padColor);
-  return { '--rx-accent': accent, '--rx-ink': `color-mix(in srgb, ${accent} 80%, black)`, '--rx-on': onColor(accent) } as CSSProperties;
+  const z = sizeFor(d.padSize);
+  return { '--rx-w': `${z.w}mm`, '--rx-h': `${z.h}mm`, '--rx-hp': `${z.hp}mm`, '--rx-mx': `${z.mx}mm`, '--rx-side': `${z.side}mm`, '--rx-accent': accent, '--rx-ink': `color-mix(in srgb, ${accent} 80%, black)`, '--rx-on': onColor(accent) } as CSSProperties;
 }
 
 /** A stored style this version does not know (older or newer backup) falls back to classic */

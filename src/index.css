@@ -29,8 +29,8 @@ body { @apply bg-slate-100 text-slate-800 antialiased; }
 
 /* ---------- A4 prescription pad ---------- */
 .rx-page {
-  width: 210mm;
-  min-height: 297mm;
+  width: var(--rx-w, 210mm);
+  min-height: var(--rx-h, 297mm);
   background: white;
   color: #0f172a;
   font-family: var(--font-bn);
@@ -51,7 +51,7 @@ body { @apply bg-slate-100 text-slate-800 antialiased; }
   .print-flat { display: block !important; overflow: visible !important; height: auto !important; min-height: 0 !important;
     max-width: none !important; padding: 0 !important; margin: 0 !important; border: 0 !important; background: none !important; }
   .rx-scale { transform: none !important; height: auto !important; }
-  .rx-page { box-shadow: none !important; min-height: 287mm; }
+  .rx-page { box-shadow: none !important; min-height: var(--rx-hp, 287mm); }
   /* demo mode: the pad never prints (also from the browser's own Print menu) */
   .demo-hide { display: none !important; }
 }

@@ -39,6 +39,9 @@ export const defaultDoctor: DoctorProfile = {
   showGeneric: true,
   padStyle: 'classic',
   padColor: '#0f766e',
+  padSize: 'a4',
+  logo: '',
+  logoMm: 16,
   fees: { new: 0, followup: 0, report: 0 },
 };
 

@@ -113,6 +113,11 @@ export interface DoctorProfile {
   /** Pad look: header layout and the accent colour (#rrggbb) used for rules, headings and bands */
   padStyle: 'classic' | 'filled' | 'centered' | 'boxed' | 'stripe' | 'minimal' | 'elegant';
   padColor: string;
+  /** A4 full page, or A5 (the half-size pad many chambers use) */
+  padSize: 'a4' | 'a5';
+  /** Chamber logo as a small data URL ('' = none), printed in the header, and its height in mm */
+  logo: string;
+  logoMm: number;
   /** Visit fee (taka) per visit type, filled in when the type is picked; 0 = none */
   fees: Record<VisitType, number>;
 }

@@ -16,6 +16,7 @@ import AddMedicineModal from './components/AddMedicineModal';
 import DoctorSettingsModal from './components/DoctorSettingsModal';
 import HistoryModal from './components/HistoryModal';
 import LegalModal from './components/LegalModal';
+import { sizeFor } from './lib/padTheme';
 import AccountModal from './components/AccountModal';
 import AccountsModal from './components/AccountsModal';
 import InvestigationsModal from './components/InvestigationsModal';
@@ -27,7 +28,7 @@ const focus = (id: string) => document.getElementById(id)?.focus();
 const isTyping = (t: EventTarget | null) => t instanceof HTMLElement && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));
 
 export default function App() {
-  const { ready, init, demoPrintsLeft, items, patient, diagnoses, investigations, newPatient, storageError, access, syncAutoIx, ensurePid } = useRx();
+  const { ready, init, demoPrintsLeft, doctor: padDoctor, items, patient, diagnoses, investigations, newPatient, storageError, access, syncAutoIx, ensurePid } = useRx();
   const demo = access === 'demo';
   const locked = access === 'locked';
   // demo prints carry a watermark; once the five are used the pad cannot print at all
@@ -216,7 +217,7 @@ export default function App() {
         </main>
         {(demoOut || locked) && <p className="hidden p-10 text-center text-lg print:block">{demoOut ? 'Smart Rx BD demo — printing is available after registration.' : 'Printing is off until the subscription is active.'}</p>}
         <aside className={`print-flat ${demoOut || locked ? 'demo-hide ' : ''} flex-1 border-l lg:min-h-0 lg:overflow-y-auto border-slate-200 bg-slate-200/60 p-3 lg:p-5`} aria-label="Prescription preview">
-          <div className="print-flat mx-auto max-w-[210mm]">
+          <div className="print-flat mx-auto" style={{ maxWidth: `${sizeFor(padDoctor.padSize).w}mm` }}>
             <PrescriptionPad onEditPad={() => setModal('settings')} />
           </div>
         </aside>
