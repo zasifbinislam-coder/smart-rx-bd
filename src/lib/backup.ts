@@ -1,4 +1,5 @@
 import { db, getSetting, noteUsedPid, putSetting } from '../db';
+import { WrongPasswordError, decryptText, encryptText, isEncryptedBackup } from './backupCrypto';
 import type { DoctorProfile, Medicine, RxTemplate, SavedPrescription } from '../types';
 
 /**
@@ -17,7 +18,7 @@ export interface BackupFile {
 
 export const BACKUP_DUE_DAYS = 7;
 
-export async function downloadBackup() {
+export async function downloadBackup(password?: string) {
   const [prescriptions, customMedicines, doctor, templates] = await Promise.all([
     db.prescriptions.orderBy('createdAt').toArray(),
     db.medicines.where('source').equals('custom').toArray(),
@@ -25,23 +26,34 @@ export async function downloadBackup() {
     db.templates.toArray(),
   ]);
   const file: BackupFile = { app: 'smart-rx-bd', format: 1, createdAt: new Date().toISOString(), doctor, prescriptions, customMedicines, templates };
-  const url = URL.createObjectURL(new Blob([JSON.stringify(file)], { type: 'application/json' }));
-  const a = Object.assign(document.createElement('a'), { href: url, download: `smart-rx-backup-${file.createdAt.slice(0, 10)}.json` });
+  const body = password ? JSON.stringify(await encryptText(JSON.stringify(file), password)) : JSON.stringify(file);
+  const url = URL.createObjectURL(new Blob([body], { type: 'application/json' }));
+  const a = Object.assign(document.createElement('a'), { href: url, download: `smart-rx-backup-${file.createdAt.slice(0, 10)}${password ? '-locked' : ''}.json` });
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
   await putSetting('lastBackupAt', Date.now());
-  return { prescriptions: prescriptions.length, customMedicines: customMedicines.length };
+  return { prescriptions: prescriptions.length, customMedicines: customMedicines.length, locked: !!password };
 }
 
 /**
  * Merges a backup into this computer: prescriptions already present (same time + patient) are skipped, so
  * restoring the same file twice changes nothing. Custom medicines and the pad settings are taken from the file.
  */
-export async function restoreBackup(file: File) {
+export class PasswordNeededError extends Error {
+  constructor() { super('This backup is locked. Type its password and choose the file again. (পাসওয়ার্ড দিন)'); }
+}
+
+export async function restoreBackup(file: File, password?: string) {
   let data: BackupFile;
   try {
-    data = JSON.parse(await file.text());
-  } catch {
+    let parsed = JSON.parse(await file.text());
+    if (isEncryptedBackup(parsed)) {
+      if (!password) throw new PasswordNeededError();
+      parsed = JSON.parse(await decryptText(parsed, password));
+    }
+    data = parsed;
+  } catch (e) {
+    if (e instanceof PasswordNeededError || e instanceof WrongPasswordError) throw e;
     throw new Error('This is not a Smart Rx backup file.');
   }
   if (data?.app !== 'smart-rx-bd' || data.format !== 1 || !Array.isArray(data.prescriptions)) {

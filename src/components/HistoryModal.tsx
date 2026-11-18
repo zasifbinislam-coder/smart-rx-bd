@@ -22,6 +22,7 @@ export default function HistoryModal({ open, onClose }: { open: boolean; onClose
   const total = useLiveQuery(() => db.prescriptions.count().catch(() => 0), []) ?? 0;
   const filtered = rows ?? [];
   const lastBackup = useLiveQuery(() => getSetting<number>('lastBackupAt').catch(() => undefined), []);
+  const [password, setPassword] = useState('');
   const [status, setStatus] = useState<{ tone: 'ok' | 'error'; text: string } | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
   const overdue = total > 0 && (!lastBackup || Date.now() - lastBackup > BACKUP_DUE_DAYS * 864e5);
@@ -31,8 +32,8 @@ export default function HistoryModal({ open, onClose }: { open: boolean; onClose
 
   const backup = async () => {
     try {
-      const n = await downloadBackup();
-      setStatus({ tone: 'ok', text: `Backup saved: ${n.prescriptions} prescriptions, ${n.customMedicines} custom medicines. Keep the file safe (USB / Google Drive) — it contains patient data.` });
+      const n = await downloadBackup(password.trim() || undefined);
+      setStatus({ tone: 'ok', text: `Backup saved: ${n.prescriptions} prescriptions, ${n.customMedicines} custom medicines.${n.locked ? ' The file is password-locked — if you forget the password it cannot be opened.' : ' Not locked: set a password to protect patient data.'} Keep the file safe (USB / Google Drive).` });
     } catch (e) {
       setStatus({ tone: 'error', text: `Backup failed: ${(e as Error).message}` });
     }
@@ -40,7 +41,7 @@ export default function HistoryModal({ open, onClose }: { open: boolean; onClose
   const restore = async (file?: File) => {
     if (!file) return;
     try {
-      const r = await restoreBackup(file);
+      const r = await restoreBackup(file, password.trim() || undefined);
       setStatus({ tone: 'ok', text: `Restored ${r.added} prescriptions (${r.skipped} already here), ${r.customMedicines} custom medicines. Reloading…` });
       setTimeout(() => location.reload(), 1500); // custom medicines and pad settings are read at start-up
     } catch (e) {
@@ -56,6 +57,7 @@ export default function HistoryModal({ open, onClose }: { open: boolean; onClose
           {lastBackup ? `Last backup: ${new Date(lastBackup).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' })}` : 'No backup yet'}
           {overdue && ' — records live only on this computer; save a backup now. (ব্যাকআপ নিন)'}
         </span>
+        <input type="password" autoComplete="off" className="field w-40 py-1 text-xs" placeholder="Password (optional)" aria-label="Backup password (optional)" value={password} onChange={(e) => setPassword(e.target.value)} />
         <button className="btn-outline py-1 text-xs" onClick={() => void backup()}><Download size={14} /> Backup to file</button>
         <button className="btn-outline py-1 text-xs" onClick={() => fileRef.current?.click()}><Upload size={14} /> Restore from file</button>
         <input ref={fileRef} type="file" accept="application/json,.json" className="hidden" onChange={(e) => void restore(e.target.files?.[0])} />
