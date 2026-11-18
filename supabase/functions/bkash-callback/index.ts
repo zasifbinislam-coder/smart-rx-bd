@@ -1,7 +1,7 @@
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { executePayment, PERIOD_DAYS, PRICE_BDT, queryPayment } from '../_shared/bkash.ts';
 
-const back = (status: string) => Response.redirect(`${Deno.env.get('APP_URL')}/?bkash=${status}`, 302);
+const back = (status: string) => Response.redirect(`${Deno.env.get('APP_URL')}/?bkash=${encodeURIComponent(status)}`, 302);
 
 Deno.serve(async (req) => {
   const q = new URL(req.url).searchParams;

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import OtpLogin from './OtpLogin';
 import { hasSession, signOut } from '../lib/auth';
+import { adminStats } from '../lib/adminStats';
 import { activateDoctor, isAdmin, listDoctors, type AdminDoctor } from '../lib/admin';
 
 const msg = (e: unknown) => (e instanceof Error ? e.message : 'Something went wrong');
@@ -61,6 +62,7 @@ export default function AdminPage() {
   useEffect(() => { void load(); }, [load]);
 
   const needle = q.trim().toLowerCase();
+  const stats = adminStats(doctors);
   const shown = needle ? doctors.filter((d) => [d.name, d.email, d.bmdc, d.phone].some((v) => v.toLowerCase().includes(needle))) : doctors;
 
   return (
@@ -81,6 +83,11 @@ export default function AdminPage() {
             <input className="field" placeholder="Search name, email, BMDC, phone" value={q} onChange={(e) => setQ(e.target.value)} />
             <button className="btn-outline" onClick={() => void load()}>Refresh</button>
             <button className="btn-ghost" onClick={() => void signOut()?.then(load)}>Sign out</button>
+          </div>
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
+            {([['Doctors', stats.total], ['Active', stats.active], ['Ending in 7 days', stats.expiringSoon], ['Expired', stats.expired], ['Monthly income', `৳${stats.monthlyBdt.toLocaleString('en-US')}`]] as const).map(([label, value]) => (
+              <div key={label} className="rounded border border-slate-200 bg-white p-2"><div className="text-lg font-semibold text-slate-800">{value}</div><div className="text-xs text-slate-500">{label}</div></div>
+            ))}
           </div>
           <p className="text-xs text-slate-500">Check the TrxID in your bKash app (amount ৳2,000) before activating. Each TrxID works once.</p>
           <div className="overflow-x-auto rounded border border-slate-200 bg-white">
