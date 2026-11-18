@@ -3,24 +3,11 @@ import { AlertTriangle, Pencil } from 'lucide-react';
 import { isSampleDoctor, useRx } from '../store/useRx';
 import { chamberOf } from '../lib/chambers';
 import { layoutFor, padVars, sizeFor } from '../lib/padTheme';
-import { AGE_UNIT_LABEL, doseLine, fmtDate, formAbbr, shortGeneric, toBnDigits } from '../lib/format';
+import { AGE_UNIT_LABEL, brandWithStrength, doseLine, fmtDate, formAbbr, shortGeneric, toBnDigits } from '../lib/format';
 import { cloudEnabled } from '../lib/supabase';
 import { verifyUrl } from '../lib/verifyLink';
-import type { RxItem } from '../types';
 
 const mmToPx = (mm: number) => (mm * 96) / 25.4;
-
-/** "Seclo 20" + "20 mg" → "Seclo 20 mg"; "Napa Extend" + "665 mg" → "Napa Extend 665 mg" */
-function brandWithStrength({ brand, strength: s }: RxItem) {
-  if (!s || s === 'Herbal' || brand.includes(s)) return brand;
-  // Combination / per-volume strengths: only spell them out when the brand name carries no number of its own, and
-  // never for 4+ ingredient products (multivitamins) where nobody writes the strength on a prescription
-  if (s.split('+').length > 3) return brand;
-  if (/[+/]/.test(s)) return /\d/.test(brand) ? brand : `${brand} ${s}`;
-  const num = s.match(/^[\d.]+/)?.[0];
-  const re = num && new RegExp(`\\b${num.replace('.', '\\.')}\\b`);
-  return re && re.test(brand) ? brand.replace(re, s) : `${brand} ${s}`;
-}
 
 export default function PrescriptionPad({ onEditPad }: { onEditPad: () => void }) {
   const { doctor, patient, diagnoses, items, investigations, advice, followUp, followUpOn, chamberId } = useRx();
@@ -101,7 +88,7 @@ export default function PrescriptionPad({ onEditPad }: { onEditPad: () => void }
                   <div className={layout.right}>
                     <h2 className="text-[19px] leading-tight font-bold text-(--rx-ink)">{doctor.nameBn}</h2>
                     <p className="text-[12.5px] font-semibold text-slate-700">{ch.name}</p>
-                    <p className={`text-[11.5px] text-slate-600 ${layout.right ? 'max-w-[80mm]' : ''}`}>{ch.address}</p>
+                    <p className={`text-[11.5px] text-slate-600 ${layout.right ? 'max-w-[80mm]' : ''}`}>{ch.address.replace(/-(?=\d)/g, '-\u2060')}</p>
                     {ch.phone && <p className="text-[11.5px] text-slate-600">মোবাইল: {ch.phone}</p>}
                   </div>
                   <button onClick={onEditPad} className="no-print absolute top-2 right-2 hidden items-center gap-1 rounded bg-white/90 px-2 py-1 font-sans text-xs text-slate-600 shadow ring-1 ring-slate-200 group-hover:flex">

@@ -1,7 +1,10 @@
 import { useState } from 'react';
+import { useLiveQuery } from 'dexie-react-hooks';
 import { History, User } from 'lucide-react';
 import { useRx } from '../store/useRx';
-import { findPatient } from '../db';
+import { db, findPatient } from '../db';
+import PatientHistoryModal from './PatientHistoryModal';
+import { allergiesOf, mergeAllergies } from '../lib/patientHistory';
 import type { Patient } from '../types';
 import { VISIT_TYPES, feeFor } from '../lib/format';
 
@@ -12,6 +15,13 @@ function PatientId() {
   const load = useRx((s) => s.loadPrescription);
   const [typed, setTyped] = useState('');
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
+  const [showHistory, setShowHistory] = useState(false);
+  const allergies = useRx((s) => s.patient.allergies);
+  const setPatient = useRx((s) => s.setPatient);
+  // earlier visits under this patient ID, to browse and to bring the allergies on file back
+  const past = useLiveQuery(() => (pid ? db.prescriptions.where('patient.pid').equals(pid).toArray().catch(() => []) : []), [pid]) ?? [];
+  const onFile = allergiesOf(past);
+  const missing = onFile.length > 0 && mergeAllergies(allergies, onFile) !== allergies.trim();
 
   const find = async () => {
     const id = typed.trim();
@@ -36,6 +46,13 @@ function PatientId() {
           <button type="submit" className="btn-outline py-1 text-xs" disabled={!typed.trim()}><History size={13} /> Load</button>
         </form>
       </div>
+      {(past.length > 0 || missing) && (
+        <div className="mt-1.5 flex flex-wrap items-center gap-2 text-xs">
+          {past.length > 0 && <button type="button" className="btn-outline py-1 text-xs" onClick={() => setShowHistory(true)}><History size={13} /> {past.length} earlier visit{past.length > 1 ? 's' : ''} · trends</button>}
+          {missing && <button type="button" className="rounded border border-amber-300 bg-amber-50 px-2 py-1 text-amber-900 hover:bg-amber-100" onClick={() => setPatient({ allergies: mergeAllergies(allergies, onFile) })}>Allergy on file: <b>{onFile.join(', ')}</b> — add</button>}
+        </div>
+      )}
+      <PatientHistoryModal open={showHistory} onClose={() => setShowHistory(false)} rows={past} />
       {msg && <p role="status" className={`mt-1.5 text-xs ${msg.ok ? 'text-emerald-700' : 'text-rose-700'}`}>{msg.text}</p>}
     </div>
   );

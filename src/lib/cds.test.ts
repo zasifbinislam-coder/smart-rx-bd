@@ -70,8 +70,34 @@ describe('interactions', () => {
     ['warfarin-inr', [['Warfarin', 'Warfarin'], ['Flagyl', 'Metronidazole']]],
     ['statin-cyp3a4', [['Simvas', 'Simvastatin'], ['Klaricid', 'Clarithromycin']]],
     ['bb-ccb', [['Betaloc', 'Metoprolol'], ['Cardizem', 'Diltiazem']]],
+    ['digoxin-raiser', [['Lanoxin', 'Digoxin'], ['Cordarone', 'Amiodarone']]],
+    ['lithium-nsaid', [['Lithosun', 'Lithium carbonate'], ['Voltaren', 'Diclofenac']]],
+    ['lithium-raas', [['Lithosun', 'Lithium carbonate'], ['Losartas', 'Losartan']]],
+    ['lithium-thiazide', [['Lithosun', 'Lithium carbonate'], ['Esidrex', 'Hydrochlorothiazide']]],
+    ['mtx-nsaid', [['Methotrex', 'Methotrexate'], ['Naprox', 'Naproxen']]],
+    ['statin-gemfibrozil', [['Atova', 'Atorvastatin'], ['Lopid', 'Gemfibrozil']]],
+    ['sulfonylurea-azole', [['Diamicron', 'Gliclazide'], ['Flucon', 'Fluconazole']]],
+    ['bb-sulfonylurea', [['Betaloc', 'Metoprolol'], ['Diamicron', 'Gliclazide']]],
+    ['ssri-bleed-nsaid', [['Sertra', 'Sertraline'], ['Naprox', 'Naproxen']]],
+    ['ssri-bleed-anticoag', [['Sertra', 'Sertraline'], ['Warfarin', 'Warfarin']]],
+    ['ssri-bleed-antiplatelet', [['Sertra', 'Sertraline'], ['Plavix', 'Clopidogrel']]],
+    ['theo-macrolide', [['Theo', 'Theophylline'], ['Klaricid', 'Clarithromycin']]],
+    ['chelation-fq', [['Cipro', 'Ciprofloxacin'], ['Tums', 'Calcium carbonate']]],
+    ['chelation-tetra', [['Doxy', 'Doxycycline'], ['Fefol', 'Ferrous fumarate']]],
+    ['levothyroxine-cation', [['Thyrox', 'Levothyroxine'], ['Calbo', 'Calcium carbonate']]],
   ] as const)('%s', (id, drugs) => {
     expect(ids(drugs.map(([b, g]) => item(b, g)))).toContain(id);
+  });
+  it('new rules stay quiet for unrelated pairs and for eye drops', () => {
+    expect(ids([item('Lanoxin', 'Digoxin'), item('Napa', 'Paracetamol')])).not.toContain('digoxin-raiser');
+    expect(ids([item('Cipro', 'Ciprofloxacin'), item('Napa', 'Paracetamol')])).not.toContain('chelation-fq');
+    expect(ids([item('Cipro eye', 'Ciprofloxacin', { form: 'Eye drops' }), item('Tums', 'Calcium carbonate')])).not.toContain('chelation-fq');
+    expect(ids([item('Sertra', 'Sertraline'), item('Napa', 'Paracetamol')])).not.toContain('ssri-bleed-nsaid');
+  });
+  it('quinolone + antacid is only information; lithium + NSAID is a danger', () => {
+    const sev = (a: RxItem[], id: string) => runCds(a, [], patient()).find((x) => x.id === id)?.severity;
+    expect(sev([item('Cipro', 'Ciprofloxacin'), item('Tums', 'Calcium carbonate')], 'chelation-fq')).toBe('info');
+    expect(sev([item('Li', 'Lithium carbonate'), item('Volt', 'Diclofenac')], 'lithium-nsaid')).toBe('danger');
   });
   it('pantoprazole does not trigger the clopidogrel rule', () => {
     expect(ids([item('Plavix', 'Clopidogrel'), item('Pantonix', 'Pantoprazole')])).not.toContain('clopidogrel-ppi');

@@ -13,6 +13,11 @@ export const rxFileName = (patientName: string, date: string) => `Rx_${(patientN
 export async function padToPdf(padSize: DoctorProfile['padSize']): Promise<Blob> {
   const node = document.querySelector<HTMLElement>('#print-root .rx-page');
   if (!node) throw new Error('The prescription is not on screen.');
+  return nodeToPdf(node, padSize);
+}
+
+/** Any element, sliced into A4/A5 sheets */
+export async function nodeToPdf(node: HTMLElement, padSize: DoctorProfile['padSize']): Promise<Blob> {
   const [{ toPng }, { jsPDF }] = await Promise.all([import('html-to-image'), import('jspdf')]);
   const png = await toPng(node, { pixelRatio: 2, backgroundColor: '#ffffff', filter: (n) => !(n instanceof HTMLElement && n.classList.contains('no-print')) });
   const z = sizeFor(padSize);

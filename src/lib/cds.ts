@@ -58,6 +58,16 @@ const GROUPS = {
   childOpioid: { re: /codeine|tramadol/ },
   promethazine: { re: /promethazine/ },
   tetracycline: { re: /tetracycline|doxycycline|minocycline|oxytetracycline/ },
+  digoxin: { re: /digoxin/ },
+  digoxinRaiser: { re: /amiodarone|verapamil|diltiazem|clarithromycin|erythromycin|quinidine|propafenone/ },
+  lithium: { re: /lithium/ },
+  thiazide: { re: /hydrochlorothiazide|chlorthalidone|indapamide/ },
+  gemfibrozil: { re: /gemfibrozil/ },
+  hypoglycemicBoost: { re: /fluconazole|miconazole|co-?trimoxazole|sulfamethoxazole/ },
+  // oral antacids and mineral supplements that bind quinolones / tetracyclines in the gut
+  cation: { re: /(aluminium|aluminum|magnesium) (hydroxide|oxide|trisilicate)|calcium (carbonate|citrate|lactate|gluconate)|ferrous|ferric|\biron\b|\bzinc\b|sucralfate/ },
+  levothyroxine: { re: /levothyroxine|thyroxine/ },
+  antibioMacrolideCyp: { re: /clarithromycin|erythromycin/ },
   // Contraindicated in pregnancy: teratogenic or fetotoxic (ACE inhibitors / ARBs in the 2nd–3rd trimester)
   teratogen: { re: /warfarin|valpro|isotretinoin|acitretin|methotrexate|misoprostol|mifepristone|thalidomide|lenalidomide|mycophenolate|leflunomide|ribavirin|finasteride|dutasteride|carbamazepine|phenytoin|topiramate|lithium|danazol|(atorva|rosuva|simva|prava|pitava|fluva|lova)statin|sartan\b|\b(capto|enala|lisino|rami|perindo|benaze|fosino|quina|imida|trandola|cilaza|zofeno)pril\b/ },
 } satisfies Record<string, { flag?: string; re: RegExp }>;
@@ -208,6 +218,21 @@ export function runCds(items: RxItem[], diagnoses: Diagnosis[], patient: Patient
   pair('pde5-nitrate', 'danger', 'pde5', 'nitrate', 'PDE-5 inhibitor + nitrate — severe hypotension, contraindicated');
   pair('mtx-tmp', 'danger', 'methotrexate', 'trimethoprim', 'Methotrexate + trimethoprim / co-trimoxazole — marrow suppression, avoid');
   pair('bb-ccb', 'warning', 'betaBlocker', 'rateCcb', 'Beta blocker + verapamil/diltiazem — bradycardia and heart block');
+  pair('digoxin-raiser', 'warning', 'digoxin', 'digoxinRaiser', 'Digoxin + amiodarone / verapamil / diltiazem / macrolide — digoxin level rises, toxicity risk, monitor levels');
+  pair('lithium-nsaid', 'danger', 'lithium', 'nsaid', 'Lithium + NSAID — lithium toxicity');
+  pair('lithium-raas', 'danger', 'lithium', raas, 'Lithium + ACE inhibitor / ARB — lithium toxicity');
+  pair('lithium-thiazide', 'danger', 'lithium', 'thiazide', 'Lithium + thiazide diuretic — lithium toxicity');
+  pair('mtx-nsaid', 'warning', 'methotrexate', 'nsaid', 'Methotrexate + NSAID — reduced methotrexate clearance, toxicity risk');
+  pair('statin-gemfibrozil', 'warning', 'statin', 'gemfibrozil', 'Statin + gemfibrozil — myopathy / rhabdomyolysis risk (fenofibrate is safer)');
+  pair('sulfonylurea-azole', 'warning', 'sulfonylurea', 'hypoglycemicBoost', 'Sulfonylurea + fluconazole / co-trimoxazole — severe hypoglycaemia, warn the patient and check sugar');
+  pair('bb-sulfonylurea', 'info', 'betaBlocker', 'sulfonylurea', 'Beta blocker + sulfonylurea — hypoglycaemia symptoms (tremor, palpitation) may be masked');
+  pair('ssri-bleed-nsaid', 'warning', 'ssri', 'nsaid', 'SSRI + NSAID — GI bleeding risk, consider PPI cover');
+  pair('ssri-bleed-anticoag', 'warning', 'ssri', 'anticoagulant', 'SSRI + anticoagulant — bleeding risk');
+  pair('ssri-bleed-antiplatelet', 'warning', 'ssri', 'antiplatelet', 'SSRI + antiplatelet — bleeding risk');
+  pair('theo-macrolide', 'warning', 'theophylline', 'antibioMacrolideCyp', 'Theophylline + clarithromycin / erythromycin — theophylline toxicity');
+  pair('chelation-fq', 'info', 'fq', 'cation', 'Quinolone + antacid / iron / calcium / zinc — the quinolone is not absorbed; give it 2 h before or 6 h after');
+  pair('chelation-tetra', 'info', 'tetracycline', 'cation', 'Tetracycline + antacid / iron / calcium / zinc — poor absorption; separate by 2–3 h');
+  pair('levothyroxine-cation', 'info', 'levothyroxine', 'cation', 'Levothyroxine + calcium / iron / antacid — reduced absorption; give levothyroxine alone, 4 h apart');
   pair('theo-cipro', 'warning', 'theophylline', sys('fq').filter((i) => /ciprofloxacin/.test(hay(i))), 'Theophylline + ciprofloxacin — theophylline toxicity');
 
   // Pregnancy and women of childbearing age

@@ -146,3 +146,16 @@ export const INSTRUCTION_PRESETS = [
 ];
 export const BEFORE_MEAL = 'খাবারের ৩০ মিনিট আগে';
 export const AFTER_MEAL = 'খাবারের পর';
+
+/** "Seclo 20" + "20 mg" → "Seclo 20 mg"; "Napa Extend" + "665 mg" → "Napa Extend 665 mg" */
+export function brandWithStrength({ brand, strength: s }: RxItem) {
+  if (!s || s === 'Herbal' || brand.includes(s)) return brand;
+  // Combination / per-volume strengths: only spell them out when the brand name carries no number of its own, and
+  // never for 4+ ingredient products (multivitamins) where nobody writes the strength on a prescription
+  if (s.split('+').length > 3) return brand;
+  if (/[+/]/.test(s)) return /\d/.test(brand) ? brand : `${brand} ${s}`;
+  const num = s.match(/^[\d.]+/)?.[0];
+  const re = num && new RegExp(`\\b${num.replace('.', '\\.')}\\b`);
+  return re && re.test(brand) ? brand.replace(re, s) : `${brand} ${s}`;
+}
+

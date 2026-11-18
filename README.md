@@ -9,8 +9,9 @@ diseases/indications with Bangla names · all 17,388 WHO ICD-11 diagnoses (searc
 the pad; 3,807 open a medicine list) · 98.8% of brands linked to at least one indication.
 
 > **Clinical data notice.** Brand records come from a published market list; the generic → indication tiers
-> (`seeds/generic_knowledge.json`) are curated and should be reviewed by a clinician. Default doses are typical adult
-> regimens that the prescriber must individualise. The CDS alerts are an aid, not a substitute for clinical judgement.
+> (`seeds/generic_knowledge.json`) were curated from standard references and reviewed by a clinician (Oct 2026).
+> Default doses are typical adult regimens that the prescriber must individualise. The CDS alerts are an aid, not a
+> substitute for clinical judgement.
 
 ## Quick start
 
@@ -43,7 +44,8 @@ Chrome/Edge ("Install Smart Rx").
    statin + CYP3A4 inhibitor, benzodiazepine + opioid, PDE-5 + nitrate, methotrexate + trimethoprim, beta-blocker in
    asthma, allergy matching (incl. penicillin → cephalosporin), pregnancy (teratogens named) and teratogens in women of
    childbearing age, age limits (fluoroquinolone < 18, aspirin < 16, codeine/tramadol < 12, promethazine < 2,
-   tetracycline < 8), missing weight under 12, paracetamol mg/kg/day and 4 g/day ceiling, sedatives in the elderly.
+   tetracycline < 8), digoxin / lithium / methotrexate / sulfonylurea / SSRI / theophylline interactions, quinolone or
+   tetracycline with antacids and minerals, missing weight under 12, paracetamol mg/kg/day and 4 g/day ceiling, sedatives in the elderly.
    Rules match generic names as well as flags, so custom medicines are checked too; eye / ear / nasal / skin
    preparations are left out of the systemic rules. Each condition card shows its red flags.
 5. **Investigations, advice, follow-up** — suggested per condition; custom entries with Enter.
@@ -54,6 +56,21 @@ Chrome/Edge ("Install Smart Rx").
    copy it into a follow-up prescription dated today (the original stays in history). The in-progress prescription
    also survives a page reload. Without browser storage (private window, blocked, disk full) the app still opens
    from the bundled seed and prints, with a banner saying nothing will be saved.
+
+### Records, backup and sharing
+
+- **Backup / restore** (History window): one JSON file with prescriptions, templates, custom medicines and the pad
+  settings. An optional password locks it (AES-256-GCM, key from PBKDF2) — a forgotten password cannot be recovered.
+  Restoring merges: prescriptions already present are skipped. A reminder dot appears after 7 days without a backup.
+- **Patient history**: a returning patient (by ID) shows "N earlier visits · trends" — every visit, and charts of BP,
+  weight, pulse, temperature and SpO₂ — plus a one-click button to bring their recorded drug allergies back.
+- **Send** (PDF / WhatsApp): the pad as a PDF, or a **patient sheet** in simple Bangla (morning / noon / night grid
+  with duration and advice).
+- **Verification QR**: the pad prints a QR to `/?verify=<BMDC>&id=<patient ID>&d=<date>`, a public page that confirms
+  the doctor is registered (migration `0004_verify.sql`) and flags a prescription dated before the doctor joined. It
+  carries no patient name or medicine; switch it off in Pad settings.
+- **Admin** (`/?admin`, owner only): doctors, subscription status, summary counts and monthly income, and
+  "+30 days" activation after a manual bKash QR payment.
 
 ### Keyboard shortcuts
 
@@ -206,8 +223,8 @@ IndexedDB, then ~220 ms on later loads (also offline); ~16 ms per keystroke; 2.6
   tagged "registered" (registered ≠ currently sold). Prices and herbal/unani products are not covered (Adovas, a
   herbal syrup in the curated seed, is kept but cannot be verified).
 - ~175 generics (1.2% of brands: water for injection, sanitisers, contrast media, sweeteners, some rare drugs) have no indication.
-- Tiers are curated from standard references and Bangladeshi practice; have a clinician review
-  `scripts/knowledge/build_knowledge.py` before relying on them.
+- Tiers are curated from standard references and Bangladeshi practice and have had a clinician review; re-review after
+  editing `scripts/knowledge/build_knowledge.py`.
 
 ### Fetching individual pages
 
