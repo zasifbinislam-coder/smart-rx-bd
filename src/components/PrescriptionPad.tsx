@@ -4,6 +4,8 @@ import { isSampleDoctor, useRx } from '../store/useRx';
 import { chamberOf } from '../lib/chambers';
 import { layoutFor, padVars, sizeFor } from '../lib/padTheme';
 import { AGE_UNIT_LABEL, doseLine, fmtDate, formAbbr, shortGeneric, toBnDigits } from '../lib/format';
+import { cloudEnabled } from '../lib/supabase';
+import { verifyUrl } from '../lib/verifyLink';
 import type { RxItem } from '../types';
 
 const mmToPx = (mm: number) => (mm * 96) / 25.4;
@@ -28,6 +30,16 @@ export default function PrescriptionPad({ onEditPad }: { onEditPad: () => void }
   const [scale, setScale] = useState(1);
   const [pageH, setPageH] = useState(1123);
   const size = sizeFor(doctor.padSize);
+  // QR to the doctor check page; only for a registered doctor and only when cloud sign-in exists to answer it
+  const [qr, setQr] = useState('');
+  const showQr = cloudEnabled && doctor.verifyQr !== false && !isSampleDoctor(doctor);
+  useEffect(() => {
+    if (!showQr) return setQr('');
+    let live = true;
+    void import('qrcode').then(({ default: QR }) => QR.toDataURL(verifyUrl(location.origin, { bmdc: doctor.bmdc, id: patient.pid, date: patient.date }), { margin: 0, width: 220, errorCorrectionLevel: 'M' }))
+      .then((u) => { if (live) setQr(u); }).catch(() => { if (live) setQr(''); });
+    return () => { live = false; };
+  }, [showQr, doctor.bmdc, patient.pid, patient.date]);
   const bn = doctor.rxLang === 'bn';
   const num = (n: number) => (bn ? toBnDigits(String(n)) : String(n));
 
@@ -159,6 +171,7 @@ export default function PrescriptionPad({ onEditPad }: { onEditPad: () => void }
                     <p className="text-[13px]">
                       {followUp && (<><span className="font-bold text-(--rx-ink)">{bn ? 'পরবর্তী সাক্ষাৎ:' : 'Follow-up:'}</span> {followUp}{followUpOn && !followUp.includes('/') && ` (${bn ? toBnDigits(fmtDate(followUpOn)) : fmtDate(followUpOn)})`}</>)}
                     </p>
+                    {qr && <img src={qr} alt="Verify this doctor" className="mr-auto ml-4 size-[17mm] shrink-0" />}
                     <div className="w-[55mm] border-t border-slate-500 pt-1 text-center font-sans text-[11px] text-slate-600">Signature</div>
                   </div>
                 </main>

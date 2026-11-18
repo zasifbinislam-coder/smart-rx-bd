@@ -10,6 +10,8 @@ import './index.css';
 import App from './App';
 
 const AdminPage = lazy(() => import('./components/AdminPage'));
+const VerifyPage = lazy(() => import('./components/VerifyPage'));
+const isVerifyRoute = new URLSearchParams(location.search).has('verify');
 const isAdminRoute = new URLSearchParams(location.search).has('admin');
 
 registerSW({ immediate: true });
@@ -38,7 +40,7 @@ class ErrorBoundary extends Component<{ children: ReactNode }, { error: Error | 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <ErrorBoundary>
-      {isAdminRoute ? <Suspense fallback={null}><AdminPage /></Suspense> : <App />}
+      {isVerifyRoute ? <Suspense fallback={null}><VerifyPage /></Suspense> : isAdminRoute ? <Suspense fallback={null}><AdminPage /></Suspense> : <App />}
     </ErrorBoundary>
   </StrictMode>,
 );

@@ -177,6 +177,10 @@ export default function DoctorSettingsModal({ open, onClose }: { open: boolean; 
             List the medicines I prescribe most first (within Primary / Secondary / Supportive)
           </label>
           <label className="flex items-center gap-2">
+            <input type="checkbox" className="size-4 accent-teal-700" checked={doctor.verifyQr !== false} onChange={(e) => setDoctor({ verifyQr: e.target.checked })} />
+            Print a QR on the pad so a pharmacist can check I am a registered doctor
+          </label>
+          <label className="flex items-center gap-2">
             Dose / duration language
             <select className="field w-auto min-w-52" value={doctor.rxLang} onChange={(e) => setDoctor({ rxLang: e.target.value as 'bn' | 'en' })}>
               <option value="bn">বাংলা (১+০+১, ৭ দিন)</option>
