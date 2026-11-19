@@ -87,8 +87,8 @@ export default function InvestigationsAdvice({ onMoreTests, onMoreAdvice }: { on
             <label key={ix} className="flex items-center gap-2 py-0.5 text-xs text-slate-700">
               <input type="checkbox" className="size-3.5 accent-teal-700" checked={investigations.includes(ix)} onChange={() => toggleInvestigation(ix)} />
               {ix}
-              {flagged.includes(ix) && !(autoIx.includes(ix) && investigations.includes(ix) && why.has(ix)) && (
-                <span className="rounded bg-rose-50 px-1 text-[10px] text-rose-700" title="The warning signs of this diagnosis call for this test">warning sign</span>
+              {flagged.includes(ix) && (
+                <span className="size-2 shrink-0 rounded-full bg-rose-600" role="img" aria-label="Warning sign" title="The warning signs of this diagnosis call for this test" />
               )}
               {autoIx.includes(ix) && investigations.includes(ix) && why.has(ix) && (
                 <span className="rounded bg-teal-50 px-1 text-[10px] text-teal-700" title="Ticked automatically from the warning signs">auto · {why.get(ix)}</span>
