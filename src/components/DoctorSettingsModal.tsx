@@ -22,17 +22,47 @@ const miniHeader = (style: string, color: string): React.CSSProperties => {
   }
 };
 
-/** One advice per line; the lines are saved as you type, and blank lines are dropped only once you leave the box */
+/** The doctor's own advice: add one line at a time, change a line in place, or remove it. Saved as you go. */
 function MyAdviceEditor({ lines, onChange }: { lines: string[]; onChange: (l: string[]) => void }) {
-  const [text, setText] = useState(lines.join('\n'));
-  const parse = (t: string) => [...new Set(t.split('\n').map((l) => l.trim()).filter(Boolean))].slice(0, 200);
+  const [draft, setDraft] = useState('');
+  const add = () => {
+    const v = draft.trim();
+    if (!v) return;
+    if (!lines.includes(v)) onChange([...lines, v]);
+    setDraft('');
+  };
+  const edit = (i: number, v: string) => {
+    const t = v.trim();
+    if (!t) return onChange(lines.filter((_, k) => k !== i));
+    if (lines.some((l, k) => k !== i && l === t)) return onChange(lines.filter((_, k) => k !== i));
+    onChange(lines.map((l, k) => (k === i ? t : l)));
+  };
   return (
     <>
-      <p className="mb-1.5 text-[11px] text-slate-400">Write your own advice, one per line. They always appear in the Advice box (and in search) for every patient; tick the ones you want on each prescription. Delete a line to remove it.</p>
-      <textarea id="doc-myAdvice" rows={6} className="field resize-y font-bn" placeholder={'যেমন:\nসকালে খালি পেটে ১ গ্লাস কুসুম গরম পানি খাবেন\nরাতে ভাত কম খাবেন'}
-        value={text} onChange={(e) => { setText(e.target.value); onChange(parse(e.target.value)); }} onBlur={() => setText(parse(text).join('\n'))} />
-      <p className="mt-1 text-[11px] text-slate-400">{parse(text).length} line{parse(text).length === 1 ? '' : 's'}</p>
+      <p className="mb-1.5 text-[11px] text-slate-400">Your own advice lines. They appear in the Advice box for every patient (and in search); tick the ones you want on each prescription.</p>
+      <form className="flex gap-1" onSubmit={(e) => { e.preventDefault(); add(); }}>
+        <input id="doc-myAdvice" className="field font-bn" placeholder="একটি উপদেশ লিখে Add চাপুন (Enter)" value={draft} onChange={(e) => setDraft(e.target.value)} autoComplete="off" />
+        <button type="submit" className="btn-outline shrink-0" disabled={!draft.trim()}>+ Add</button>
+      </form>
+      {lines.length > 0 ? (
+        <ul className="mt-2 space-y-1">
+          {lines.map((l, i) => <AdviceRow key={`${i}-${l}`} value={l} onSave={(v) => edit(i, v)} onDelete={() => onChange(lines.filter((_, k) => k !== i))} />)}
+        </ul>
+      ) : (
+        <p className="mt-2 text-[11px] text-slate-400">No lines yet.</p>
+      )}
     </>
+  );
+}
+
+function AdviceRow({ value, onSave, onDelete }: { value: string; onSave: (v: string) => void; onDelete: () => void }) {
+  const [v, setV] = useState(value);
+  return (
+    <li className="flex items-center gap-1">
+      <input className="field font-bn py-1 text-xs" aria-label="Advice line" value={v} onChange={(e) => setV(e.target.value)}
+        onBlur={() => v.trim() !== value && onSave(v)} onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); e.currentTarget.blur(); } }} />
+      <button type="button" className="shrink-0 rounded p-1.5 text-slate-400 hover:bg-rose-50 hover:text-rose-700" aria-label="Delete this advice" onClick={onDelete}>✕</button>
+    </li>
   );
 }
 
