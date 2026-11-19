@@ -32,7 +32,7 @@ export default function Modal({ open, title, onClose, children, width = 'max-w-2
       onClose={onClose}
       onMouseDown={(e) => { downOnBackdrop.current = e.target === ref.current; }}
       onClick={(e) => e.target === ref.current && downOnBackdrop.current && onClose()}
-      className={`no-print m-auto w-[calc(100%-2rem)] ${width} rounded-xl p-0 shadow-2xl backdrop:bg-slate-900/40`}
+      className={`no-print m-auto w-[calc(100%-2rem)] ${width} rounded-xl p-0 shadow-xl backdrop:bg-slate-900/40`}
     >
       {open && (
         <div className="flex max-h-[85vh] flex-col">
@@ -42,7 +42,7 @@ export default function Modal({ open, title, onClose, children, width = 'max-w-2
               <X size={18} />
             </button>
           </div>
-          <div className="overflow-y-auto p-5">{children}</div>
+          <div className="min-h-0 overflow-y-auto overscroll-contain p-5 [transform:translateZ(0)]">{children}</div>
         </div>
       )}
     </dialog>
