@@ -1,9 +1,10 @@
 import { followUpDate } from '../lib/followUps';
 import { useState } from 'react';
-import { CalendarClock, ClipboardList, FlaskConical, Plus } from 'lucide-react';
+import { CalendarClock, Check, ClipboardList, FlaskConical, Plus } from 'lucide-react';
 import { useRx } from '../store/useRx';
 import { commonAdvice, commonInvestigations } from '../db';
-import { wantedTests } from '../lib/autoTests';
+import { redFlagTests, wantedTests } from '../lib/autoTests';
+import { ALL_TESTS, searchTests } from '../lib/testCatalog';
 import { fmtDate, toBnDigits, todayISO } from '../lib/format';
 
 const FOLLOW_UPS = ['৩ দিন পর', '৭ দিন পর', '১৪ দিন পর', '১ মাস পর', '৩ মাস পর', 'রিপোর্টসহ দেখা করবেন'];
@@ -20,6 +21,48 @@ function AddInput({ id, placeholder, onAdd }: { id: string; placeholder: string;
   );
 }
 
+/** Search box for tests: type to filter the whole test list, pick with the mouse or ↑ ↓ Enter; anything else typed can be added as it is */
+function TestPicker({ id, chosen, onPick }: { id: string; chosen: string[]; onPick: (t: string) => void }) {
+  const [v, setV] = useState('');
+  const [open, setOpen] = useState(false);
+  const [hi, setHi] = useState(0);
+  const typed = v.trim();
+  const pool = unique([...commonInvestigations, ...ALL_TESTS]);
+  const hits = searchTests(typed, pool);
+  const custom = typed && !pool.some((t) => t.toLowerCase() === typed.toLowerCase()) ? typed : '';
+  const rows = [...hits, ...(custom ? [custom] : [])];
+  const pick = (t: string) => { if (!chosen.includes(t)) onPick(t); setV(''); setOpen(false); setHi(0); };
+  const shown = open && typed !== '' && rows.length > 0;
+  return (
+    <div className="relative">
+      <div className="flex gap-1">
+        <input id={id} role="combobox" aria-expanded={shown} aria-controls={`${id}-list`} aria-autocomplete="list" autoComplete="off" className="field py-1 text-xs"
+          placeholder="Search or add a test… (e.g. cbc, creat, dengue)" value={v}
+          onChange={(e) => { setV(e.target.value); setOpen(true); setHi(0); }}
+          onFocus={() => setOpen(true)} onBlur={() => setOpen(false)}
+          onKeyDown={(e) => {
+            if (e.key === 'ArrowDown') { e.preventDefault(); setOpen(true); setHi((h) => Math.min(rows.length - 1, h + 1)); }
+            else if (e.key === 'ArrowUp') { e.preventDefault(); setHi((h) => Math.max(0, h - 1)); }
+            else if (e.key === 'Escape') { if (open) { e.stopPropagation(); setOpen(false); } }
+            else if (e.key === 'Enter') { e.preventDefault(); if (rows[hi]) pick(rows[hi]); else if (typed) pick(typed); }
+          }} />
+        <button className="btn-outline px-2 py-1" onMouseDown={(e) => e.preventDefault()} onClick={() => typed && pick(rows[hi] ?? typed)} aria-label="Add"><Plus size={14} /></button>
+      </div>
+      {shown && (
+        <ul id={`${id}-list`} role="listbox" className="absolute z-20 mt-1 max-h-60 w-full overflow-y-auto rounded-md border border-slate-200 bg-white py-1 text-xs shadow-lg">
+          {rows.map((t, i) => (
+            <li key={t} role="option" aria-selected={i === hi} onMouseDown={(e) => { e.preventDefault(); pick(t); }} onMouseEnter={() => setHi(i)}
+              className={`flex cursor-pointer items-center gap-2 px-2.5 py-1.5 ${i === hi ? 'bg-teal-50 text-teal-900' : 'text-slate-700'}`}>
+              <span className="min-w-0 flex-1 truncate">{t === custom && !hits.includes(t) ? <>Add “{t}”</> : t}</span>
+              {chosen.includes(t) && <Check size={13} className="shrink-0 text-teal-700" aria-label="already added" />}
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+
 export default function InvestigationsAdvice({ onMoreTests }: { onMoreTests?: () => void }) {
   const { diagnoses, conditionById, patient, autoIx, investigations, advice, followUp, followUpOn, toggleInvestigation, toggleAdvice, setFollowUp, doctor } = useRx();
   const onDate = (iso: string) => {
@@ -29,7 +72,9 @@ export default function InvestigationsAdvice({ onMoreTests }: { onMoreTests?: ()
   };
   const why = new Map(wantedTests(diagnoses, patient).map((w) => [w.test, w.reason]));
   const conditionAdvice = diagnoses.flatMap((d) => (d.id ? conditionById.get(d.id)?.advice ?? [] : []));
-  const ixOptions = unique([...investigations, ...commonInvestigations]);
+  // tests the red flags of the chosen conditions call for come first, whether or not this patient meets them yet
+  const flagged = redFlagTests(diagnoses);
+  const ixOptions = unique([...flagged, ...investigations, ...commonInvestigations]);
   const adviceOptions = unique([...advice, ...conditionAdvice, ...commonAdvice]);
 
   return (
@@ -38,7 +83,7 @@ export default function InvestigationsAdvice({ onMoreTests }: { onMoreTests?: ()
         <h2 className="mb-2 flex items-center gap-2 text-sm font-semibold text-slate-700">
           <FlaskConical size={16} className="text-teal-700" /> Investigations <span className="kbd ml-auto">Alt+I</span>
         </h2>
-        <AddInput id="ix-add" placeholder="Add test… (Enter)" onAdd={(v) => !investigations.includes(v) && toggleInvestigation(v)} />
+        <TestPicker id="ix-add" chosen={investigations} onPick={toggleInvestigation} />
         {onMoreTests && (
           <button className="mt-1 block text-left text-xs font-medium text-teal-700 hover:underline" onClick={onMoreTests}>All tests by department →</button>
         )}
@@ -47,6 +92,9 @@ export default function InvestigationsAdvice({ onMoreTests }: { onMoreTests?: ()
             <label key={ix} className="flex items-center gap-2 py-0.5 text-xs text-slate-700">
               <input type="checkbox" className="size-3.5 accent-teal-700" checked={investigations.includes(ix)} onChange={() => toggleInvestigation(ix)} />
               {ix}
+              {flagged.includes(ix) && !(autoIx.includes(ix) && investigations.includes(ix) && why.has(ix)) && (
+                <span className="rounded bg-rose-50 px-1 text-[10px] text-rose-700" title="The red flags of this diagnosis call for this test">red flag</span>
+              )}
               {autoIx.includes(ix) && investigations.includes(ix) && why.has(ix) && (
                 <span className="rounded bg-teal-50 px-1 text-[10px] text-teal-700" title="Ticked automatically from the red flags">auto · {why.get(ix)}</span>
               )}

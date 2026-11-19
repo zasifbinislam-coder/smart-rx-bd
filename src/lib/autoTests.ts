@@ -85,3 +85,9 @@ export function wantedTests(diagnoses: Diagnosis[], patient: Patient, now = new 
   }
   return [...out].map(([test, reason]) => ({ test, reason }));
 }
+
+/** Tests the red flags of these conditions call for, whether or not this patient meets them yet — shown at the top of the test list */
+export function redFlagTests(diagnoses: Diagnosis[]): string[] {
+  const ids = new Set(diagnoses.map((d) => d.id).filter(Boolean));
+  return [...new Set(RULES.filter((r) => ids.has(r.condition)).flatMap((r) => r.tests))];
+}

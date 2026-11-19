@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { daysIn, wantedTests } from './autoTests';
+import { daysIn, redFlagTests, wantedTests } from './autoTests';
 import type { Patient } from '../types';
 
 const patient = (p: Partial<Patient> = {}): Patient => ({
@@ -47,5 +47,16 @@ describe('wantedTests', () => {
   });
   it('ignores conditions without a rule', () => {
     expect(tests('htn', { age: '70' })).toEqual([]);
+  });
+});
+
+describe('redFlagTests', () => {
+  it('lists the tests of the chosen conditions even when the patient does not meet the red flag yet', () => {
+    expect(redFlagTests([{ id: 'fever-viral', name: 'Fever' }])).toEqual(['NS1 Ag', 'CBC']);
+    expect(redFlagTests([{ id: 'gerd', name: 'GERD' }, { id: 'ibs', name: 'IBS' }])).toEqual(['Endoscopy of upper GIT', 'Colonoscopy']);
+  });
+  it('is empty for free-text diagnoses and conditions without rules', () => {
+    expect(redFlagTests([{ name: 'Something' }])).toEqual([]);
+    expect(redFlagTests([])).toEqual([]);
   });
 });

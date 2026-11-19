@@ -134,3 +134,16 @@ export const ALL_TESTS = [...new Set(Object.values(TEST_CATALOG).flat())];
 
 /** Departments a test is listed under (a few tests belong to several) */
 export const testsByCategory = () => Object.entries(TEST_CATALOG);
+
+/** Tests matching what was typed: names starting with it (or a word of it) first, then names containing every typed word */
+export function searchTests(query: string, pool: string[], limit = 8): string[] {
+  const words = query.toLowerCase().split(/\s+/).filter(Boolean);
+  if (!words.length) return [];
+  const starts: string[] = [], rest: string[] = [];
+  for (const t of pool) {
+    const l = t.toLowerCase();
+    if (!words.every((w) => l.includes(w))) continue;
+    (l.startsWith(words[0]) || l.split(/[^a-z0-9]+/).some((x) => x.startsWith(words[0])) ? starts : rest).push(t);
+  }
+  return [...starts, ...rest].slice(0, limit);
+}
