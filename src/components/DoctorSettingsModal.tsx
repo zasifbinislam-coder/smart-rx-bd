@@ -22,6 +22,20 @@ const miniHeader = (style: string, color: string): React.CSSProperties => {
   }
 };
 
+/** One advice per line; the lines are saved as you type, and blank lines are dropped only once you leave the box */
+function MyAdviceEditor({ lines, onChange }: { lines: string[]; onChange: (l: string[]) => void }) {
+  const [text, setText] = useState(lines.join('\n'));
+  const parse = (t: string) => [...new Set(t.split('\n').map((l) => l.trim()).filter(Boolean))].slice(0, 200);
+  return (
+    <>
+      <p className="mb-1.5 text-[11px] text-slate-400">Write your own advice, one per line. They always appear in the Advice box (and in search) for every patient; tick the ones you want on each prescription. Delete a line to remove it.</p>
+      <textarea id="doc-myAdvice" rows={6} className="field resize-y font-bn" placeholder={'যেমন:\nসকালে খালি পেটে ১ গ্লাস কুসুম গরম পানি খাবেন\nরাতে ভাত কম খাবেন'}
+        value={text} onChange={(e) => { setText(e.target.value); onChange(parse(e.target.value)); }} onBlur={() => setText(parse(text).join('\n'))} />
+      <p className="mt-1 text-[11px] text-slate-400">{parse(text).length} line{parse(text).length === 1 ? '' : 's'}</p>
+    </>
+  );
+}
+
 export default function DoctorSettingsModal({ open, onClose }: { open: boolean; onClose: () => void }) {
   const doctor = useRx((s) => s.doctor);
   const setDoctor = useRx((s) => s.setDoctor);
@@ -154,6 +168,11 @@ export default function DoctorSettingsModal({ open, onClose }: { open: boolean; 
             </div>
           </div>
           <p className="mt-2 text-[11px] text-slate-400">Colours headings, the header rule and the footer. Doctor name and details stay as above.</p>
+        </fieldset>
+
+        <fieldset className="col-span-2 mt-2 rounded-lg border border-slate-200 p-3 text-sm">
+          <legend className="px-1 text-xs font-semibold text-slate-500 uppercase">My advice · আমার উপদেশ</legend>
+          <MyAdviceEditor lines={doctor.myAdvice ?? []} onChange={(myAdvice) => setDoctor({ myAdvice })} />
         </fieldset>
 
         <fieldset className="col-span-2 mt-2 grid gap-2 rounded-lg border border-slate-200 p-3 text-sm">

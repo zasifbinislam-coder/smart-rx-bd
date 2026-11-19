@@ -122,6 +122,8 @@ export interface DoctorProfile {
   /** pattern = 1+0+1, words = সকাল-রাতে ১টি করে */
   doseStyle: 'pattern' | 'words';
   showGeneric: boolean;
+  /** The doctor's own advice lines, always offered in the Advice box (edited in Pad settings) */
+  myAdvice?: string[];
   /** QR on the printed pad that opens the doctor check page; on unless false */
   verifyQr?: boolean;
   /** Order the medicines inside each priority group by how often this doctor prescribes them */

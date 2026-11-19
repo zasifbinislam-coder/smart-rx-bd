@@ -7,18 +7,19 @@ import { ALL_ADVICE, adviceByTopic } from '../lib/adviceCatalog';
 /** Every ready-made advice by topic; ticked lines print under "উপদেশ" on the pad. Anything typed can be added as it is. */
 export default function AdviceModal({ open, onClose }: { open: boolean; onClose: () => void }) {
   const advice = useRx((s) => s.advice);
+  const mine = useRx((s) => s.doctor.myAdvice) ?? [];
   const toggle = useRx((s) => s.toggleAdvice);
   const [q, setQ] = useState('');
   const [topic, setTopic] = useState('');
   const needle = q.trim().toLowerCase();
   const groups = useMemo(() => {
-    const custom = advice.filter((t) => !ALL_ADVICE.includes(t));
-    const all: [string, string[]][] = [...(custom.length ? [['নিজের লেখা · Added by you', custom] as [string, string[]]] : []), ...adviceByTopic()];
+    const custom = advice.filter((t) => !ALL_ADVICE.includes(t) && !mine.includes(t));
+    const all: [string, string[]][] = [...(mine.length ? [['আমার উপদেশ · My advice', mine] as [string, string[]]] : []), ...(custom.length ? [['নিজের লেখা · Added by you', custom] as [string, string[]]] : []), ...adviceByTopic()];
     return all
       .filter(([c]) => !topic || c === topic)
       .map(([c, list]) => [c, needle ? list.filter((t) => t.toLowerCase().includes(needle)) : list] as [string, string[]])
       .filter(([, list]) => list.length);
-  }, [advice, topic, needle]);
+  }, [advice, mine, topic, needle]);
   const matches = groups.reduce((n, [, t]) => n + t.length, 0);
   const add = () => { const v = q.trim(); if (v && !advice.includes(v)) toggle(v); setQ(''); };
 

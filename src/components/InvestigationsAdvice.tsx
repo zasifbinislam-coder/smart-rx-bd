@@ -64,7 +64,8 @@ export default function InvestigationsAdvice({ onMoreTests, onMoreAdvice }: { on
   const flagged = redFlagTests(diagnoses);
   const ixOptions = unique([...flagged, ...investigations, ...commonInvestigations]);
   const topicAdvice = diagnoses.flatMap((d) => (d.id ? topicAdviceFor(d.id) : []));
-  const adviceOptions = unique([...advice, ...conditionAdvice, ...topicAdvice, ...commonAdvice]);
+  const mine = doctor.myAdvice ?? [];
+  const adviceOptions = unique([...advice, ...mine, ...conditionAdvice, ...topicAdvice, ...commonAdvice]);
 
   return (
     <section className="card grid gap-4 p-4 md:grid-cols-2">
@@ -95,7 +96,7 @@ export default function InvestigationsAdvice({ onMoreTests, onMoreAdvice }: { on
         <h2 className="mb-2 flex items-center gap-2 text-sm font-semibold text-slate-700">
           <ClipboardList size={16} className="text-teal-700" /> Advice <span className="kbd ml-auto">Alt+A</span>
         </h2>
-        <ItemPicker id="advice-add" bn chosen={advice} onPick={toggleAdvice} pool={unique([...conditionAdvice, ...commonAdvice, ...ALL_ADVICE])} placeholder="উপদেশ খুঁজুন বা লিখুন… (সুগার, গ্যাস, ডেঙ্গু)" />
+        <ItemPicker id="advice-add" bn chosen={advice} onPick={toggleAdvice} pool={unique([...mine, ...conditionAdvice, ...commonAdvice, ...ALL_ADVICE])} placeholder="উপদেশ খুঁজুন বা লিখুন… (সুগার, গ্যাস, ডেঙ্গু)" />
         {onMoreAdvice && (
           <button className="mt-1 block text-left text-xs font-medium text-teal-700 hover:underline" onClick={onMoreAdvice}>সব উপদেশ বিষয় অনুযায়ী →</button>
         )}
