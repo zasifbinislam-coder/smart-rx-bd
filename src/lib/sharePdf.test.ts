@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { pageOffsets, rxFileName } from './sharePdf';
+import { pageOffsets, pagePlan, rxFileName } from './sharePdf';
 
 describe('pageOffsets', () => {
   it('uses one sheet when the pad fits and more when it runs over', () => {
@@ -16,5 +16,17 @@ describe('rxFileName', () => {
     expect(rxFileName('Md. Rahim / Uddin', '2026-03-01')).toBe('Rx_Md_Rahim_Uddin_2026-03-01.pdf');
     expect(rxFileName('', '2026-03-01')).toBe('Rx_patient_2026-03-01.pdf');
     expect(rxFileName('রহিম', '2026-03-01')).toBe('Rx_রহিম_2026-03-01.pdf');
+  });
+});
+
+describe('pagePlan', () => {
+  it('leaves room for the footer on every sheet', () => {
+    const p = pagePlan(400, 10, 297);
+    expect(p.bodyMm).toBe(390);
+    expect(p.contentMm).toBe(287);
+    expect(p.offsets).toEqual([0, 287]);
+  });
+  it('a body that just fits one sheet stays on one sheet', () => {
+    expect(pagePlan(297, 10, 297).offsets).toEqual([0]);
   });
 });

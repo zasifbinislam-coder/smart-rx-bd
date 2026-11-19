@@ -36,3 +36,9 @@ export async function activateDoctor(userId: string, trxId: string) {
   const { error } = await need().rpc('admin_activate', { target: userId, trx: trxId });
   if (error) throw error;
 }
+
+/** Frees a BMDC number that someone else registered first; the account keeps working under a placeholder number */
+export async function releaseBmdc(userId: string) {
+  const { error } = await need().rpc('admin_release_bmdc', { target: userId });
+  if (error) throw error;
+}

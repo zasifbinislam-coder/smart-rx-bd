@@ -1,4 +1,5 @@
 import { supabase } from './supabase';
+import { SUPPORT_CONTACT } from './legal';
 
 export type SubscriptionStatus = 'none' | 'active' | 'expired';
 
@@ -63,5 +64,5 @@ export async function saveProfile(p: { name: string; bmdc: string; phone: string
   const { data: { user } } = await need().auth.getUser();
   if (!user) throw new Error('Not signed in');
   const { error } = await need().from('profiles').upsert({ id: user.id, name: p.name, bmdc: p.bmdc, phone: p.phone, terms_version: p.terms, terms_at: new Date().toISOString() });
-  if (error) throw error.code === '23505' ? new Error('This BMDC number is already registered to another account.') : error;
+  if (error) throw error.code === '23505' ? new Error(`This BMDC number is already registered to another account. If it is yours, contact us: ${SUPPORT_CONTACT}`) : error;
 }

@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import OtpLogin from './OtpLogin';
 import { hasSession, signOut } from '../lib/auth';
 import { adminStats } from '../lib/adminStats';
-import { activateDoctor, isAdmin, listDoctors, type AdminDoctor } from '../lib/admin';
+import { activateDoctor, releaseBmdc, isAdmin, listDoctors, type AdminDoctor } from '../lib/admin';
 
 const msg = (e: unknown) => (e instanceof Error ? e.message : 'Something went wrong');
 const date = (ms: number) => new Date(ms).toLocaleDateString('en-GB');
@@ -38,7 +38,16 @@ function Row({ d, onDone }: { d: AdminDoctor; onDone: () => Promise<void> }) {
             <button type="button" className="btn-ghost" onClick={() => { setOpen(false); setError(''); }}>Cancel</button>
             {error && <p role="alert" className="w-full text-xs text-rose-700">{error}</p>}
           </form>
-        ) : <button className="btn-outline" onClick={() => setOpen(true)}>{active ? 'Extend' : 'Activate'}</button>}
+        ) : (
+          <div className="flex flex-wrap gap-1">
+            <button className="btn-outline" onClick={() => setOpen(true)}>{active ? 'Extend' : 'Activate'}</button>
+            {d.bmdc && !d.bmdc.startsWith('released-') && (
+              <button className="btn-ghost text-xs" title="Someone registered with another doctor's BMDC number — free it so the real doctor can register"
+                onClick={async () => { if (!confirm(`Free BMDC ${d.bmdc} from ${d.name || d.email}? Their account stays, but the number becomes available.`)) return; try { await releaseBmdc(d.userId); await onDone(); } catch (e) { setError(msg(e)); } }}>Release BMDC</button>
+            )}
+            {error && <p role="alert" className="w-full text-xs text-rose-700">{error}</p>}
+          </div>
+        )}
       </td>
     </tr>
   );
