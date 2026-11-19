@@ -106,14 +106,14 @@ export const ALL_ADVICE = [...new Set(Object.values(ADVICE_CATALOG).flat())];
 
 export const adviceByTopic = () => Object.entries(ADVICE_CATALOG);
 
-const T = {
+export const T = {
   dm: 'ডায়াবেটিস · Diabetes', bp: 'উচ্চ রক্তচাপ ও হৃদরোগ · BP & Heart', resp: 'সর্দি-কাশি ও শ্বাসতন্ত্র · Respiratory', fever: 'জ্বর ও সংক্রমণ · Fever & infection',
   gut: 'পেট ও পরিপাক · Stomach & gut', uti: 'মূত্রনালী · Urinary', head: 'মাথা, স্নায়ু ও ঘুম · Head, nerves, sleep', bone: 'হাড়, জোড়া ও ব্যথা · Bone, joint, pain',
   skin: 'ত্বক ও চোখ · Skin & eye', child: 'শিশু · Children', diet: 'খাবার ও পুষ্টি · Diet',
 };
 
 /** Topic of the advice list that goes with each curated condition card */
-const CONDITION_TOPICS: Record<string, string[]> = {
+export const CONDITION_TOPICS: Record<string, string[]> = {
   dm2: [T.dm], htn: [T.bp], ihd: [T.bp], 'chest-pain-mskl': [T.bp], dyslipidemia: [T.bp, T.diet], hypothyroid: [T.diet],
   'fever-viral': [T.fever], 'fever-child': [T.fever, T.child], dengue: [T.fever], typhoid: [T.fever],
   'common-cold': [T.resp], pharyngitis: [T.resp], bronchitis: [T.resp], cap: [T.resp], asthma: [T.resp], 'allergic-rhinitis': [T.resp],
