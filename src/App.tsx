@@ -24,9 +24,10 @@ import { sizeFor } from './lib/padTheme';
 import AccountModal from './components/AccountModal';
 import AccountsModal from './components/AccountsModal';
 import InvestigationsModal from './components/InvestigationsModal';
+import AdviceModal from './components/AdviceModal';
 import WelcomeGate from './components/WelcomeGate';
 
-type ModalName = 'add' | 'settings' | 'history' | 'legal' | 'accounts' | 'account' | 'tests' | 'templates' | 'followups' | 'share' | null;
+type ModalName = 'add' | 'settings' | 'history' | 'legal' | 'accounts' | 'account' | 'tests' | 'advice' | 'templates' | 'followups' | 'share' | null;
 
 const focus = (id: string) => document.getElementById(id)?.focus();
 const isTyping = (t: EventTarget | null) => t instanceof HTMLElement && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));
@@ -224,7 +225,7 @@ export default function App() {
           <CdsAlerts />
           <MedicineChecklist />
           <RxList onAdd={() => setModal('add')} />
-          <InvestigationsAdvice onMoreTests={() => setModal('tests')} />
+          <InvestigationsAdvice onMoreTests={() => setModal('tests')} onMoreAdvice={() => setModal('advice')} />
           <footer className="space-y-1 px-1 pb-2 text-[11px] text-slate-400">
             <p>
               <span className="kbd">Ctrl K</span> search · <span className="kbd">Enter</span> pick / tick · <span className="kbd">Tab</span> next field ·{' '}
@@ -252,6 +253,7 @@ export default function App() {
       <datalist id="instruction-presets">{INSTRUCTION_PRESETS.map((v) => <option key={v} value={v} />)}</datalist>
 
       <InvestigationsModal open={modal === 'tests'} onClose={() => setModal(null)} />
+      <AdviceModal open={modal === 'advice'} onClose={() => setModal(null)} />
       <AddMedicineModal open={modal === 'add'} onClose={() => setModal(null)} />
       <DoctorSettingsModal open={modal === 'settings'} onClose={() => setModal(null)} />
       <HistoryModal open={modal === 'history'} onClose={() => setModal(null)} />

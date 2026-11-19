@@ -143,7 +143,7 @@ export function searchTests(query: string, pool: string[], limit = 8): string[] 
   for (const t of pool) {
     const l = t.toLowerCase();
     if (!words.every((w) => l.includes(w))) continue;
-    (l.startsWith(words[0]) || l.split(/[^a-z0-9]+/).some((x) => x.startsWith(words[0])) ? starts : rest).push(t);
+    (l.startsWith(words[0]) || l.split(/[\s/()+,.\-%]+/).some((x) => x.startsWith(words[0])) ? starts : rest).push(t);
   }
   return [...starts, ...rest].slice(0, limit);
 }

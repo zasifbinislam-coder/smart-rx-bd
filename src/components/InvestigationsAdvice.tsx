@@ -5,29 +5,17 @@ import { useRx } from '../store/useRx';
 import { commonAdvice, commonInvestigations } from '../db';
 import { redFlagTests, wantedTests } from '../lib/autoTests';
 import { ALL_TESTS, searchTests } from '../lib/testCatalog';
+import { ALL_ADVICE, topicAdviceFor } from '../lib/adviceCatalog';
 import { fmtDate, toBnDigits, todayISO } from '../lib/format';
 
 const FOLLOW_UPS = ['৩ দিন পর', '৭ দিন পর', '১৪ দিন পর', '১ মাস পর', '৩ মাস পর', 'রিপোর্টসহ দেখা করবেন'];
 
-function AddInput({ id, placeholder, onAdd }: { id: string; placeholder: string; onAdd: (v: string) => void }) {
-  const [v, setV] = useState('');
-  const submit = () => { if (v.trim()) { onAdd(v.trim()); setV(''); } };
-  return (
-    <div className="flex gap-1">
-      <input id={id} className="field py-1 font-bn text-xs" placeholder={placeholder} value={v}
-        onChange={(e) => setV(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); submit(); } }} />
-      <button className="btn-outline px-2 py-1" onClick={submit} aria-label="Add"><Plus size={14} /></button>
-    </div>
-  );
-}
-
 /** Search box for tests: type to filter the whole test list, pick with the mouse or ↑ ↓ Enter; anything else typed can be added as it is */
-function TestPicker({ id, chosen, onPick }: { id: string; chosen: string[]; onPick: (t: string) => void }) {
+function ItemPicker({ id, chosen, onPick, pool, placeholder, bn }: { id: string; chosen: string[]; onPick: (t: string) => void; pool: string[]; placeholder: string; bn?: boolean }) {
   const [v, setV] = useState('');
   const [open, setOpen] = useState(false);
   const [hi, setHi] = useState(0);
   const typed = v.trim();
-  const pool = unique([...commonInvestigations, ...ALL_TESTS]);
   const hits = searchTests(typed, pool);
   const custom = typed && !pool.some((t) => t.toLowerCase() === typed.toLowerCase()) ? typed : '';
   const rows = [...hits, ...(custom ? [custom] : [])];
@@ -36,8 +24,8 @@ function TestPicker({ id, chosen, onPick }: { id: string; chosen: string[]; onPi
   return (
     <div className="relative">
       <div className="flex gap-1">
-        <input id={id} role="combobox" aria-expanded={shown} aria-controls={`${id}-list`} aria-autocomplete="list" autoComplete="off" className="field py-1 text-xs"
-          placeholder="Search or add a test… (e.g. cbc, creat, dengue)" value={v}
+        <input id={id} role="combobox" aria-expanded={shown} aria-controls={`${id}-list`} aria-autocomplete="list" autoComplete="off" className={`field py-1 text-xs ${bn ? 'font-bn' : ''}`}
+          placeholder={placeholder} value={v}
           onChange={(e) => { setV(e.target.value); setOpen(true); setHi(0); }}
           onFocus={() => setOpen(true)} onBlur={() => setOpen(false)}
           onKeyDown={(e) => {
@@ -49,7 +37,7 @@ function TestPicker({ id, chosen, onPick }: { id: string; chosen: string[]; onPi
         <button className="btn-outline px-2 py-1" onMouseDown={(e) => e.preventDefault()} onClick={() => typed && pick(rows[hi] ?? typed)} aria-label="Add"><Plus size={14} /></button>
       </div>
       {shown && (
-        <ul id={`${id}-list`} role="listbox" className="absolute z-20 mt-1 max-h-60 w-full overflow-y-auto rounded-md border border-slate-200 bg-white py-1 text-xs shadow-lg">
+        <ul id={`${id}-list`} role="listbox" className={`${bn ? 'font-bn ' : ''}absolute z-20 mt-1 max-h-60 w-full overflow-y-auto rounded-md border border-slate-200 bg-white py-1 text-xs shadow-lg`}>
           {rows.map((t, i) => (
             <li key={t} role="option" aria-selected={i === hi} onMouseDown={(e) => { e.preventDefault(); pick(t); }} onMouseEnter={() => setHi(i)}
               className={`flex cursor-pointer items-center gap-2 px-2.5 py-1.5 ${i === hi ? 'bg-teal-50 text-teal-900' : 'text-slate-700'}`}>
@@ -63,7 +51,7 @@ function TestPicker({ id, chosen, onPick }: { id: string; chosen: string[]; onPi
   );
 }
 
-export default function InvestigationsAdvice({ onMoreTests }: { onMoreTests?: () => void }) {
+export default function InvestigationsAdvice({ onMoreTests, onMoreAdvice }: { onMoreTests?: () => void; onMoreAdvice?: () => void }) {
   const { diagnoses, conditionById, patient, autoIx, investigations, advice, followUp, followUpOn, toggleInvestigation, toggleAdvice, setFollowUp, doctor } = useRx();
   const onDate = (iso: string) => {
     if (!iso) return;
@@ -75,7 +63,8 @@ export default function InvestigationsAdvice({ onMoreTests }: { onMoreTests?: ()
   // tests the red flags of the chosen conditions call for come first, whether or not this patient meets them yet
   const flagged = redFlagTests(diagnoses);
   const ixOptions = unique([...flagged, ...investigations, ...commonInvestigations]);
-  const adviceOptions = unique([...advice, ...conditionAdvice, ...commonAdvice]);
+  const topicAdvice = diagnoses.flatMap((d) => (d.id ? topicAdviceFor(d.id) : []));
+  const adviceOptions = unique([...advice, ...conditionAdvice, ...topicAdvice, ...commonAdvice]);
 
   return (
     <section className="card grid gap-4 p-4 md:grid-cols-2">
@@ -83,7 +72,7 @@ export default function InvestigationsAdvice({ onMoreTests }: { onMoreTests?: ()
         <h2 className="mb-2 flex items-center gap-2 text-sm font-semibold text-slate-700">
           <FlaskConical size={16} className="text-teal-700" /> Investigations <span className="kbd ml-auto">Alt+I</span>
         </h2>
-        <TestPicker id="ix-add" chosen={investigations} onPick={toggleInvestigation} />
+        <ItemPicker id="ix-add" chosen={investigations} onPick={toggleInvestigation} pool={unique([...commonInvestigations, ...ALL_TESTS])} placeholder="Search or add a test… (e.g. cbc, creat, dengue)" />
         {onMoreTests && (
           <button className="mt-1 block text-left text-xs font-medium text-teal-700 hover:underline" onClick={onMoreTests}>All tests by department →</button>
         )}
@@ -106,7 +95,10 @@ export default function InvestigationsAdvice({ onMoreTests }: { onMoreTests?: ()
         <h2 className="mb-2 flex items-center gap-2 text-sm font-semibold text-slate-700">
           <ClipboardList size={16} className="text-teal-700" /> Advice <span className="kbd ml-auto">Alt+A</span>
         </h2>
-        <AddInput id="advice-add" placeholder="নিজস্ব উপদেশ লিখুন… (Enter)" onAdd={(v) => !advice.includes(v) && toggleAdvice(v)} />
+        <ItemPicker id="advice-add" bn chosen={advice} onPick={toggleAdvice} pool={unique([...conditionAdvice, ...commonAdvice, ...ALL_ADVICE])} placeholder="উপদেশ খুঁজুন বা লিখুন… (সুগার, গ্যাস, ডেঙ্গু)" />
+        {onMoreAdvice && (
+          <button className="mt-1 block text-left text-xs font-medium text-teal-700 hover:underline" onClick={onMoreAdvice}>সব উপদেশ বিষয় অনুযায়ী →</button>
+        )}
         <div className="mt-2 max-h-56 overflow-y-auto pr-1">
           {adviceOptions.map((a) => (
             <label key={a} className="flex items-start gap-2 py-0.5 font-bn text-xs text-slate-700">
