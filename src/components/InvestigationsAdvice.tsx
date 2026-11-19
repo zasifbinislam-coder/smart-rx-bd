@@ -88,10 +88,10 @@ export default function InvestigationsAdvice({ onMoreTests, onMoreAdvice }: { on
               <input type="checkbox" className="size-3.5 accent-teal-700" checked={investigations.includes(ix)} onChange={() => toggleInvestigation(ix)} />
               {ix}
               {flagged.includes(ix) && !(autoIx.includes(ix) && investigations.includes(ix) && why.has(ix)) && (
-                <span className="rounded bg-rose-50 px-1 text-[10px] text-rose-700" title="The red flags of this diagnosis call for this test">red flag</span>
+                <span className="rounded bg-rose-50 px-1 text-[10px] text-rose-700" title="The warning signs of this diagnosis call for this test">warning sign</span>
               )}
               {autoIx.includes(ix) && investigations.includes(ix) && why.has(ix) && (
-                <span className="rounded bg-teal-50 px-1 text-[10px] text-teal-700" title="Ticked automatically from the red flags">auto · {why.get(ix)}</span>
+                <span className="rounded bg-teal-50 px-1 text-[10px] text-teal-700" title="Ticked automatically from the warning signs">auto · {why.get(ix)}</span>
               )}
             </label>
           ))}

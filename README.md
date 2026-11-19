@@ -47,7 +47,7 @@ Chrome/Edge ("Install Smart Rx").
    tetracycline < 8), digoxin / lithium / methotrexate / sulfonylurea / SSRI / theophylline interactions, quinolone or
    tetracycline with antacids and minerals, missing weight under 12, paracetamol mg/kg/day and 4 g/day ceiling, sedatives in the elderly.
    Rules match generic names as well as flags, so custom medicines are checked too; eye / ear / nasal / skin
-   preparations are left out of the systemic rules. Each condition card shows its red flags.
+   preparations are left out of the systemic rules. Each condition card shows its warning signs.
 5. **Investigations, advice, follow-up** — suggested per condition; custom entries with Enter.
 6. **Print / PDF** (`Ctrl P`) — A4 print CSS; choose "Save as PDF" in the print dialog (the file name is pre-filled
    with the patient name and date). Pad settings support **pre-printed pads** (hides header/footer and leaves a

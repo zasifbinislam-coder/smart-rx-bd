@@ -43,10 +43,10 @@ function ConditionCard({ condition }: { condition: Condition }) {
         </button>
       </header>
       {condition.red_flags.length > 0 && (
-        <div role="note" aria-label={`${condition.name} red flags`} className="flex gap-2 border-b border-rose-200 bg-rose-50 px-4 py-2 text-xs text-rose-900">
+        <div role="note" aria-label={`${condition.name} warning signs`} className="flex gap-2 border-b border-rose-200 bg-rose-50 px-4 py-2 text-xs text-rose-900">
           <Siren size={14} className="mt-0.5 shrink-0 text-rose-600" />
           <div>
-            <span className="font-semibold">Red flags &amp; cautions:</span>
+            <span className="font-semibold">Warning signs &amp; cautions · সতর্কতা:</span>
             <ul className="mt-0.5 space-y-0.5">{condition.red_flags.map((f) => <li key={f}>• {f}</li>)}</ul>
           </div>
         </div>
